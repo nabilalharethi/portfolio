@@ -2,11 +2,11 @@ export const profile = {
   name: "Nabil Al-Harethi",
   title: "AI Strategy Consultant | Technical Product Manager | AI Solutions Analyst",
   location: "Växjö, Sweden",
-  email: "nabillahrethi@gmail.com",
+  email: "nabilalharethi@gmail.com",
   linkedin: "https://www.linkedin.com/in/nabil-al-harethi-1b88a6122/",
   github: "https://github.com/nabilalharethi",
   calendar: "https://cal.com/",
-  cv: "/nabil-al-harethi-cv.pdf",
+  //cv: "/nabil-al-harethi-cv.pdf",
   badge:
     "Available for AI Strategy, Technical Product Management, and IT Business roles in Sweden.",
   headline:
