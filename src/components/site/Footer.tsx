@@ -11,7 +11,7 @@ export function Footer() {
           </p>
 
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Full-stack development and AI integration — React, Next.js, Angular. Based in{" "}
+            Full-stack development and AI integration: React, Next.js, Angular. Based in{" "}
             {profile.location}.
           </p>
         </div>
@@ -59,7 +59,7 @@ export function Footer() {
       <div className="container-page pb-10">
         <div className="hairline" />
         <p className="pt-6 text-xs text-muted-foreground">
-          © 2027 {profile.name}. All rights reserved.
+          © 2026 {profile.name}. All rights reserved.
         </p>
       </div>
     </footer>

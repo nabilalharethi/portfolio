@@ -6,13 +6,11 @@ export const profile = {
   phone: "+46 762 423 228",
   linkedin: "https://www.linkedin.com/in/nabil-al-harethi-1b88a6122/",
   github: "https://github.com/nabilalharethi",
-  calendar: "https://cal.com/",
   //cv: "/nabil-al-harethi-cv.pdf",
-  badge: "Valid Swedish work permit — no sponsorship required.",
   headline:
     "I build user-facing web applications and integrate LLM-powered functionality, with a strong frontend focus across React, Next.js, and Angular.",
   intro:
-    "I'm a full-stack developer with production experience building user-facing web applications and integrating LLM-powered functionality. My focus is React, Next.js, and Angular on the frontend, combined with TypeScript, backend APIs, databases, and AI integrations. I hold a BSc in Computer Science and I'm currently pursuing an MSc in Interactive AI Systems — user-focused, collaborative, and comfortable taking ownership from idea to production while learning new technologies quickly.",
+    "I'm a full-stack developer with production experience building user-facing web applications and integrating LLM-powered functionality. My focus is React, Next.js, and Angular on the frontend, combined with TypeScript, backend APIs, databases, and AI integrations. I hold a BSc in Computer Science and I'm currently pursuing an MSc in Interactive AI Systems ,user-focused, collaborative, and comfortable taking ownership from idea to production while learning new technologies quickly.",
   languages: [
     { name: "English", level: "Fluent" },
     { name: "Swedish", level: "Conversational" },
@@ -156,7 +154,7 @@ export const workMethod = [
   {
     step: "03",
     title: "Build in Small Increments",
-    body: "I ship working slices end-to-end — frontend, backend, and data — rather than building each layer in isolation.",
+    body: "I ship working slices end-to-end, frontend, backend, and data, rather than building each layer in isolation.",
   },
   {
     step: "04",
@@ -166,18 +164,18 @@ export const workMethod = [
   {
     step: "05",
     title: "Ship and Iterate",
-    body: "I deploy early, gather feedback, and keep iterating — treating the first version as a starting point, not the end.",
+    body: "I deploy early, gather feedback, and keep iterating, treating the first version as a starting point, not the end.",
   },
 ];
 
 export const whatIBring = [
   {
     title: "Full-Stack Fluency",
-    body: "Comfortable across the stack — React, Next.js, and Angular on the frontend; Node.js and ASP.NET Core on the backend; PostgreSQL, Supabase, and MySQL for data.",
+    body: "Comfortable across the stack: React, Next.js, and Angular on the frontend; Node.js and ASP.NET Core on the backend; PostgreSQL, Supabase, and MySQL for data.",
   },
   {
     title: "AI Integration",
-    body: "Hands-on experience wiring LLMs, voice AI, and RAG into real product features — not just prototypes.",
+    body: "Hands-on experience wiring LLMs, voice AI, and RAG into real product features, not just prototypes.",
   },
   {
     title: "Fast Learner",
@@ -185,6 +183,6 @@ export const whatIBring = [
   },
   {
     title: "Collaborative Engineering",
-    body: "Experience working in Agile teams — stand-ups, sprint planning, and peer code review — as well as building solo, end to end.",
+    body: "Experience working in Agile teams, stand-ups, sprint planning, and peer code review, as well as building solo, end to end.",
   },
 ];

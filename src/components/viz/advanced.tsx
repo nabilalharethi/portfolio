@@ -110,11 +110,11 @@ export function DepthRadar({ project }: { project: Project }) {
   return (
     <VizFigure
       number="V6"
-      title="Engagement depth profile — radar"
+      title="Engagement depth profile: radar"
       legend={<VizLegend items={[{ label: "Documented items", className: "bg-primary" }]} />}
       spec={{
         what: "One item (this project) with seven quantitative attributes: the number of documented artefacts per workstream.",
-        why: "Summarise the shape of the engagement and compare workstreams — which parts are deep and which are thin.",
+        why: "Summarise the shape of the engagement and compare workstreams which parts are deep and which are thin.",
         how: "Radar/star plot: line and point marks, angle channel for the attribute key, radial distance for magnitude.",
       }}
     >
@@ -215,7 +215,7 @@ export function RadialRoadmap({ roadmap }: { roadmap: Project["roadmap"] }) {
   return (
     <VizFigure
       number="V7"
-      title="Roadmap workload — circular barplot"
+      title="Roadmap workload circular barplot"
       legend={<VizLegend items={[{ label: "Workstream items", className: "bg-primary" }]} />}
       spec={{
         what: "Items are roadmap phases with one ordered key (sequence) and one quantitative attribute (workstream items).",
@@ -320,11 +320,11 @@ export function ArchitectureTreemap({ project }: { project: Project }) {
   return (
     <VizFigure
       number="V8"
-      title="Architecture composition — treemap"
+      title="Architecture composition: treemap"
       legend={<VizLegend items={[{ label: "Component", className: "bg-primary" }, { label: "Layer", className: "bg-surface" }]} />}
       spec={{
         what: "A hierarchy: architecture layers containing components, each component counting as one unit.",
-        why: "See where the system's weight sits — which layers hold the most moving parts.",
+        why: "See where the system's weight sits: which layers hold the most moving parts.",
         how: "Treemap: containment for the hierarchy, area marks sized by component count, nested rectangles for layers.",
       }}
     >
@@ -418,7 +418,7 @@ export function CapabilityChord({ projects }: { projects: Project[] }) {
   return (
     <VizFigure
       number="V0b"
-      title="Portfolio relations — chord diagram"
+      title="Portfolio relations: chord diagram"
       legend={
         <VizLegend items={[{ label: "Project", className: "bg-ink" }, { label: "Capability", className: "bg-primary" }]} />
       }

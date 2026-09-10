@@ -38,7 +38,7 @@ function About() {
         <div className="grid gap-12 lg:grid-cols-[1fr_0.8fr]">
           <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
             <p>
-              I like taking a project from idea to production — sketching the data model, building
+              I like taking a project from idea to production, sketching the data model, building
               the API, wiring up the frontend, and iterating from there. I'm equally comfortable
               picking up an existing codebase and fixing what's broken as I am starting from a
               blank repo.
@@ -60,9 +60,9 @@ function About() {
         <Section eyebrow="Background" title="From coursework to production">
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              "I studied Computer Science at Linnaeus University — algorithms, data structures, software architecture, databases, and software development — and started building full-stack projects and taking on internships alongside my degree.",
+              "I studied Computer Science at Linnaeus University: algorithms, data structures, software architecture, databases, and software development and started building full-stack projects and taking on internships alongside my degree.",
               "Through internships at SITA.dev and RedRiver Consulting, I've shipped real features in production codebases: AI-powered HR platform work, real-time collaboration with SignalR, and fixing the kind of bugs that only show up once real users are on a system.",
-              "I'm now doing an MSc in Interactive AI Systems, going deeper into machine learning, human-computer interaction, and intelligent system design — while continuing to build full-stack projects on the side.",
+              "I'm now doing an MSc in Interactive AI Systems, going deeper into machine learning, human-computer interaction, and intelligent system design  while continuing to build full-stack projects on the side.",
             ].map((p, i) => (
               <div key={i} className="rounded-xl border border-border bg-card p-7">
                 <span className="font-mono text-xs text-primary">0{i + 1}</span>

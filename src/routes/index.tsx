@@ -32,13 +32,6 @@ function Home() {
     <>
       <section className="border-b-2 border-border bg-background">
         <div className="container-page py-20 md:py-28">
-          <span className="inline-flex items-center gap-2 border-2 border-border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em]">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-primary" />
-            </span>
-            {profile.badge}
-          </span>
 
           <h1 className="mt-10 display-xl">
             Full Stack
@@ -48,7 +41,7 @@ function Home() {
 
           <div className="mt-12 grid items-end gap-10 md:grid-cols-2">
             <p className="max-w-lg text-xl leading-tight md:text-2xl">
-              I build user-facing web applications and integrate LLM-powered functionality — with
+              I build user-facing web applications and integrate LLM-powered functionality  with
               a strong frontend focus across React, Next.js, and Angular.
             </p>
             <div className="flex flex-wrap gap-3 md:justify-end">

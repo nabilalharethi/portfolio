@@ -54,7 +54,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "mini-ai-hr",
-    title: "Mini AI HR — Full-Stack AI-Powered HR Admin System",
+    title: "Mini AI HR:  Full-Stack AI-Powered HR Admin System",
     cardTitle: "Mini AI HR",
     summary:
       "A full-stack HR admin platform with an LLM-powered assistant, built on Next.js 16, Supabase, and Groq's Llama 3.3 70B.",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "Deployment pipeline on Vercel",
     ],
     executiveSummary:
-      "Mini AI HR is a self-directed full-stack build exploring how a small HR admin tool can use an LLM assistant to speed up everyday tasks — drafting policies, summarizing employee records, and answering admin questions — without replacing the underlying system of record.",
+      "Mini AI HR is a self-directed full-stack build exploring how a small HR admin tool can use an LLM assistant to speed up everyday tasks, drafting policies, summarizing employee records, and answering admin questions, without replacing the underlying system of record.",
     problem:
       "Small teams handling HR admin (leave requests, policy questions, record-keeping) often juggle spreadsheets and email threads with no single source of truth, and no fast way to look up or summarize information buried in policy documents and records.",
     stakeholders: [
@@ -145,7 +145,7 @@ export const projects: Project[] = [
       { group: "Learning", items: ["Hands-on with Next.js 16 App Router and Server Actions", "First production use of Groq / Llama 3.3 70B"] },
     ],
     insight:
-      "The hardest part wasn't the LLM integration — it was deciding what the assistant should never be trusted to do on its own.",
+      "The hardest part wasn't the LLM integration, it was deciding what the assistant should never be trusted to do on its own.",
   },
   {
     slug: "robots-audit-pipeline",
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     executiveSummary:
       "Built the data pipeline (robots_audit/) behind a large-scale study of robots.txt compliance: asynchronously fetching robots.txt files from roughly 967,000 domains, cleaning a 1.56-million-row URL classification dataset, and producing the visualizations used to analyze compliance gaps by country.",
     problem:
-      "Studying robots.txt compliance at scale means fetching and parsing files from close to a million live domains without the pipeline stalling on slow or unresponsive servers, then reconciling messy, inconsistently formatted metadata — like country names — across more than a million rows.",
+      "Studying robots.txt compliance at scale means fetching and parsing files from close to a million live domains without the pipeline stalling on slow or unresponsive servers, then reconciling messy, inconsistently formatted metadata, like country names, across more than a million rows.",
     stakeholders: [
       "Thesis research (feeds the REP efficacy analysis)",
       "Course examiner",
@@ -244,14 +244,14 @@ export const projects: Project[] = [
       { group: "Reliability", items: ["Resumable pipeline", "Consistent handling of timeouts and errors"] },
     ],
     insight:
-      "At that scale, the pipeline's biggest risk was never the parsing logic — it was staying polite enough not to get blocked before the data was even collected.",
+      "At that scale, the pipeline's biggest risk was never the parsing logic, it was staying polite enough not to get blocked before the data was even collected.",
   },
   {
     slug: "rep-efficacy-thesis",
     title: "A Defense Tier Classification of REP Efficacy Against Generative AI Web Crawlers",
     cardTitle: "REP Efficacy Research (BSc Thesis)",
     summary:
-      "Bachelor's thesis classifying robots.txt defenses across 809 European news domains and a 256,442-domain dataset, assessing how well the Robots Exclusion Protocol holds up against generative AI crawlers.",
+      "Bachelor's thesis classifying robots.txt defenses across 809 European news domains assessing how well the Robots Exclusion Protocol holds up against generative AI crawlers.",
     image: thesisReview,
     role: "Thesis Author / Data Analyst",
     projectType: "BSc Thesis (Course 2DV50E)",
@@ -266,7 +266,7 @@ export const projects: Project[] = [
       "Written response to examiner feedback",
     ],
     executiveSummary:
-      "My bachelor's thesis classifies how well the Robots Exclusion Protocol (REP) actually defends against generative AI web crawlers, analyzing robots.txt configurations from 809 European news domains in depth and 256,442 domains at scale, and proposing a defense-tier framework describing how well-configured real-world robots.txt files are.",
+      "My bachelor's thesis classifies how well the Robots Exclusion Protocol (REP) actually defends against generative AI web crawlers, analyzing robots.txt configurations from 809 European news domains in depth and proposing a defense-tier framework describing how well-configured real-world robots.txt files are.",
     problem:
       "Robots.txt is the main mechanism sites use to opt out of AI crawling, but it was unclear how consistently sites actually configure it correctly, and existing analysis tooling hadn't been validated against the current RFC 9309 specification.",
     stakeholders: [
@@ -288,9 +288,9 @@ export const projects: Project[] = [
       "Respond fully to examiner feedback on methodology and framing",
     ],
     solution:
-      "Fixed 4 bugs in the SCA codebase to bring it in line with RFC 9309, then ran it across 809 European news domains for close analysis and 256,442 domains for scale, computing a compliance-score formula per domain and grouping results into defense tiers. Generated a full set of Matplotlib figures to answer each research question, and revised the compliance-score formula and framing in response to examiner feedback on statistical tests and validation limitations.",
+      "Fixed 4 bugs in the SCA codebase to bring it in line with RFC 9309, then ran it across 809 European news domains for close analysis computing a compliance-score formula per domain and grouping results into defense tiers. Generated a full set of Matplotlib figures to answer each research question, and revised the compliance-score formula and framing in response to examiner feedback on statistical tests and validation limitations.",
     architecture: {
-      diagram: `robots.txt corpus (809 / 256,442 domains)
+      diagram: `robots.txt corpus (809 domains)
       |
       v
 +---------------------+      +--------------------------+
@@ -322,7 +322,7 @@ export const projects: Project[] = [
         headers: ["Sample", "Domains", "Purpose"],
         rows: [
           ["Close analysis", "809", "European news domains, in-depth defense-tier classification"],
-          ["Scale analysis", "256,442", "Broader domain set for statistical patterns"],
+          ["Scale analysis", "809", " domain set for statistical patterns"],
         ],
         note: "Both samples were parsed with the RFC-9309-validated SCA tooling.",
       },
@@ -350,16 +350,16 @@ export const projects: Project[] = [
       { phase: "Phase 3: Revision", timeframe: "Late thesis", items: ["Examiner feedback", "Statistical test revisions", "Final submission"] },
     ],
     metrics: [
-      { group: "Scale", items: ["809 domains analyzed in depth", "256,442 domains analyzed at scale"] },
+      { group: "Scale", items: ["809 domains analyzed in depth"] },
       { group: "Tooling", items: ["4 SCA bugs fixed", "Validated against RFC 9309"] },
       { group: "Output", items: ["Full defense-tier classification", "Matplotlib figure set for RQ1–RQ3"] },
     ],
     insight:
-      "Before trusting any conclusion at scale, I had to trust the tool producing the numbers — and that meant validating it against the spec myself, bug by bug.",
+      "Before trusting any conclusion at scale, I had to trust the tool producing the numbers, and that meant validating it against the spec myself, bug by bug.",
   },
   {
     slug: "redriver-internal-platform",
-    title: "Internal Collaboration Platform — RedRiver Consulting",
+    title: "Internal Collaboration Platform, RedRiver Consulting",
     cardTitle: "RedRiver Internal Platform",
     summary:
       "A real-time internal web application built during a full-stack internship using ASP.NET Core, Angular, and SignalR.",
@@ -393,10 +393,10 @@ export const projects: Project[] = [
     objectives: [
       "Ship real-time collaborative features without regressing existing functionality",
       "Resolve critical production bugs",
-      "Work effectively inside an existing Agile team — stand-ups, sprint planning, and code review",
+      "Work effectively inside an existing Agile team, stand-ups, sprint planning, and code review",
     ],
     solution:
-      "Implemented SignalR-based real-time features so multiple users could see live, collaborative updates in the application, built out functionality across the Angular 19–20 frontend and ASP.NET Core backend with MySQL, and worked through a backlog of production bugs to improve stability — all while participating in daily stand-ups, sprint planning, and peer code reviews.",
+      "Implemented SignalR-based real-time features so multiple users could see live, collaborative updates in the application, built out functionality across the Angular 19–20 frontend and ASP.NET Core backend with MySQL, and worked through a backlog of production bugs to improve stability, all while participating in daily stand-ups, sprint planning, and peer code reviews.",
     architecture: {
       diagram: `Angular 19–20 client
       |
