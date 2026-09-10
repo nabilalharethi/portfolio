@@ -7,13 +7,13 @@ import { PageHeader, Section } from "@/components/site/primitives";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Nabil Al-Harethi | AI Strategy and Product Roles" },
+      { title: "Contact Nabil Al-Harethi | Full Stack Developer" },
       {
         name: "description",
         content:
-          "Get in touch about AI strategy, technical product management, digital transformation, and AI solutions roles or projects in Sweden.",
+          "Get in touch about full-stack developer roles or AI-integration projects in Sweden.",
       },
-      { property: "og:title", content: "Contact Nabil Al-Harethi | AI Strategy and Product Roles" },
+      { property: "og:title", content: "Contact Nabil Al-Harethi | Full Stack Developer" },
       {
         property: "og:description",
         content: "Email, LinkedIn, and a short message form.",
@@ -35,7 +35,7 @@ function Contact() {
       <PageHeader
         eyebrow="Contact"
         title="Contact"
-        intro="I am open to opportunities within AI strategy, technical product management, digital transformation, and AI solutions. If you want to discuss a role, project, or collaboration, feel free to contact me."
+        intro="I am open to full-stack developer roles and AI-integration projects. If you want to discuss a role, project, or collaboration, feel free to contact me."
       />
 
       <Section>

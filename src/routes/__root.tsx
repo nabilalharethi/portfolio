@@ -85,20 +85,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
         title: SITE_LIVE
-          ? "Nabil Al-Harethi | AI Strategy Consultant & Technical Product Manager"
+          ? "Nabil Al-Harethi | Full Stack Developer"
           : "Nabil Al-Harethi | Site Under Construction",
       },
       {
         name: "description",
         content:
-          "Portfolio of Nabil Al-Harethi, focusing on AI strategy, technical product management, responsible AI, digital transformation, and human-centered AI systems.",
+          "Portfolio of Nabil Al-Harethi, a full-stack developer working across React, Next.js, Angular, and AI-integrated web applications.",
       },
       { name: "author", content: "Nabil Al-Harethi" },
-      { property: "og:title", content: "Nabil Al-Harethi | AI Strategy & Product Portfolio" },
+      { property: "og:title", content: "Nabil Al-Harethi | Full Stack Developer" },
       {
         property: "og:description",
         content:
-          "AI strategy, responsible AI governance, and technical product management case studies from Växjö, Sweden.",
+          "Full-stack development and AI-integration projects from Växjö, Sweden.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -7,20 +7,20 @@ import { ProjectCard, Section, Tag } from "@/components/site/primitives";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nabil Al-Harethi | AI Strategy Consultant & Technical Product Manager" },
+      { title: "Nabil Al-Harethi | Full Stack Developer" },
       {
         name: "description",
         content:
-          "AI strategy, product thinking, and technical execution. Case studies in AI readiness, human-in-the-loop product design, AI ROI modelling, and responsible AI governance.",
+          "Full stack developer with production experience across React, Next.js, and Angular, integrating LLM-powered functionality. Projects in full-stack development, AI integration, data engineering, and research.",
       },
       {
         property: "og:title",
-        content: "Nabil Al-Harethi | AI Strategy Consultant & Technical Product Manager",
+        content: "Nabil Al-Harethi | Full Stack Developer",
       },
       {
         property: "og:description",
         content:
-          "I help organizations design responsible AI systems, evaluate business impact, and bridge technical teams and business stakeholders.",
+          "I build user-facing web applications and integrate LLM-powered features, bridging frontend, backend, and AI.",
       },
     ],
   }),
@@ -41,22 +41,22 @@ function Home() {
           </span>
 
           <h1 className="mt-10 display-xl">
-            AI Strategy
+            Full Stack
             <br />
-            <span className="text-muted-foreground">Architect</span>
+            <span className="text-muted-foreground">Developer</span>
           </h1>
 
           <div className="mt-12 grid items-end gap-10 md:grid-cols-2">
             <p className="max-w-lg text-xl leading-tight md:text-2xl">
-              I help organizations design responsible AI systems, evaluate business impact, and
-              bridge the gap between technical teams and business stakeholders.
+              I build user-facing web applications and integrate LLM-powered functionality — with
+              a strong frontend focus across React, Next.js, and Angular.
             </p>
             <div className="flex flex-wrap gap-3 md:justify-end">
               <Link
                 to="/portfolio"
                 className="inline-flex items-center gap-2 bg-ink px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-ink-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
               >
-                View Portfolio
+                View Projects
                 <ArrowRight className="size-4" />
               </Link>
               <Link
@@ -115,8 +115,8 @@ function Home() {
       <div>
         <Section
           eyebrow="Selected Projects"
-          title="Case studies with strategy, design, and numbers"
-          intro="Each project documents the business problem, the proposed solution, the architecture, the business case, the risks, and the roadmap."
+          title="Things I've built, end to end"
+          intro="Each project documents the problem, the solution, the architecture, the technical risks, and how it shipped."
         >
           <div className="grid gap-6 md:grid-cols-2">
             {projects.map((p) => (
@@ -136,7 +136,7 @@ function Home() {
       </div>
 
 
-      <Section eyebrow="Core Capabilities" title="Skills snapshot">
+      <Section eyebrow="Skills" title="Skills snapshot">
         <div className="grid gap-8 md:grid-cols-3">
           {skillGroups.map((g) => (
             <div key={g.group} className="border-t-2 border-border pt-5">
@@ -154,7 +154,7 @@ function Home() {
       </Section>
 
       <div className="border-y-2 border-border bg-surface">
-        <Section eyebrow="Education and Specialization" title="Where the method comes from">
+        <Section eyebrow="Education" title="Where the method comes from">
           <div className="grid gap-6 lg:grid-cols-3">
             {education.map((e) => (
               <div key={e.degree} className="border-2 border-border bg-card p-7">
@@ -180,8 +180,7 @@ function Home() {
           Let&rsquo;s Connect
         </h2>
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-foreground/70">
-          I am open to roles and projects within AI strategy, technical product management, digital
-          transformation, and AI solutions.
+          I am open to full-stack developer roles and AI-integration projects in Sweden and remotely.
         </p>
         <div className="mt-12 flex flex-wrap justify-center gap-4">
           <a

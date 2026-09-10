@@ -11,7 +11,7 @@ export function Footer() {
           </p>
 
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            AI strategy, technical product management, and responsible AI solutions. Based in{" "}
+            Full-stack development and AI integration — React, Next.js, Angular. Based in{" "}
             {profile.location}.
           </p>
         </div>
@@ -26,16 +26,6 @@ export function Footer() {
             <li>
               <Link to="/portfolio" className="hover:text-foreground">
                 Projects
-              </Link>
-            </li>
-            <li>
-              <Link to="/capabilities" className="hover:text-foreground">
-                Capabilities
-              </Link>
-            </li>
-            <li>
-              <Link to="/insights" className="hover:text-foreground">
-                Insights
               </Link>
             </li>
           </ul>

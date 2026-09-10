@@ -72,14 +72,7 @@ function CaseStudy() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {project.summary}
           </p>
-          <Link
-            to="/demos"
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-ink-foreground transition-colors hover:bg-ink/90"
-          >
-            Try the live demo
-            <ArrowRight className="size-4" />
-          </Link>
-          <div className="mt-6 flex flex-wrap gap-1.5">
+          <div className="mt-8 flex flex-wrap gap-1.5">
             {project.tags.map((t) => (
               <Tag key={t}>{t}</Tag>
             ))}
@@ -121,11 +114,11 @@ function CaseStudy() {
           </p>
         </Block>
 
-        <Block step="02" title="Business Problem">
+        <Block step="02" title="The Problem">
           <p className="text-base leading-relaxed text-muted-foreground">{project.problem}</p>
         </Block>
 
-        <Block step="03" title="Stakeholders">
+        <Block step="03" title="Users & Stakeholders">
           <BulletList items={project.stakeholders} columns={2} />
         </Block>
 
@@ -133,11 +126,11 @@ function CaseStudy() {
           <BulletList items={project.discovery} columns={2} />
         </Block>
 
-        <Block step="05" title="Objectives">
+        <Block step="05" title="Goals">
           <BulletList items={project.objectives} />
         </Block>
 
-        <Block step="06" title="Proposed Solution">
+        <Block step="06" title="Solution">
           <p className="text-base leading-relaxed text-muted-foreground">{project.solution}</p>
         </Block>
 
@@ -219,7 +212,7 @@ function CaseStudy() {
           </Block>
         ))}
 
-        <Block step="R1" title="Risk Analysis">
+        <Block step="R1" title="Technical Risks">
           <DataTable
             table={{
               title: "Risk matrix",
