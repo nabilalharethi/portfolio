@@ -3,7 +3,6 @@ export const profile = {
   title: "Full Stack Developer | React · Angular · TypeScript",
   location: "Växjö, Sweden",
   email: "nabilalharethi@gmail.com",
-  email: "nabillahrethi@gmail.com",
   linkedin: "https://www.linkedin.com/in/nabil-al-harethi-1b88a6122/",
   github: "https://github.com/nabilalharethi",
   //cv: "/nabil-al-harethi-cv.pdf",

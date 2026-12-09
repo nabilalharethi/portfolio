@@ -15,7 +15,7 @@ import { Footer } from "@/components/site/Footer";
 import { UnderConstruction } from "@/components/site/UnderConstruction";
 
 // Site-wide access gate. Flip to true when the site is ready to go live.
-const SITE_LIVE = true;
+const SITE_LIVE = false;
 
 
 function NotFoundComponent() {
