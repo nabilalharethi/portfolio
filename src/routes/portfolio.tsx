@@ -9,17 +9,17 @@ import { CapabilityChord } from "@/components/viz/advanced";
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "AI Strategy and Product Portfolio | Nabil Al-Harethi" },
+      { title: "Projects | Nabil Al-Harethi" },
       {
         name: "description",
         content:
-          "Selected projects demonstrating AI strategy, product design, technical implementation, and business analysis, with full case studies.",
+          "Selected full-stack and AI-integration projects, including a personal AI-powered HR app, a large-scale data pipeline, a bachelor's thesis, and internship work.",
       },
-      { property: "og:title", content: "AI Strategy and Product Portfolio | Nabil Al-Harethi" },
+      { property: "og:title", content: "Projects | Nabil Al-Harethi" },
       {
         property: "og:description",
         content:
-          "Case studies on AI readiness, human-in-the-loop document review, AI ROI modelling, and responsible AI governance.",
+          "Case studies covering full-stack development, LLM integration, data engineering, and research.",
       },
     ],
   }),
@@ -35,8 +35,8 @@ function Portfolio() {
     <>
       <PageHeader
         eyebrow="Portfolio"
-        title="Portfolio"
-        intro="Selected projects demonstrating AI strategy, product design, technical implementation, and business analysis."
+        title="Projects"
+        intro="Selected projects demonstrating full-stack development, AI integration, data engineering, and research."
       />
 
       <Section>
