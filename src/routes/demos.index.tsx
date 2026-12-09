@@ -67,7 +67,7 @@ function DemosIndex() {
           <Link
             key={d.to}
             to={d.to}
-            className="group rounded-xl border border-border bg-card p-7 transition-colors hover:border-primary/60"
+            className="group rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/60"
           >
             <d.icon className="size-6 text-primary" aria-hidden="true" />
             <h2 className="mt-5 text-lg font-bold tracking-tight">{d.title}</h2>

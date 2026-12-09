@@ -40,7 +40,7 @@ function Capabilities() {
           {capabilities.map((c, i) => (
             <div
               key={c.title}
-              className="grid gap-8 rounded-xl border border-border bg-card p-7 shadow-card md:grid-cols-[1.3fr_1fr] md:p-9"
+              className="grid gap-8 rounded-2xl border border-border bg-card p-7 shadow-card md:grid-cols-[1.3fr_1fr] md:p-9"
             >
               <div>
                 <span className="font-mono text-xs text-primary">

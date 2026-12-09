@@ -25,7 +25,7 @@ export function VizFigure({
   return (
     <figure className="border-2 border-border bg-card">
       <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-border px-5 py-4">
-        <h3 className="font-display text-sm font-extrabold uppercase tracking-tight">
+        <h3 className="font-display text-sm font-semibold tracking-tight">
           <span className="mr-2 font-mono text-xs font-medium text-primary">{number}</span>
           {title}
         </h3>

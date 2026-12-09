@@ -50,7 +50,7 @@ function Portfolio() {
               className={cn(
                 "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
                 filter === f
-                  ? "border-ink bg-ink text-ink-foreground"
+                  ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-background text-muted-foreground hover:bg-accent",
               )}
             >

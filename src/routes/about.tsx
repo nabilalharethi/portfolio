@@ -45,7 +45,7 @@ function About() {
             </p>
             <p>My goal is to help organizations adopt AI in a way that is practical, responsible, and valuable.</p>
           </div>
-          <div className="rounded-xl border border-border bg-surface p-7">
+          <div className="rounded-2xl border border-border bg-surface p-7">
             <p className="eyebrow">In short</p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{profile.intro}</p>
           </div>
@@ -60,7 +60,7 @@ function About() {
               "However, I realized that building technology is only one part of the problem. The bigger challenge is deciding what should be built, why it should be built, how it creates business value, and how people will actually use it.",
               "This led me to specialize in AI strategy, digital transformation, organizational change, AI innovation management, and UX design for AI.",
             ].map((p, i) => (
-              <div key={i} className="rounded-xl border border-border bg-card p-7">
+              <div key={i} className="rounded-2xl border border-border bg-card p-7">
                 <span className="font-mono text-xs text-primary">0{i + 1}</span>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p}</p>
               </div>
@@ -72,7 +72,7 @@ function About() {
       <Section eyebrow="What I Bring" title="Four perspectives on every AI decision">
         <div className="grid gap-6 sm:grid-cols-2">
           {whatIBring.map((b) => (
-            <div key={b.title} className="rounded-xl border border-border bg-card p-7 shadow-card">
+            <div key={b.title} className="rounded-2xl border border-border bg-card p-7 shadow-card">
               <h3 className="text-lg font-semibold">{b.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
             </div>

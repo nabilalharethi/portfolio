@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProject, projects } from "@/data/projects";
+import { heroFor } from "@/data/heroes";
 import { BulletList, DataTable, Diagram, Section, Tag } from "@/components/site/primitives";
 import { ProjectVisuals } from "@/components/viz/charts";
 
@@ -57,8 +58,18 @@ function CaseStudy() {
 
   return (
     <>
-      <header className="border-b border-border bg-surface">
-        <div className="container-page py-14 md:py-16">
+      <header className="relative isolate overflow-hidden border-b border-border">
+        {heroFor(project.slug) && (
+          <>
+            <img
+              src={heroFor(project.slug)}
+              alt=""
+              className="absolute inset-0 -z-20 size-full object-cover opacity-55"
+            />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/75 to-background/20" />
+          </>
+        )}
+        <div className="container-page pt-32 pb-14 md:pt-44 md:pb-20">
           <Link
             to="/portfolio"
             className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground"
@@ -66,7 +77,7 @@ function CaseStudy() {
             <ArrowLeft className="size-4" />
             Portfolio
           </Link>
-          <h1 className="mt-8 max-w-4xl text-3xl font-bold leading-[1.08] md:text-5xl">
+          <h1 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-6xl">
             {project.title}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -74,7 +85,7 @@ function CaseStudy() {
           </p>
           <Link
             to="/demos"
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-ink-foreground transition-colors hover:bg-ink/90"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
           >
             Try the live demo
             <ArrowRight className="size-4" />
@@ -107,14 +118,6 @@ function CaseStudy() {
       </header>
 
       <div className="container-page">
-        <img
-          src={project.image}
-          alt={`${project.cardTitle} visual summary`}
-          width={1280}
-          height={800}
-          className="mt-12 w-full rounded-xl border border-border object-cover"
-        />
-
         <Block step="01" title="Executive Summary">
           <p className="text-base leading-relaxed text-muted-foreground">
             {project.executiveSummary}

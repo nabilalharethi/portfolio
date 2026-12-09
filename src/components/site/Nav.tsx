@@ -1,90 +1,106 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Mail, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { profile } from "@/data/site";
+import { CommandMenu, pages } from "@/components/site/CommandMenu";
 
-const links = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/portfolio", label: "Projects" },
-  { to: "/demos", label: "Demos" },
-  { to: "/capabilities", label: "Capabilities" },
-  { to: "/insights", label: "Insights" },
-  { to: "/contact", label: "Contact" },
-] as const;
+// Live local time for the yellow chip (Sweden). Change timeZone if you like.
+function useLocalTime() {
+  const [t, setT] = useState("");
+  useEffect(() => {
+    const fmt = () =>
+      new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Europe/Stockholm",
+      }).format(new Date());
+    setT(fmt());
+    const id = setInterval(() => setT(fmt()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  return t;
+}
 
 export function Nav() {
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [cmd, setCmd] = useState(false);
+  const time = useLocalTime();
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-border bg-background">
-      <div className="container-page flex h-16 items-center justify-between gap-6">
-        <Link to="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="flex size-8 items-center justify-center bg-ink font-display text-[13px] font-extrabold tracking-tight text-ink-foreground">
-            NA
-          </span>
-          <span className="hidden font-display text-sm font-extrabold uppercase tracking-tight sm:block">
-            {profile.name}
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              activeOptions={{ exact: l.to === "/" }}
-              className="px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
+    <>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+        <div className="flex items-start justify-between gap-4 px-5 pt-4 md:px-8 md:pt-5">
           <Link
-            to="/resume"
-            className="hidden items-center gap-2 bg-ink px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-foreground transition-colors hover:bg-primary hover:text-primary-foreground md:inline-flex"
+            to="/"
+            onClick={() => setMenu(false)}
+            className="pointer-events-auto font-display text-lg font-semibold tracking-tight"
           >
-            Resume
+            Nabil AL-Harethi
           </Link>
-          <button
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-9 items-center justify-center border-2 border-border text-foreground md:hidden"
-          >
-            {open ? <X className="size-4" /> : <Menu className="size-4" />}
-          </button>
-        </div>
-      </div>
 
-      {open && (
-        <div className="border-t-2 border-border bg-background md:hidden">
-          <nav className="container-page flex flex-col py-3">
-            {links.map((l) => (
+          <nav className="pointer-events-auto glass hidden items-center gap-0.5 rounded-full p-1 lg:flex">
+            {pages.slice(1, 7).map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                onClick={() => setOpen(false)}
-                className="py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground"
+                className="rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "bg-foreground/10 text-foreground" }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="pointer-events-auto flex items-center gap-1.5">
+            <span
+              title="Local time in Sweden"
+              className="inline-flex h-9 min-w-9 items-center justify-center rounded-lg bg-primary px-2.5 font-mono text-[11px] font-medium text-primary-foreground"
+            >
+              {time || "··:··"}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCmd(true)}
+              className="glass hidden h-9 items-center rounded-lg px-3 font-mono text-[11px] text-foreground transition-colors hover:bg-foreground/15 sm:inline-flex"
+            >
+              ctrl K
+            </button>
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label="Email"
+              className="glass inline-flex size-9 items-center justify-center rounded-lg transition-colors hover:bg-foreground/15"
+            >
+              <Mail className="size-4" />
+            </a>
+            <button
+              type="button"
+              aria-label={menu ? "Close menu" : "Open menu"}
+              onClick={() => setMenu((v) => !v)}
+              className="glass inline-flex size-9 items-center justify-center rounded-lg lg:hidden"
+            >
+              {menu ? <X className="size-4" /> : <Menu className="size-4" />}
+            </button>
+          </div>
+        </div>
+
+        {menu && (
+          <nav className="pointer-events-auto glass mx-5 mt-3 flex flex-col rounded-2xl p-3 lg:hidden">
+            {pages.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                onClick={() => setMenu(false)}
+                className="rounded-lg px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-muted-foreground"
                 activeProps={{ className: "text-foreground" }}
                 activeOptions={{ exact: l.to === "/" }}
               >
                 {l.label}
               </Link>
             ))}
-            <Link
-              to="/resume"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center gap-2 self-start bg-ink px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-foreground"
-            >
-              Resume
-            </Link>
           </nav>
-        </div>
-      )}
-    </header>
+        )}
+      </header>
+      <CommandMenu open={cmd} onOpenChange={setCmd} />
+    </>
   );
 }

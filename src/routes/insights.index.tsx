@@ -53,7 +53,7 @@ function Insights() {
                 </p>
               </div>
 
-              <h2 className="mt-5 font-display text-xl font-extrabold uppercase leading-[1.05] tracking-tight md:text-2xl">
+              <h2 className="mt-5 font-display text-xl font-semibold leading-[1.05] tracking-tight md:text-2xl">
                 <Link
                   to="/insights/$slug"
                   params={{ slug: a.slug }}

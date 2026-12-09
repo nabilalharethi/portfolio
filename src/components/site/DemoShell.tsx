@@ -52,7 +52,7 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={`rounded-xl border border-border bg-card p-6 md:p-7 ${className}`}>
+    <section className={`rounded-2xl border border-border bg-card p-6 md:p-7 ${className}`}>
       {title ? <h2 className="text-sm font-bold tracking-tight">{title}</h2> : null}
       {description ? (
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{description}</p>

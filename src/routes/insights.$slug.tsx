@@ -45,7 +45,7 @@ function Article() {
             All insights
           </Link>
           <p className="eyebrow mt-8 text-primary">{article.category}</p>
-          <h1 className="mt-4 max-w-4xl font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tighter md:text-6xl">
+          <h1 className="mt-4 max-w-4xl font-display text-3xl font-semibold leading-[0.95] tracking-[-0.04em] md:text-6xl">
             {article.title}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -59,14 +59,14 @@ function Article() {
 
       <div className="container-page grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:py-20">
         <div className="min-w-0">
-          <p className="border-l-4 border-primary bg-surface p-5 font-display text-lg font-bold uppercase leading-snug tracking-tight">
+          <p className="border-l-4 border-primary bg-surface p-5 font-display text-lg font-bold leading-snug tracking-tight">
             {article.takeaway}
           </p>
 
           <div className="mt-12 space-y-12">
             {article.sections.map((s, i) => (
               <section key={s.heading}>
-                <h2 className="font-display text-xl font-extrabold uppercase leading-tight tracking-tight md:text-2xl">
+                <h2 className="font-display text-xl font-semibold leading-tight tracking-tight md:text-2xl">
                   <span className="mr-3 font-mono text-sm font-medium text-primary">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -92,7 +92,7 @@ function Article() {
           </div>
 
           <section className="mt-14">
-            <h2 className="font-display text-xl font-extrabold uppercase tracking-tight">
+            <h2 className="font-display text-xl font-semibold tracking-tight">
               What the research says
             </h2>
             <div className="mt-5 overflow-x-auto border-2 border-border">
@@ -120,7 +120,7 @@ function Article() {
           </section>
 
           <section className="mt-14 border-2 border-border bg-surface p-6">
-            <h2 className="font-display text-lg font-extrabold uppercase tracking-tight">
+            <h2 className="font-display text-lg font-semibold tracking-tight">
               How I apply this in practice
             </h2>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -134,7 +134,7 @@ function Article() {
           </section>
 
           <section className="mt-14">
-            <h2 className="font-display text-lg font-extrabold uppercase tracking-tight">
+            <h2 className="font-display text-lg font-semibold tracking-tight">
               References
             </h2>
             <ol className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground">
@@ -177,7 +177,7 @@ function Article() {
 
           <div className="mt-6 border-2 border-border bg-ink p-5 text-ink-foreground">
             <p className="eyebrow text-primary">Next</p>
-            <p className="mt-3 font-display text-base font-bold uppercase leading-snug">
+            <p className="mt-3 font-display text-base font-bold leading-snug">
               {next.title}
             </p>
             <Link

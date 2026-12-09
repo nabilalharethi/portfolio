@@ -38,7 +38,7 @@ function Resume() {
             href={profile.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-border bg-card p-6 text-sm font-semibold transition-colors hover:bg-accent"
+            className="flex items-center gap-3 rounded-2xl border border-border bg-card p-6 text-sm font-semibold transition-colors hover:bg-accent"
           >
             <Linkedin className="size-5 text-primary" />
             LinkedIn
@@ -47,14 +47,14 @@ function Resume() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-border bg-card p-6 text-sm font-semibold transition-colors hover:bg-accent"
+            className="flex items-center gap-3 rounded-2xl border border-border bg-card p-6 text-sm font-semibold transition-colors hover:bg-accent"
           >
             <Github className="size-5 text-primary" />
             GitHub
           </a>
           <a
             href={`mailto:${profile.email}`}
-            className="flex items-center gap-3 rounded-xl border border-border bg-card p-6 text-sm font-semibold transition-colors hover:bg-accent"
+            className="flex items-center gap-3 rounded-2xl border border-border bg-card p-6 text-sm font-semibold transition-colors hover:bg-accent"
           >
             <Mail className="size-5 text-primary" />
             Email
@@ -73,7 +73,7 @@ function Resume() {
       <Section eyebrow="Education" title="Education and specialization">
         <div className="grid gap-6 lg:grid-cols-3">
           {education.map((e) => (
-            <div key={e.degree} className="rounded-xl border border-border bg-card p-7">
+            <div key={e.degree} className="rounded-2xl border border-border bg-card p-7">
               <p className="font-mono text-xs text-muted-foreground">{e.period}</p>
               <h3 className="mt-3 text-base font-semibold leading-snug">{e.degree}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{e.school}</p>

@@ -1,74 +1,43 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-border bg-background">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <p className="font-display text-lg font-extrabold uppercase tracking-tight">
-            {profile.name}
-          </p>
+    <footer className="relative overflow-hidden border-t border-border">
+      <div className="container-page pt-20 pb-6 md:pt-28">
+        <p className="eyebrow">If that&rsquo;s you</p>
+        <a
+          href={`mailto:${profile.email}`}
+          className="group mt-4 block font-display text-[clamp(2.5rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.05em]"
+        >
+          let&rsquo;s make it
+          <span className="text-primary">*</span>
+          <ArrowUpRight className="ml-2 inline size-[0.6em] text-primary transition-transform group-hover:translate-x-2 group-hover:-translate-y-2" />
+        </a>
 
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            AI strategy, technical product management, and responsible AI solutions. Based in{" "}
-            {profile.location}.
-          </p>
-        </div>
-        <div>
-          <p className="eyebrow">Pages</p>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li>
-              <Link to="/about" className="hover:text-foreground">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link to="/portfolio" className="hover:text-foreground">
-                Projects
-              </Link>
-            </li>
-            <li>
-              <Link to="/capabilities" className="hover:text-foreground">
-                Capabilities
-              </Link>
-            </li>
-            <li>
-              <Link to="/insights" className="hover:text-foreground">
-                Insights
-              </Link>
-            </li>
+        <div className="mt-16 grid gap-8 font-mono text-xs text-muted-foreground md:grid-cols-4">
+          <div>
+            <p className="text-foreground">{profile.name}</p>
+            <p className="mt-1.5">{profile.location}</p>
+          </div>
+          <ul className="space-y-1.5">
+            <li><Link to="/portfolio" className="hover:text-foreground">Projects</Link></li>
+            <li><Link to="/capabilities" className="hover:text-foreground">Capabilities</Link></li>
+            <li><Link to="/insights" className="hover:text-foreground">Insights</Link></li>
+          </ul>
+          <ul className="space-y-1.5">
+            <li><Link to="/about" className="hover:text-foreground">About</Link></li>
+            <li><Link to="/resume" className="hover:text-foreground">Resume</Link></li>
+            <li><Link to="/contact" className="hover:text-foreground">Contact</Link></li>
+          </ul>
+          <ul className="space-y-1.5">
+            <li><a href={`mailto:${profile.email}`} className="hover:text-foreground">{profile.email}</a></li>
+            <li><a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a></li>
           </ul>
         </div>
-        <div>
-          <p className="eyebrow">Contact</p>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li>
-              <a href={`mailto:${profile.email}`} className="hover:text-foreground">
-                {profile.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-foreground"
-              >
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <Link to="/resume" className="hover:text-foreground">
-                Resume
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="container-page pb-10">
-        <div className="hairline" />
-        <p className="pt-6 text-xs text-muted-foreground">
+
+        <p className="mt-14 font-mono text-[11px] text-muted-foreground">
           © 2027 {profile.name}. All rights reserved.
         </p>
       </div>

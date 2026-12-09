@@ -40,7 +40,7 @@ function Contact() {
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr]">
-          <div className="rounded-xl border border-border bg-card p-7 shadow-card md:p-9">
+          <div className="rounded-2xl border border-border bg-card p-7 shadow-card md:p-9">
             {sent ? (
               <div>
                 <h2 className="text-xl font-semibold">Thank you for your message.</h2>
@@ -132,7 +132,7 @@ function Contact() {
           <div className="space-y-4">
             <a
               href={`mailto:${profile.email}`}
-              className="flex items-start gap-4 rounded-xl border border-border bg-surface p-6 transition-colors hover:bg-accent"
+              className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-6 transition-colors hover:bg-accent"
             >
               <Mail className="mt-0.5 size-5 text-primary" />
               <span>
@@ -144,7 +144,7 @@ function Contact() {
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="flex items-start gap-4 rounded-xl border border-border bg-surface p-6 transition-colors hover:bg-accent"
+              className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-6 transition-colors hover:bg-accent"
             >
               <Linkedin className="mt-0.5 size-5 text-primary" />
               <span>
@@ -158,7 +158,7 @@ function Contact() {
               href={profile.calendar}
               target="_blank"
               rel="noreferrer"
-              className="flex items-start gap-4 rounded-xl border border-border bg-surface p-6 transition-colors hover:bg-accent"
+              className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-6 transition-colors hover:bg-accent"
             >
               <Calendar className="mt-0.5 size-5 text-primary" />
               <span>
@@ -170,7 +170,7 @@ function Contact() {
             </a>
             <Link
               to="/resume"
-              className="flex items-start gap-4 rounded-xl border border-border bg-surface p-6 transition-colors hover:bg-accent"
+              className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-6 transition-colors hover:bg-accent"
             >
               <FileText className="mt-0.5 size-5 text-primary" />
               <span>
