@@ -5,20 +5,20 @@ import { PageHeader, Section } from "@/components/site/primitives";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Nabil Al-Harethi | Full Stack Developer" },
+      { title: "About Nabil Al-Harethi | AI Strategy and Digital Transformation" },
       {
         name: "description",
         content:
-          "Full-stack developer based in Växjö, Sweden, building web applications across React, Next.js, and Angular, with hands-on LLM and AI integration experience.",
+          "From full-stack developer to AI strategist: how I combine business analysis, responsible AI governance, and human-centered product design in Växjö, Sweden.",
       },
       {
         property: "og:title",
-        content: "About Nabil Al-Harethi | Full Stack Developer",
+        content: "About Nabil Al-Harethi | AI Strategy and Digital Transformation",
       },
       {
         property: "og:description",
         content:
-          "Background in full-stack software development, AI integration, and an MSc in Interactive AI Systems.",
+          "Background in software development, interactive AI systems, AI and data strategy, digital transformation, and business studies.",
       },
     ],
   }),
@@ -31,23 +31,19 @@ function About() {
       <PageHeader
         eyebrow="About"
         title="About Me"
-        intro={`I'm a full-stack developer based in ${profile.location}. My work spans React, Next.js, and Angular on the frontend, backend APIs and databases, and integrating LLM-powered features into real products.`}
+        intro={`I am an AI strategy and technology professional based in ${profile.location}. My background combines software development, interactive AI systems, AI and data strategy, digital transformation, and business studies.`}
       />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_0.8fr]">
           <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
             <p>
-              I like taking a project from idea to production, sketching the data model, building
-              the API, wiring up the frontend, and iterating from there. I'm equally comfortable
-              picking up an existing codebase and fixing what's broken as I am starting from a
-              blank repo.
+              I am especially interested in the space between technology and business. Many AI
+              projects fail not because the technology is impossible, but because the organization
+              lacks a clear strategy, users do not trust the system, or the solution does not fit
+              real business processes.
             </p>
-            <p>
-              Lately that's meant a lot of work at the intersection of full-stack development and
-              AI: integrating LLMs into real workflows, not just prototypes, and thinking carefully
-              about what an AI feature should and shouldn't be trusted to do on its own.
-            </p>
+            <p>My goal is to help organizations adopt AI in a way that is practical, responsible, and valuable.</p>
           </div>
           <div className="rounded-2xl border border-border bg-surface p-7">
             <p className="eyebrow">In short</p>
@@ -57,12 +53,12 @@ function About() {
       </Section>
 
       <div className="bg-surface py-2">
-        <Section eyebrow="Background" title="From coursework to production">
+        <Section eyebrow="My Story" title="From Developer to AI Strategist">
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              "I studied Computer Science at Linnaeus University: algorithms, data structures, software architecture, databases, and software development and started building full-stack projects and taking on internships alongside my degree.",
-              "Through internships at SITA.dev and RedRiver Consulting, I've shipped real features in production codebases: AI-powered HR platform work, real-time collaboration with SignalR, and fixing the kind of bugs that only show up once real users are on a system.",
-              "I'm now doing an MSc in Interactive AI Systems, going deeper into machine learning, human-computer interaction, and intelligent system design  while continuing to build full-stack projects on the side.",
+              "I started with software development because I wanted to understand how technology is built. Through full-stack projects and internships, I gained experience with React, Next.js, TypeScript, ASP.NET Core, databases, APIs, and LLM-powered features.",
+              "However, I realized that building technology is only one part of the problem. The bigger challenge is deciding what should be built, why it should be built, how it creates business value, and how people will actually use it.",
+              "This led me to specialize in AI strategy, digital transformation, organizational change, AI innovation management, and UX design for AI.",
             ].map((p, i) => (
               <div key={i} className="rounded-2xl border border-border bg-card p-7">
                 <span className="font-mono text-xs text-primary">0{i + 1}</span>
@@ -73,7 +69,7 @@ function About() {
         </Section>
       </div>
 
-      <Section eyebrow="What I Bring" title="Four things I bring to a team">
+      <Section eyebrow="What I Bring" title="Four perspectives on every AI decision">
         <div className="grid gap-6 sm:grid-cols-2">
           {whatIBring.map((b) => (
             <div key={b.title} className="rounded-2xl border border-border bg-card p-7 shadow-card">

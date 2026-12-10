@@ -11,9 +11,18 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as CapabilitiesRouteImport } from './routes/capabilities'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as DemosIndexRouteImport } from './routes/demos.index'
+import { Route as DemosAiReadinessRouteImport } from './routes/demos.ai-readiness'
+import { Route as DemosDocumentReviewRouteImport } from './routes/demos.document-review'
+import { Route as DemosGovernanceRouteImport } from './routes/demos.governance'
+import { Route as DemosRoiCalculatorRouteImport } from './routes/demos.roi-calculator'
+import { Route as InsightsIndexRouteImport } from './routes/insights.index'
+import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -26,9 +35,19 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CapabilitiesRoute = CapabilitiesRouteImport.update({
+  id: '/capabilities',
+  path: '/capabilities',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -41,6 +60,41 @@ const ResumeRoute = ResumeRouteImport.update({
   path: '/resume',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemosIndexRoute = DemosIndexRouteImport.update({
+  id: '/demos/',
+  path: '/demos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemosAiReadinessRoute = DemosAiReadinessRouteImport.update({
+  id: '/demos/ai-readiness',
+  path: '/demos/ai-readiness',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemosDocumentReviewRoute = DemosDocumentReviewRouteImport.update({
+  id: '/demos/document-review',
+  path: '/demos/document-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemosGovernanceRoute = DemosGovernanceRouteImport.update({
+  id: '/demos/governance',
+  path: '/demos/governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemosRoiCalculatorRoute = DemosRoiCalculatorRouteImport.update({
+  id: '/demos/roi-calculator',
+  path: '/demos/roi-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => InsightsRoute,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => InsightsRoute,
+} as any)
 const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   id: '/projects/$slug',
   path: '/projects/$slug',
@@ -50,51 +104,121 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/capabilities': typeof CapabilitiesRoute
   '/contact': typeof ContactRoute
+  '/insights': typeof InsightsRouteWithChildren
   '/portfolio': typeof PortfolioRoute
   '/resume': typeof ResumeRoute
+  '/demos/ai-readiness': typeof DemosAiReadinessRoute
+  '/demos/document-review': typeof DemosDocumentReviewRoute
+  '/demos/governance': typeof DemosGovernanceRoute
+  '/demos/roi-calculator': typeof DemosRoiCalculatorRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/demos/': typeof DemosIndexRoute
+  '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/capabilities': typeof CapabilitiesRoute
   '/contact': typeof ContactRoute
   '/portfolio': typeof PortfolioRoute
   '/resume': typeof ResumeRoute
+  '/demos/ai-readiness': typeof DemosAiReadinessRoute
+  '/demos/document-review': typeof DemosDocumentReviewRoute
+  '/demos/governance': typeof DemosGovernanceRoute
+  '/demos/roi-calculator': typeof DemosRoiCalculatorRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/demos': typeof DemosIndexRoute
+  '/insights': typeof InsightsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/capabilities': typeof CapabilitiesRoute
   '/contact': typeof ContactRoute
+  '/insights': typeof InsightsRouteWithChildren
   '/portfolio': typeof PortfolioRoute
   '/resume': typeof ResumeRoute
+  '/demos/ai-readiness': typeof DemosAiReadinessRoute
+  '/demos/document-review': typeof DemosDocumentReviewRoute
+  '/demos/governance': typeof DemosGovernanceRoute
+  '/demos/roi-calculator': typeof DemosRoiCalculatorRoute
+  '/insights/$slug': typeof InsightsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
+  '/demos/': typeof DemosIndexRoute
+  '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/contact' | '/portfolio' | '/resume' | '/projects/$slug'
+    | '/'
+    | '/about'
+    | '/capabilities'
+    | '/contact'
+    | '/insights'
+    | '/portfolio'
+    | '/resume'
+    | '/demos/ai-readiness'
+    | '/demos/document-review'
+    | '/demos/governance'
+    | '/demos/roi-calculator'
+    | '/insights/$slug'
+    | '/projects/$slug'
+    | '/demos/'
+    | '/insights/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/portfolio' | '/resume' | '/projects/$slug'
+  to:
+    | '/'
+    | '/about'
+    | '/capabilities'
+    | '/contact'
+    | '/portfolio'
+    | '/resume'
+    | '/demos/ai-readiness'
+    | '/demos/document-review'
+    | '/demos/governance'
+    | '/demos/roi-calculator'
+    | '/insights/$slug'
+    | '/projects/$slug'
+    | '/demos'
+    | '/insights'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/capabilities'
     | '/contact'
+    | '/insights'
     | '/portfolio'
     | '/resume'
+    | '/demos/ai-readiness'
+    | '/demos/document-review'
+    | '/demos/governance'
+    | '/demos/roi-calculator'
+    | '/insights/$slug'
     | '/projects/$slug'
+    | '/demos/'
+    | '/insights/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CapabilitiesRoute: typeof CapabilitiesRoute
   ContactRoute: typeof ContactRoute
+  InsightsRoute: typeof InsightsRouteWithChildren
   PortfolioRoute: typeof PortfolioRoute
   ResumeRoute: typeof ResumeRoute
+  DemosAiReadinessRoute: typeof DemosAiReadinessRoute
+  DemosDocumentReviewRoute: typeof DemosDocumentReviewRoute
+  DemosGovernanceRoute: typeof DemosGovernanceRoute
+  DemosRoiCalculatorRoute: typeof DemosRoiCalculatorRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
+  DemosIndexRoute: typeof DemosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -113,11 +237,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capabilities': {
+      id: '/capabilities'
+      path: '/capabilities'
+      fullPath: '/capabilities'
+      preLoaderRoute: typeof CapabilitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -134,6 +272,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResumeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demos/': {
+      id: '/demos/'
+      path: '/demos'
+      fullPath: '/demos/'
+      preLoaderRoute: typeof DemosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demos/ai-readiness': {
+      id: '/demos/ai-readiness'
+      path: '/demos/ai-readiness'
+      fullPath: '/demos/ai-readiness'
+      preLoaderRoute: typeof DemosAiReadinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demos/document-review': {
+      id: '/demos/document-review'
+      path: '/demos/document-review'
+      fullPath: '/demos/document-review'
+      preLoaderRoute: typeof DemosDocumentReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demos/governance': {
+      id: '/demos/governance'
+      path: '/demos/governance'
+      fullPath: '/demos/governance'
+      preLoaderRoute: typeof DemosGovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demos/roi-calculator': {
+      id: '/demos/roi-calculator'
+      path: '/demos/roi-calculator'
+      fullPath: '/demos/roi-calculator'
+      preLoaderRoute: typeof DemosRoiCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/': {
+      id: '/insights/'
+      path: '/'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
+      parentRoute: typeof InsightsRoute
+    }
+    '/insights/$slug': {
+      id: '/insights/$slug'
+      path: '/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
+      parentRoute: typeof InsightsRoute
+    }
     '/projects/$slug': {
       id: '/projects/$slug'
       path: '/projects/$slug'
@@ -144,13 +331,34 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface InsightsRouteChildren {
+  InsightsSlugRoute: typeof InsightsSlugRoute
+  InsightsIndexRoute: typeof InsightsIndexRoute
+}
+
+const InsightsRouteChildren: InsightsRouteChildren = {
+  InsightsSlugRoute: InsightsSlugRoute,
+  InsightsIndexRoute: InsightsIndexRoute,
+}
+
+const InsightsRouteWithChildren = InsightsRoute._addFileChildren(
+  InsightsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CapabilitiesRoute: CapabilitiesRoute,
   ContactRoute: ContactRoute,
+  InsightsRoute: InsightsRouteWithChildren,
   PortfolioRoute: PortfolioRoute,
   ResumeRoute: ResumeRoute,
+  DemosAiReadinessRoute: DemosAiReadinessRoute,
+  DemosDocumentReviewRoute: DemosDocumentReviewRoute,
+  DemosGovernanceRoute: DemosGovernanceRoute,
+  DemosRoiCalculatorRoute: DemosRoiCalculatorRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
+  DemosIndexRoute: DemosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

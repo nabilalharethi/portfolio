@@ -1,86 +1,80 @@
 export const profile = {
   name: "Nabil Al-Harethi",
-  title: "Full Stack Developer | React · Angular · TypeScript",
+  title: "AI Strategy Consultant | Technical Product Manager | AI Solutions Analyst",
   location: "Växjö, Sweden",
-  email: "nabilalharethi@gmail.com",
+  email: "nabillahrethi@gmail.com",
   linkedin: "https://www.linkedin.com/in/nabil-al-harethi-1b88a6122/",
   github: "https://github.com/nabilalharethi",
-  //cv: "/nabil-al-harethi-cv.pdf",
+  calendar: "https://cal.com/",
+  cv: "/nabil-al-harethi-cv.pdf",
+  badge:
+    "Available for AI Strategy, Technical Product Management, and IT Business roles in Sweden.",
   headline:
-    "I build user-facing web applications and integrate LLM-powered functionality, with a strong frontend focus across React, Next.js, and Angular.",
+    "I help organizations adopt AI responsibly by combining business strategy, human-centered UX, and technical implementation.",
   intro:
-    "I'm a full-stack developer with production experience building user-facing web applications and integrating LLM-powered functionality. My focus is React, Next.js, and Angular on the frontend, combined with TypeScript, backend APIs, databases, and AI integrations. I hold a BSc in Computer Science and I'm currently pursuing an MSc in Interactive AI Systems ,user-focused, collaborative, and comfortable taking ownership from idea to production while learning new technologies quickly.",
-  languages: [
-    { name: "English", level: "Fluent" },
-    { name: "Swedish", level: "Conversational" },
-    { name: "Arabic", level: "Native" },
-  ],
+    "I am an AI strategist and technical product professional with a background in full-stack software development and an MSc in Interactive AI Systems. My work focuses on translating business problems into AI-powered solutions that are technically feasible, ethically responsible, and valuable for end users. I combine knowledge from AI and Data Strategy, Digital Transformation, Organizational Change, AI Innovation Management, and UX Design for AI.",
 };
 
 export const focusCards = [
   {
-    title: "AI Application Development",
-    body: "LLM integration, generative AI, voice AI, prompt engineering, intent classification, and the Groq API.",
+    title: "AI Strategy",
+    body: "AI readiness assessment, use-case prioritization, data strategy, governance, ROI analysis, and digital transformation.",
   },
   {
-    title: "Frontend & UI",
-    body: "React, Next.js, and Angular 19–20, built with TypeScript, RxJS, Tailwind CSS, and a close eye on usability.",
+    title: "AI Product Management",
+    body: "Product discovery, user needs, human-in-the-loop UX, AI feature design, prototyping, and stakeholder alignment.",
   },
   {
-    title: "Backend & Data",
-    body: "Node.js, ASP.NET Core, REST APIs and Server Actions, backed by PostgreSQL, Supabase, MySQL, and SQL Server.",
+    title: "Technical Fluency",
+    body: "Software engineering background with experience in full-stack development, APIs, LLM integration, databases, and cloud deployment.",
   },
 ];
 
 export const skillGroups = [
   {
-    group: "AI Application Development",
+    group: "AI Strategy",
+    items: [
+      "AI and Data Strategy",
+      "Digital Transformation",
+      "Organizational Change",
+      "AI Innovation Management",
+      "AI Governance",
+      "Responsible AI",
+      "AI Roadmapping",
+      "Business Case Development",
+    ],
+  },
+  {
+    group: "AI Product",
+    items: [
+      "Product Discovery",
+      "User Experience Design for AI",
+      "Human-in-the-Loop Design",
+      "Explainable AI",
+      "AI UX Patterns",
+      "Stakeholder Management",
+      "Agile Delivery",
+      "Requirements Analysis",
+    ],
+  },
+  {
+    group: "Technical",
     items: [
       "LLM Integration",
-      "Generative AI",
-      "Voice AI",
       "Prompt Engineering",
-      "Intent Classification",
-      "Groq API",
-      "RAG / LangChain",
-    ],
-  },
-  {
-    group: "Frontend & UI",
-    items: [
+      "RAG Systems",
+      "APIs",
       "React",
       "Next.js",
-      "Angular 19–20",
       "TypeScript",
-      "JavaScript",
-      "RxJS",
-      "Tailwind CSS",
-      "SCSS",
-      "Bootstrap",
-    ],
-  },
-  {
-    group: "Backend & APIs",
-    items: [
       "Node.js",
+      "C#",
       "ASP.NET Core",
-      "Next.js API Routes",
-      "REST APIs",
-      "Server Actions",
-      "SignalR",
+      "PostgreSQL",
+      "Supabase",
+      "Git",
+      "CI/CD",
     ],
-  },
-  {
-    group: "Data",
-    items: ["PostgreSQL (Supabase)", "MySQL", "SQL Server", "Entity Framework Core"],
-  },
-  {
-    group: "Engineering Workflow",
-    items: ["Git", "GitHub", "CI/CD", "Vercel", "Postman", "npm", "Agile/Scrum", "Peer Code Reviews"],
-  },
-  {
-    group: "Additional Technologies",
-    items: ["Python", "Django", "Docker"],
   },
 ];
 
@@ -88,12 +82,14 @@ export const education = [
   {
     degree: "MSc — Interactive AI Systems",
     school: "Linnaeus University, Sweden",
-    period: "Aug 2026 – ongoing",
+    period: "2026 – ongoing",
     label: "Focus",
     items: [
-      "AI and machine learning",
-      "Human-computer interaction",
-      "Intelligent system design",
+      "Machine Learning for Interactive Systems",
+      "Explainable AI",
+      "Information Visualization",
+      "AI Ethics and Sustainability",
+      "Research Methods",
     ],
   },
   {
@@ -102,86 +98,107 @@ export const education = [
     period: "2022 – 2026",
     label: "Focus",
     items: [
-      "Algorithms and data structures",
-      "Software architecture",
+      "Software Design",
+      "Algorithms",
       "Databases",
-      "Software development",
+      "Object-Oriented Design",
+      "Software Testing",
     ],
   },
 ];
 
-export const workExperience = [
+export const capabilities = [
   {
-    role: "Fullstack AI Web Developer, Summer Internship",
-    company: "SITA.dev",
-    location: "Stockholm (Remote)",
-    period: "Jun 2026 – Aug 2026",
-    items: [
-      "Developed full-stack web applications with React, Next.js, TypeScript, Node.js, and PostgreSQL.",
-      "Contributed to AI-powered HR platform features involving LLMs, voice AI, and blockchain technologies.",
-      "Built and integrated frontend components, backend APIs, and database functionality across the stack.",
-      "Worked in an Agile startup environment with rapid feature development, testing, and iterative delivery.",
+    title: "AI Readiness Assessment",
+    body: "I help organizations evaluate whether they are ready for AI by reviewing data quality, workflows, technical infrastructure, governance, and organizational capability.",
+    deliverables: [
+      "AI maturity assessment",
+      "Opportunity map",
+      "Risk overview",
+      "Recommended next steps",
     ],
-    tools: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Generative AI", "Voice AI", "Git", "Agile/Scrum"],
   },
   {
-    role: "Full Stack Developer Intern",
-    company: "RedRiver Consulting and Software AB",
-    location: "Stockholm (Remote)",
-    period: "Dec 2025 – Apr 2026",
-    items: [
-      "Developed and maintained an internal web application using ASP.NET Core, Angular 19–20, and MySQL.",
-      "Implemented real-time features with SignalR for live collaborative updates.",
-      "Identified and resolved critical production bugs, improving system stability and reducing runtime errors.",
-      "Collaborated through daily stand-ups, sprint planning, and peer code reviews.",
+    title: "AI Use-Case Prioritization",
+    body: "I help companies identify and prioritize AI use cases based on business value, feasibility, risk, and data readiness.",
+    deliverables: ["Use-case inventory", "Prioritization matrix", "Business case summary"],
+  },
+  {
+    title: "AI Product Design",
+    body: "I design AI-powered product concepts with a focus on usability, trust, explainability, and human oversight.",
+    deliverables: [
+      "User flows",
+      "Wireframes",
+      "AI behavior specification",
+      "Prototype",
+      "UX evaluation plan",
     ],
-    tools: ["C#", "ASP.NET Core", "Angular 19–20", "TypeScript", "MySQL", "SignalR", "RxJS", "Git"],
+  },
+  {
+    title: "AI Business Case Development",
+    body: "I help organizations calculate expected ROI, implementation costs, and operational impact before investing in AI.",
+    deliverables: [
+      "ROI model",
+      "Cost-benefit analysis",
+      "Assumption sheet",
+      "Executive recommendation",
+    ],
+  },
+  {
+    title: "Responsible AI Governance",
+    body: "I help organizations create practical governance frameworks for AI adoption, including risk classification, human oversight, transparency, and compliance considerations.",
+    deliverables: [
+      "AI risk matrix",
+      "Governance checklist",
+      "Accountability map",
+      "Audit log requirements",
+    ],
   },
 ];
 
 export const workMethod = [
   {
     step: "01",
-    title: "Understand the Problem",
-    body: "I start by understanding the users, the workflow, and the constraints before writing any code.",
+    title: "Understand the Business",
+    body: "I start by understanding the business problem, stakeholders, users, costs, and current workflows.",
   },
   {
     step: "02",
-    title: "Design the Architecture",
-    body: "I sketch the data model, API surface, and how the frontend, backend, and any AI integration fit together.",
+    title: "Identify AI Opportunities",
+    body: "I evaluate where AI can create value and where it is not suitable.",
   },
   {
     step: "03",
-    title: "Build in Small Increments",
-    body: "I ship working slices end-to-end, frontend, backend, and data, rather than building each layer in isolation.",
+    title: "Assess Feasibility and Risk",
+    body: "I consider data availability, technical constraints, privacy, governance, and user trust.",
   },
   {
     step: "04",
-    title: "Test and Review",
-    body: "I test each feature manually and via peer code review, and pay attention to edge cases and error states.",
+    title: "Design the Solution",
+    body: "I create user flows, system architecture, AI behavior rules, and implementation roadmaps.",
   },
   {
     step: "05",
-    title: "Ship and Iterate",
-    body: "I deploy early, gather feedback, and keep iterating, treating the first version as a starting point, not the end.",
+    title: "Plan for Adoption",
+    body: "I include change management, training, feedback loops, and success metrics.",
   },
 ];
 
 export const whatIBring = [
   {
-    title: "Full-Stack Fluency",
-    body: "Comfortable across the stack: React, Next.js, and Angular on the frontend; Node.js and ASP.NET Core on the backend; PostgreSQL, Supabase, and MySQL for data.",
+    title: "Business Understanding",
+    body: "I can analyze business processes, identify AI opportunities, and build business cases with measurable value.",
   },
   {
-    title: "AI Integration",
-    body: "Hands-on experience wiring LLMs, voice AI, and RAG into real product features, not just prototypes.",
+    title: "Technical Understanding",
+    body: "I can communicate with engineers, understand system architecture, APIs, data pipelines, and LLM integration constraints.",
   },
   {
-    title: "Fast Learner",
-    body: "I pick up new frameworks and tools quickly, and I'm comfortable taking ownership from idea to production.",
+    title: "User-Centered Thinking",
+    body: "I focus on trust, explainability, usability, and human-in-the-loop design.",
   },
   {
-    title: "Collaborative Engineering",
-    body: "Experience working in Agile teams, stand-ups, sprint planning, and peer code review, as well as building solo, end to end.",
+    title: "Responsible AI",
+    body: "I consider governance, ethics, sustainability, data protection, and organizational impact.",
   },
 ];
