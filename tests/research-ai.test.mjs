@@ -1,0 +1,121 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createResearchService } from "../src/lib/research-ai.server.ts";
+
+const model = "deepseek/deepseek-v4.1-flash-1214-free";
+const origin = "https://www.nabil.se";
+const url = origin + "/api/research/ai";
+const clay = { task: "clayform", prompt: "Taller, in jade" };
+const plot = {
+  task: "plotwitness",
+  question: "Vilket språk ökade mest?",
+  columns: ["Layout 1", "Layout 4"],
+  rows: ["Swedish", "French"],
+  previous: "gain",
+};
+const edit = { steps: [2, 0, 0, 0, 0], finish: "Jade" };
+const plan = { op: "gain", columns: plot.columns, rows: [] };
+const send = (d, headers = {}) =>
+  new Request(url, {
+    method: "POST",
+    headers: { origin, "content-type": "application/json", ...headers },
+    body: JSON.stringify(d),
+  });
+function mock(answer, price = { request: "0.000000" }, status = 200) {
+  const calls = [];
+  const go = createResearchService("test-only-value", async (url, init) => {
+    calls.push({ url, init });
+    if (url.endsWith("/models")) return Response.json({ data: [{ id: model, pricing: price }] });
+    return Response.json(
+      {
+        choices: [{ finish_reason: "stop", message: { content: JSON.stringify(answer) } }],
+        detail: "upstream-private",
+      },
+      { status },
+    );
+  });
+  return { calls, go };
+}
+for (const [data, answer] of [
+  [clay, edit],
+  [plot, plan],
+])
+  test(data.task + " shares only selected input and returns a constrained proposal", async () => {
+    const { calls, go } = mock(answer);
+    const res = await go(send(data));
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("cache-control"), /no-store/);
+    assert.deepEqual(await res.json(), answer);
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].init.headers, undefined);
+    const { url, init } = calls[1];
+    assert.equal(url, "https://api.orcarouter.ai/v1/chat/completions");
+    assert.equal(init.redirect, "error");
+    assert.equal(init.headers.Authorization, "Bearer test-only-value");
+    const payload = JSON.parse(init.body);
+    assert.deepEqual(payload.model, model);
+    assert.ok(!payload.models);
+    const { task, ...fields } = data;
+    assert.deepEqual(JSON.parse(payload.messages[1].content), fields);
+  });
+test("keyless deployment, malformed, oversized, untrusted or extraneous inputs cannot invoke the provider", async () => {
+  const noKey = createResearchService(undefined, () => assert.fail());
+  assert.equal((await noKey(send(plot))).status, 503);
+  assert.equal((await (await noKey(new Request(url))).json()).configured, false);
+  const { go, calls } = mock(edit);
+  for (const request of [
+    send(clay, { origin: "https://example.com" }),
+    send(clay, { "sec-fetch-site": "cross-site" }),
+    send(clay, { "content-type": "text/plain" }),
+    send({ ...plot, values: [1] }),
+    send({ ...clay, log: [] }),
+    send({ ...plot, columns: ["A", "A"] }),
+    send({ ...plot, previous: "unknown" }),
+    send({ ...clay, prompt: "x".repeat(15000) }),
+    send({ ...plot, model: "paid" }),
+    send({ ...clay, prompt: " " }),
+  ]) {
+    assert.ok((await go(request)).status >= 400);
+  }
+  assert.equal(calls.length, 0);
+});
+test("rejects unknown edits, arbitrary text, invented labels, duplicates and extra fields", async () => {
+  for (const a of [
+    { ...edit, finish: "<script>" },
+    { steps: [6, 0, 0, 0, 0], finish: null },
+    { ...edit, steps: [0] },
+    { ...edit, html: "no" },
+    "text",
+    { clarify: true },
+  ]) {
+    assert.equal((await mock(a).go(send(clay))).status, 422);
+  }
+  for (const a of [
+    { ...plan, op: "execute" },
+    { ...plan, columns: ["x", "y"] },
+    { ...plan, columns: [] },
+    { ...plan, rows: ["French"] },
+    { ...plan, op: "compare", rows: ["French", "French"] },
+    { ...plan, number: 9 },
+  ]) {
+    assert.equal((await mock(a).go(send(plot))).status, 422);
+  }
+});
+test("price changes, provider errors and rate limits fail closed without retries or raw messages", async () => {
+  for (const p of [{ request: "0.01" }, {}, { request: "0", completion: 1 }]) {
+    const { calls, go } = mock(plan, p);
+    assert.equal((await go(send(plot))).status, 503);
+    assert.equal(calls.length, 1);
+  }
+  for (const code of [401, 429, 500]) {
+    const { calls, go } = mock(plan, undefined, code);
+    const r = await go(send(plot));
+    assert.equal(r.status, code === 429 ? 429 : 503);
+    assert.doesNotMatch(await r.text(), /upstream-private|test-only-value/);
+    assert.equal(calls.length, 2);
+  }
+  const { go, calls } = mock(plan);
+  for (let i = 0; i < 8; i++) assert.equal((await go(send(plot))).status, 200);
+  assert.equal((await go(send(plot))).status, 429);
+  assert.equal(calls.length, 9);
+});
