@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolicyReplay · Recommendation experiments</title><link rel="stylesheet" href="lab.css">
+<style>
+.duo{grid-template-columns:1fr 1.5fr}svg{display:block;width:100%;margin:12px auto}.legend{display:flex;gap:24px;flex-wrap:wrap;font-size:.92rem}b{color:#006453}.orange{color:#b64818}
+@media(max-width:805px){.duo{grid-template-columns:100%}}
+</style>
+<body class="replay"><main><header><a href="/projects/policyreplay">Nabil Al-Harethi</a><a href="/PolicyReplay.zip" download>Source ZIP</a><a href="#method">Method and sources</a></header>
+<div class="hero"><div class="eyebrow">Recommender systems · Counterfactual evaluation</div><h1>PolicyReplay</h1>
+<p class="lead">Would a new article recommender get more clicks than the logs suggest? Learn from feedback, freeze the policy and compare four estimates against a known simulator.</p></div>
+<div class="duo"><section class="pane">
+<h2>Design a run</h2>
+<label for="alpha">LinUCB exploration <output id="a"></output><input aria-label="LinUCB exploration" id="alpha" type="range" min="0" max="2" step=".1" value=".7"></label>
+<label for="eps">Random traffic in old logs <output id="e"></output><input aria-label="Random traffic in old logs" id="eps" type="range" min="1" max="100" step="1" value="25"></label>
+<label for="events">Evaluation events <output id="n"></output><input aria-label="Evaluation events" id="events" type="range" min="500" max="5000" step="500" value="2000"></label>
+<p class="small">Lower the random traffic to 1%. A few rarely shown articles can then carry most of the estimate.</p>
+<div class="buttons"><button class="primary" id="run">Run 30 trials</button><button id="reset">Reset</button></div>
+<p id="status" role="status"></p></section>
+<section class="pane"><h2>Learning cost</h2>
+<div class="legend"><b>Selected exploration</b><b class="orange">Greedy baseline</b></div>
+<svg id="chart" role="img" aria-label="Cumulative expected missed clicks over training" viewBox="0 0 540 218"></svg>
+<p id="regret"></p><small>Lower is better. Both methods get identical visitor features and the same random reward draws. The oracle always selects the best expected article.</small>
+</section></div>
+<section class="pane"><h2>Would you ship it?</h2>
+<div class="metrics" id="stats"></div>
+<div class="scroll"><table><thead><tr><th>Estimator</th><th>First run</th><th>Mean error</th><th>RMSE</th><th>Trials</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="small">The first run uses seed 42. Mean signed error and root mean squared error (RMSE) are in percentage points over 30 seeds. Lower RMSE means estimates are closer to the simulator on average.</p>
+<p id="note"></p>
+<button id="export">Download first-run log (CSV)</button>
+</section>
+<article id="method"><h2>Why naive replay can mislead</h2>
+<p>The simulated publisher shows one of four articles. Its old rule usually selects article 0 or 1 based on the first visitor feature. Only a random fraction of page views can show the other two. Keeping just the rows that agree with the new policy can overrepresent its most familiar decisions.</p>
+<h3>Learn first, evaluate separately</h3><p>LinUCB learns a separate ridge regression for each article over 1,200 synthetic views. Each choice combines expected reward and an uncertainty bonus. Evaluation switches off that bonus, freezes the weights and uses a separate random stream. The benchmark retrains for each seed.</p>
+<ul><li><b>Matched only</b> averages observed clicks when old and proposed articles agree.</li>
+<li><b>Direct</b> averages clipped reward predictions for the proposed article. True rewards follow a logistic curve, so a linear predictor can be biased.</li>
+<li><b>IPS</b> weights matching clicks by the inverse probability of the old choice.</li>
+<li><b>Doubly robust</b> adds a weighted correction for observed errors to the direct estimate.</li></ul>
+<p>Effective sample size is the squared sum of the weights divided by the sum of squared weights. Very small values signal a fragile estimate. No matches leaves the matched-only estimate undefined. Inverse weighting can produce estimates outside 0–100%. The simulator knows the true click probabilities for checking error. Live logs usually do not.</p>
+<h3>Research basis</h3><ul>
+<li>Li et al. (2010), <a href="https://arxiv.org/abs/1003.0146">a contextual bandit approach to personalized news recommendation</a>. This demo uses the disjoint linear model and synthetic visitors.</li>
+<li>Dudík, Langford &amp; Li (2011), <a href="https://arxiv.org/abs/1103.4601">Doubly Robust Policy Evaluation and Learning</a>. Here propensities are known and strictly positive.</li>
+</ul><p>This is a simulation. The results are specific to its reward assumptions and cannot establish a real product lift.</p></article>
+</main><script type="module" src="ui.mjs"></script></body></html>

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as d3 from "d3";
-import type { Project } from "@/data/projects";
+import type { Listing, Project } from "@/data/projects";
 import { useMeasure } from "@/lib/viz";
 import { VizFigure, VizLegend } from "./VizFigure";
 
@@ -339,7 +339,7 @@ export function ArchitectureTreemap({ project }: { project: Project }) {
 /* Chord — projects x capabilities across the portfolio                */
 /* ------------------------------------------------------------------ */
 
-export function CapabilityChord({ projects }: { projects: Project[] }) {
+export function CapabilityChord({ projects }: { projects: Listing[] }) {
   const { ref, width } = useMeasure<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -358,14 +358,14 @@ export function CapabilityChord({ projects }: { projects: Project[] }) {
       });
     });
 
-    const size = Math.min(Math.max(width, 360), 620);
+    const size = Math.min(Math.max(width, 520), 620);
     const height = size;
     const outer = size / 2 - 130;
     const inner = outer - 12;
 
-    const svg = d3.select(svgRef.current).attr("viewBox", `0 0 ${width} ${height}`);
+    const svg = d3.select(svgRef.current).attr("viewBox", `0 0 ${size} ${height}`);
     svg.selectAll("*").remove();
-    const g = svg.append("g").attr("transform", `translate(${width / 2},${height / 2})`);
+    const g = svg.append("g").attr("transform", `translate(${size / 2},${height / 2})`);
 
     const chords = d3.chord().padAngle(0.05).sortSubgroups(d3.descending)(matrix);
     const arc = d3.arc<d3.ChordGroup>().innerRadius(inner).outerRadius(outer);
@@ -428,8 +428,8 @@ export function CapabilityChord({ projects }: { projects: Project[] }) {
         how: "Chord diagram: arc marks around a circle for nodes, ribbon marks for links, position by angle.",
       }}
     >
-      <div ref={ref} className="mx-auto max-w-[640px]">
-        <svg ref={svgRef} role="img" aria-label="Portfolio chord diagram" />
+      <div ref={ref} className="mx-auto max-w-[640px] overflow-x-auto">
+        <svg ref={svgRef} className="w-full min-w-[520px]" role="img" aria-label="Portfolio chord diagram" />
       </div>
     </VizFigure>
   );

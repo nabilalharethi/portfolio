@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refrain · Interactive music map</title>
+<meta name="description" content="See where music repeats. Explore a recording, compare phrases by ear and find matches across changes in key.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script defer src="song.js"></script><script defer src="analysis.js"></script><script defer src="app.js"></script></head>
+<body><div style="background:#191923;color:#d4d1de;font:13px/1.4 Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;padding:9px 5%;position:relative;z-index:1"><a href="/projects/refrain" style="text-decoration:none;color:inherit">Nabil Al-Harethi · Portfolio</a><a href="/Refrain.zip" download style="color:inherit;text-underline-offset:3px">Source ZIP</a></div>
+<header><div class="wrap line">
+<a class="logo" href="./index.html"><img src="icon.svg" width="36" alt="">Refrain</a>
+<span class="brandnote">Interactive music map</span>
+<button id="guide" class="link">How it works</button>
+<button id="open" class="soft"><svg viewBox="0 0 24 24"><path d="M5 15v4h14v-4M12 15V4M7 9l5-5 5 5"/></svg>Open audio</button>
+<input hidden id="file" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a">
+</div></header>
+<main class="wrap">
+<section class="track line" aria-label="Audio player">
+<button class="play" id="full" aria-label="Play track" disabled></button>
+<div class="title"><label class="picker"><select id="track" aria-label="Select demo track"><option value="0">Glasshouse</option><option value="2">Glasshouse +2</option></select></label>
+<div id="subtitle">Original demo · 1:04</div></div>
+<div class="scope"><canvas id="wave" width="1600" height="128" role="slider" aria-label="Seek through the track" aria-valuemin="0" aria-valuenow="0" aria-valuemax="64" tabindex="0"></canvas><i id="progress"></i></div>
+<time id="clock">0:00</time>
+</section>
+<div id="notice" role="status">Synthesizing the demo…</div>
+<div class="studio">
+<section class="map">
+<div class="line heading"><h1>Similarity map</h1><div class="legend">Low <i></i> High</div></div>
+<div class="plot">
+<div id="y" class="axis"></div><div class="square">
+<canvas id="heat" tabindex="0" role="application" aria-label="Map of four-second passages. Left and right change A. Up and down change B. Press Enter to play the pair."></canvas>
+<i id="v"></i><i id="h"></i><i id="ring"></i><output id="hover" hidden></output>
+</div><div id="x" class="axis"></div></div>
+<p class="hint">Both axes show time. Pick a point to hear the two passages.</p>
+</section>
+<section class="side" aria-label="Comparison controls">
+<h2>Compare by</h2>
+<div class="modes" role="group" aria-label="Audio feature"><button data-mode="spectrum" aria-pressed="true">Spectrum</button><button data-mode="pitch">Pitch</button><button data-mode="aligned">Any key</button><button data-mode="energy">Energy</button></div>
+<p id="explain"></p>
+<div class="score line"><span><strong id="score">…</strong> similarity</span><span id="offset"></span></div>
+<div class="clips">
+<div class="clip line a"><b>A</b><time id="timeA"></time><canvas id="clipA" width="540" height="76" aria-hidden="true"></canvas><button id="a" class="play" aria-label="Play passage A"></button></div>
+<div class="clip line b"><b>B</b><time id="timeB"></time><canvas id="clipB" width="540" height="76" aria-hidden="true"></canvas><button id="b" class="play" aria-label="Play passage B"></button></div>
+</div>
+<button id="both" class="primary"><i class="play"></i><span>Play A then B</span></button>
+<div class="line rank"><h2>Closest matches to A</h2><span>4s clips</span></div>
+<div id="matches"></div>
+</section></div>
+<section class="cluster">
+<div class="line heading"><h2>Sound groups</h2><label><input id="filter" type="checkbox">Highlight A’s group</label></div>
+<p id="clusterNote">K-means groups similar passages. Select a colour on the timeline to move A.</p>
+<canvas id="groups" width="1960" height="54" tabindex="0" role="slider" aria-label="Choose passage A on the cluster timeline" aria-valuemin="0" aria-valuemax="60" aria-valuenow="8"></canvas>
+<div class="line"><span>0:00</span><span id="groupName"></span><span id="last"></span></div>
+</section>
+<section class="experiment">
+<div><small>Listening experiment</small><h2>What if the melody changes key?</h2>
+<p>In the second demo, the phrase at 0:08 returns two semitones higher at 0:40. Compare those same moments using Pitch, then Any key.</p></div>
+<button id="challenge" class="soft">Try the key change</button>
+</section>
+</main>
+<footer class="wrap line"><span>Refrain · Nabil Al-Harethi</span><button class="link" id="results">Benchmark &amp; method</button></footer>
+<dialog id="dialog" aria-labelledby="modalHeading"><form method="dialog"><button class="soft">Close</button></form>
+<h2 id="modalHeading">Reading the map</h2>
+<p>Every square compares two four-second clips. Read A across the bottom and B down the left. The bright diagonal compares each clip to itself. Look for shorter parallel streaks to find possible repeats.</p>
+<p>Select a square, then play both clips. Arrow keys move the selection while the map is focused. Enter plays the pair. Choosing a ranked match changes B. Moving A on the group strip finds its strongest separate match.</p>
+<h3>Compare the same pair four ways</h3>
+<p><b>Spectrum</b> tracks sound across frequency bands. <b>Pitch</b> follows the twelve pitch classes. <b>Any key</b> rotates the pitch profile through all twelve offsets to find the best fit. <b>Energy</b> only follows loudness changes. Switching modes keeps your selected pair.</p>
+<p>Each score measures feature similarity on a 0 to 1 scale. Scores depend on the selected features and distance scaling. They do not measure the probability of a chorus. The rankings exclude passages overlapping A and each other.</p>
+<h3>How the machine learning works</h3>
+<p>K-means learns up to five groups of passages within the current recording. The strip shows one group per starting time. Highlighting keeps the squares where both passages share A’s group. Any key uses the original pitch groups before rotation. Each new recording gets its own groups.</p>
+<h3>Try your own music</h3><p>Open a browser-supported audio file, 12 seconds to 4 minutes, up to 35 MB. Refrain processes the audio locally and clears it when you leave. Only complete four-second clips appear on the map.</p>
+<h3 id="benchmark">Retrieval benchmark</h3><p>How often did the highest-ranked match land within half a second of a known repeat?</p>
+<table><thead><tr><th>Feature</th><th>Same key</th><th>Up 2 semitones</th></tr></thead><tbody>
+<tr><td>Energy</td><td>51/144</td><td>17/144</td></tr>
+<tr><td>Spectrum</td><td>144/144</td><td>34/144</td></tr>
+<tr><td>Pitch</td><td>144/144</td><td>1/144</td></tr>
+<tr><td>Any key</td><td>144/144</td><td>144/144</td></tr>
+</tbody></table>
+<p>Each condition uses 12 generated tracks with 12 overlapping queries per track. The generator controls pitch and timing. The result tests retrieval on these fixtures only. Clustering quality, recordings by musicians and changes in tempo remain untested.</p>
+<h3>Research</h3>
+<p><a href="https://doi.org/10.1145/319463.319472" target="_blank" rel="noopener">Jonathan Foote, Visualizing Music and Audio Using Self-Similarity</a> (1999).</p>
+<p><a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C4/C4S2_SSM-TranspositionInvariance.html" target="_blank" rel="noopener">Meinard Müller, SSM, Transposition Invariance</a>, Fundamentals of Music Processing.</p>
+</dialog></body></html>

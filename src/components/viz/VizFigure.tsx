@@ -23,7 +23,7 @@ export function VizFigure({
   legend?: ReactNode;
 }) {
   return (
-    <figure className="border-2 border-border bg-card">
+    <figure className="min-w-0 border-2 border-border bg-card">
       <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-border px-5 py-4">
         <h3 className="font-display text-sm font-semibold tracking-tight">
           <span className="mr-2 font-mono text-xs font-medium text-primary">{number}</span>
@@ -31,7 +31,9 @@ export function VizFigure({
         </h3>
         {legend}
       </div>
-      <div className="px-3 py-5 sm:px-5">{children}</div>
+      <div className="overflow-x-auto px-3 py-5 sm:px-5">
+        <div className="min-w-[490px]">{children}</div>
+      </div>
       <figcaption className="grid gap-3 border-t-2 border-border px-5 py-4 text-xs leading-relaxed text-muted-foreground sm:grid-cols-3">
         <p>
           <span className="eyebrow block text-foreground">What — data</span>

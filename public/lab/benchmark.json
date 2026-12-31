@@ -1,0 +1,48 @@
+{
+  "n": 40,
+  "known": 32,
+  "macro_f1": 0.9372549019607843,
+  "sweep": [
+    {
+      "threshold": 0.4,
+      "auto": 35,
+      "wrong": 5,
+      "coverage": 0.875,
+      "risk": 0.14285714285714285,
+      "missed_reviews": 3
+    },
+    {
+      "threshold": 0.55,
+      "auto": 32,
+      "wrong": 3,
+      "coverage": 0.8,
+      "risk": 0.09375,
+      "missed_reviews": 2
+    },
+    {
+      "threshold": 0.7,
+      "auto": 26,
+      "wrong": 1,
+      "coverage": 0.65,
+      "risk": 0.038461538461538464,
+      "missed_reviews": 1
+    },
+    {
+      "threshold": 0.85,
+      "auto": 13,
+      "wrong": 0,
+      "coverage": 0.325,
+      "risk": 0.0,
+      "missed_reviews": 0
+    },
+    {
+      "threshold": 0.95,
+      "auto": 0,
+      "wrong": 0,
+      "coverage": 0.0,
+      "risk": null,
+      "missed_reviews": 0
+    }
+  ],
+  "model": "1aeaf5b44581"
+}

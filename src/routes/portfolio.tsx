@@ -9,17 +9,15 @@ import { CapabilityChord } from "@/components/viz/advanced";
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "AI Strategy and Product Portfolio | Nabil Al-Harethi" },
+      { title: "Applied AI Portfolio | Nabil Al-Harethi" },
       {
         name: "description",
-        content:
-          "Selected projects demonstrating AI strategy, product design, technical implementation, and business analysis, with full case studies.",
+        content: "Research projects, live experiments and case studies by Nabil Al-Harethi.",
       },
-      { property: "og:title", content: "AI Strategy and Product Portfolio | Nabil Al-Harethi" },
+      { property: "og:title", content: "Applied AI Portfolio | Nabil Al-Harethi" },
       {
         property: "og:description",
-        content:
-          "Case studies on AI readiness, human-in-the-loop document review, AI ROI modelling, and responsible AI governance.",
+        content: "Try PlotWitness, Clayform and other interactive AI systems.",
       },
     ],
   }),
@@ -36,7 +34,7 @@ function Portfolio() {
       <PageHeader
         eyebrow="Portfolio"
         title="Portfolio"
-        intro="Selected projects demonstrating AI strategy, product design, technical implementation, and business analysis."
+        intro="Try the experiments, inspect the data or read the case studies. Each project explores a decision someone makes with AI."
       />
 
       <Section>
@@ -59,14 +57,18 @@ function Portfolio() {
           ))}
         </div>
 
-        <div className="mt-10">
-          <PortfolioMatrix projects={visible.length ? visible : projects} />
-        </div>
+        <details className="mt-7">
+          <summary className="cursor-pointer text-sm font-medium">
+            Compare projects by capability
+          </summary>
+          <div className="mt-8">
+            <PortfolioMatrix projects={visible.length ? visible : projects} />
+          </div>
 
-        <div className="mt-8">
-          <CapabilityChord projects={visible.length ? visible : projects} />
-        </div>
-
+          <div className="mt-8">
+            <CapabilityChord projects={visible.length ? visible : projects} />
+          </div>
+        </details>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {visible.map((p) => (
             <ProjectCard key={p.slug} project={p} detailed />

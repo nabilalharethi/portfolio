@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperTrail · Evidence search and citation review</title>
+<link rel="stylesheet" href="lab.css"><style>
+form{display:flex;gap:8px}input[type=text]{min-width:0;flex:1}
+.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.result{display:grid;grid-template-columns:1fr minmax(145px,22%);gap:22px;border-top:1px solid var(--line);padding:24px 0}
+.result p{max-width:65ch;color:#242239;font-size:1.13rem}.result label{font-size:.92rem;margin:0}
+.source{display:block;font-weight:bold;max-width:62ch}.eyebrow{overflow-wrap:anywhere}
+#bench{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+#bench button{font-weight:400;text-align:left;font-size:.92rem}
+@media(max-width:680px){.settings,.result,#bench{display:block}.result label{margin:12px 0}.settings label{margin:12px 0}#bench button{display:block;margin:7px 0;width:100%}form{flex-direction:column}}
+</style>
+<body class="papers"><main><header><a href="/projects/papertrail">Nabil Al-Harethi</a><a href="/PaperTrail.zip" download>Source ZIP</a><a href="#method">Method and sources</a></header>
+<div class="hero"><div class="eyebrow">Retrieval · Evidence review</div><h1>PaperTrail</h1>
+<p class="lead">Search 36 research notes from 18 papers. Inspect how each note earned its rank, follow the original source and decide whether it answers the question.</p></div>
+<section class="pane" id="search">
+<form><input aria-label="Research question" type="text" id="q" maxlength="400" value="How can I verify factual claims in long outputs with citations?" required><button class="primary">Search notes</button></form>
+<div class="settings">
+<label>Ranking<select id="methodChoice"><option>BM25</option><option>Trigrams</option><option selected>Fusion</option><option>Fusion + MMR</option></select></label>
+<label>Number of notes<select id="k"><option>1</option><option selected>3</option><option>5</option></select></label>
+<label>Minimum matching terms<select id="gate"><option value="1">One</option><option value="2">Two</option></select></label>
+</div>
+<div class="row"><button id="sample">Try another question</button><button id="export">Export review</button></div>
+<p class="small">Changing the query or settings starts a new review. Export your decisions first if you need to keep them.</p>
+<p id="summary" role="status"></p><div id="results"></div>
+</section>
+<section class="pane"><h2>Retrieval benchmark</h2>
+<p>Compare rankings on 32 labeled questions and six unrelated questions. Change the minimum term count to trade missed questions against irrelevant answers.</p>
+<div class="scroll"><table><thead><tr><th>Ranking</th><th id="recall">Recall</th><th id="mrr">MRR</th><th>In scope rejected</th><th>Unrelated rejected</th></tr></thead><tbody id="report"></tbody></table></div>
+<details><summary>Inspect the questions and expected sources</summary><p class="small">Choose a question to test the selected ranking. The source keys identify the expected papers. A dash means no relevant paper.</p><div id="bench"></div></details></section>
+<article id="method"><h2>What counts as evidence?</h2>
+<p>The corpus consists of short, original summaries of methods and findings. They are reading notes, not verbatim passages. Check the paper before accepting a claim. This browser example retrieves notes without calling a text generator.</p>
+<h3>Four ways to rank</h3>
+<p>BM25 rewards informative word matches. The second method compares TF-IDF vectors of character trigrams. Fusion adds reciprocal rank contributions with a constant of 60. The last method uses maximal marginal relevance (MMR) to trade relevance against overlap with already selected notes.</p>
+<p>All four share a lexical gate. At least one note plus its title must match the selected number of unique query terms, capped at the query length after stopword removal. A rejected query returns no candidates. A match can still be irrelevant.</p>
+<h3>How to read the table</h3><p>Recall averages the fraction of expected papers present in the top notes for each in-scope question. Mean reciprocal rank (MRR) rewards finding the first relevant paper early. A miss scores zero. Unrelated questions are evaluated separately. The labels were written for this demonstration, so this is a development benchmark with no independent test set.</p>
+<h3>Scientific context</h3><p><a href="https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf">Reciprocal rank fusion</a> combines result lists. <a href="https://aclanthology.org/X98-1025/">MMR</a> motivates diversity. <a href="https://aclanthology.org/2023.emnlp-main.398/">ALCE</a> motivates keeping citation support separate from retrieval quality. The review labels here are manual. The demo does not reproduce the authors’ evaluation protocols.</p>
+<details><summary>All 18 papers</summary><ol id="sources"></ol></details></article>
+</main><script type="module" src="ui.mjs"></script></body></html>

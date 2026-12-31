@@ -1,86 +1,51 @@
+export { experience, highlights } from "./experience";
 export const profile = {
   name: "Nabil Al-Harethi",
-  title: "AI Strategy Consultant | Technical Product Manager | AI Solutions Analyst",
+  title: "AI Product Engineer",
   location: "Växjö, Sweden",
-  email: "nabillahrethi@gmail.com",
+  email: "nabilalharethi@gmail.com",
   linkedin: "https://www.linkedin.com/in/nabil-al-harethi-1b88a6122/",
   github: "https://github.com/nabilalharethi",
-  calendar: "https://cal.com/",
-  cv: "/nabil-al-harethi-cv.pdf",
-  badge:
-    "Available for AI Strategy, Technical Product Management, and IT Business roles in Sweden.",
-  headline:
-    "I help organizations adopt AI responsibly by combining business strategy, human-centered UX, and technical implementation.",
+  cv: "/Nabil_Al-Harethi_CV.pdf",
   intro:
-    "I am an AI strategist and technical product professional with a background in full-stack software development and an MSc in Interactive AI Systems. My work focuses on translating business problems into AI-powered solutions that are technically feasible, ethically responsible, and valuable for end users. I combine knowledge from AI and Data Strategy, Digital Transformation, Organizational Change, AI Innovation Management, and UX Design for AI.",
+    "Full-stack engineer and MSc student in Interactive AI Systems. I worked on an AI recruiting platform at SITA.dev and built real-time web features at RedRiver. I’m interested in making model outputs easier to inspect, test and correct.",
 };
-
-export const focusCards = [
-  {
-    title: "AI Strategy",
-    body: "AI readiness assessment, use-case prioritization, data strategy, governance, ROI analysis, and digital transformation.",
-  },
-  {
-    title: "AI Product Management",
-    body: "Product discovery, user needs, human-in-the-loop UX, AI feature design, prototyping, and stakeholder alignment.",
-  },
-  {
-    title: "Technical Fluency",
-    body: "Software engineering background with experience in full-stack development, APIs, LLM integration, databases, and cloud deployment.",
-  },
-];
-
 export const skillGroups = [
   {
-    group: "AI Strategy",
+    group: "Applied AI",
     items: [
-      "AI and Data Strategy",
-      "Digital Transformation",
-      "Organizational Change",
-      "AI Innovation Management",
-      "AI Governance",
-      "Responsible AI",
-      "AI Roadmapping",
-      "Business Case Development",
+      "LLM integration",
+      "intent classification",
+      "prompt design",
+      "human-in-the-loop workflows",
     ],
   },
   {
-    group: "AI Product",
+    group: "Development",
     items: [
-      "Product Discovery",
-      "User Experience Design for AI",
-      "Human-in-the-Loop Design",
-      "Explainable AI",
-      "AI UX Patterns",
-      "Stakeholder Management",
-      "Agile Delivery",
-      "Requirements Analysis",
-    ],
-  },
-  {
-    group: "Technical",
-    items: [
-      "LLM Integration",
-      "Prompt Engineering",
-      "RAG Systems",
-      "APIs",
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "C#",
+      "FastAPI",
+      "ASP.NET Core",
       "React",
       "Next.js",
-      "TypeScript",
-      "Node.js",
-      "C#",
-      "ASP.NET Core",
-      "PostgreSQL",
-      "Supabase",
-      "Git",
-      "CI/CD",
+      "Angular",
     ],
   },
+  {
+    group: "Data and tools",
+    items: ["SQL", "PostgreSQL", "MySQL", "Supabase", "Docker", "Git", "Postman", "CI/CD"],
+  },
+  {
+    group: "Languages",
+    items: ["Arabic (native)", "English (fluent)", "Swedish (professional working proficiency)"],
+  },
 ];
-
 export const education = [
   {
-    degree: "MSc — Interactive AI Systems",
+    degree: "MSc in Interactive AI Systems",
     school: "Linnaeus University, Sweden",
     period: "2026 – ongoing",
     label: "Focus",
@@ -93,7 +58,7 @@ export const education = [
     ],
   },
   {
-    degree: "BSc — Computer Science",
+    degree: "BSc in Computer Science, Software Technology",
     school: "Linnaeus University, Sweden",
     period: "2022 – 2026",
     label: "Focus",
@@ -109,96 +74,73 @@ export const education = [
 
 export const capabilities = [
   {
-    title: "AI Readiness Assessment",
-    body: "I help organizations evaluate whether they are ready for AI by reviewing data quality, workflows, technical infrastructure, governance, and organizational capability.",
+    title: "Applied AI",
+    body: "I build small experiments that make a prediction easier to question. In TriageLab, reviewers can see which words support a suggested route and decide when to handle a ticket themselves.",
     deliverables: [
-      "AI maturity assessment",
-      "Opportunity map",
-      "Risk overview",
-      "Recommended next steps",
+      "Classification and ranking",
+      "Retrieval with citations",
+      "Human review workflows",
     ],
   },
   {
-    title: "AI Use-Case Prioritization",
-    body: "I help companies identify and prioritize AI use cases based on business value, feasibility, risk, and data readiness.",
-    deliverables: ["Use-case inventory", "Prioritization matrix", "Business case summary"],
-  },
-  {
-    title: "AI Product Design",
-    body: "I design AI-powered product concepts with a focus on usability, trust, explainability, and human oversight.",
+    title: "Full-stack engineering",
+    body: "At SITA.dev I connected recruiting interfaces to APIs and data models. At RedRiver I worked across Angular, ASP.NET Core and real-time notifications.",
     deliverables: [
-      "User flows",
-      "Wireframes",
-      "AI behavior specification",
-      "Prototype",
-      "UX evaluation plan",
+      "React and Angular interfaces",
+      "FastAPI and ASP.NET Core services",
+      "Database migrations and API tests",
     ],
   },
   {
-    title: "AI Business Case Development",
-    body: "I help organizations calculate expected ROI, implementation costs, and operational impact before investing in AI.",
+    title: "Information visualization",
+    body: "I make aggregate results traceable to individual observations. In PlotWitness you can move from a score to the question, answer position and evidence behind it.",
     deliverables: [
-      "ROI model",
-      "Cost-benefit analysis",
-      "Assumption sheet",
-      "Executive recommendation",
+      "Linked charts and tables",
+      "Interactive filtering",
+      "Publication-ready SVG figures",
     ],
   },
   {
-    title: "Responsible AI Governance",
-    body: "I help organizations create practical governance frameworks for AI adoption, including risk classification, human oversight, transparency, and compliance considerations.",
+    title: "Human–AI interaction",
+    body: "I prototype interfaces where the person can reverse a choice, compare alternatives and question a recommendation. Clayform and Glide explore different ways of learning from input.",
     deliverables: [
-      "AI risk matrix",
-      "Governance checklist",
-      "Accountability map",
-      "Audit log requirements",
+      "Preference elicitation",
+      "Interaction prototypes",
+      "Review and correction tools",
     ],
+  },
+  {
+    title: "Evaluation",
+    body: "I compare systems on matched cases and test how sensitive the conclusions are to the data or metric. I separate results on simulated data from observations about people.",
+    deliverables: ["Paired model comparisons", "Reproducible benchmarks", "Study design"],
   },
 ];
-
+export const focusCards = capabilities.slice(0, 3);
+export const whatIBring = [...focusCards, capabilities[3]!];
 export const workMethod = [
   {
-    step: "01",
-    title: "Understand the Business",
-    body: "I start by understanding the business problem, stakeholders, users, costs, and current workflows.",
+    step: "1",
+    title: "Start with a decision",
+    body: "Identify the choice a person has to make and what a wrong answer would cost.",
   },
   {
-    step: "02",
-    title: "Identify AI Opportunities",
-    body: "I evaluate where AI can create value and where it is not suitable.",
+    step: "2",
+    title: "Build a baseline",
+    body: "Start with a simple rule or existing workflow so there is something concrete to compare.",
   },
   {
-    step: "03",
-    title: "Assess Feasibility and Risk",
-    body: "I consider data availability, technical constraints, privacy, governance, and user trust.",
+    step: "3",
+    title: "Make the evidence visible",
+    body: "Connect a prediction to the input, source or comparison behind it.",
   },
   {
-    step: "04",
-    title: "Design the Solution",
-    body: "I create user flows, system architecture, AI behavior rules, and implementation roadmaps.",
+    step: "4",
+    title: "Give people control",
+    body: "Let the person correct a suggestion and see what changes.",
   },
   {
-    step: "05",
-    title: "Plan for Adoption",
-    body: "I include change management, training, feedback loops, and success metrics.",
-  },
-];
-
-export const whatIBring = [
-  {
-    title: "Business Understanding",
-    body: "I can analyze business processes, identify AI opportunities, and build business cases with measurable value.",
-  },
-  {
-    title: "Technical Understanding",
-    body: "I can communicate with engineers, understand system architecture, APIs, data pipelines, and LLM integration constraints.",
-  },
-  {
-    title: "User-Centered Thinking",
-    body: "I focus on trust, explainability, usability, and human-in-the-loop design.",
-  },
-  {
-    title: "Responsible AI",
-    body: "I consider governance, ethics, sustainability, data protection, and organizational impact.",
+    step: "5",
+    title: "Test the limits",
+    body: "Check difficult cases and document where the result depends on an assumption.",
   },
 ];

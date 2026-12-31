@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisionSets · When should a model abstain?</title>
+<link rel="stylesheet" href="lab.css">
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair>div{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);background:#12172a;border:6px solid #12172a;border-radius:12px;gap:1px;margin:9px 0}
+.grid div{aspect-ratio:1;border-radius:1px}.key{margin-bottom:20px}.key b{color:#304cff}.key i{color:#a63613}
+#message{font-size:1.04rem;min-height:44px}.bar{margin:.36rem 0}.row button{flex:auto}
+</style>
+<body><main><header><a href="/projects/visionsets">Nabil Al-Harethi</a><a href="/VisionSets.zip" download>Source ZIP</a><a href="#method">Method and sources</a></header>
+<div class="hero"><div class="eyebrow">Vision · Uncertainty · Explainability</div><h1>VisionSets</h1>
+<p class="lead">A digit recognizer can sound certain and still be wrong. Shift the handwriting by one pixel, inspect the evidence and see when the model asks for help.</p></div>
+<div class="duo">
+<div class="pane"><h2>Inspect a sample</h2>
+<div class="pair"><div><b>Model input</b><div class="grid" id="pixels" role="img"></div></div><div><b>Attribution</b><div class="grid" id="ig" role="img" aria-label="Signed pixel contributions to the top class"></div></div></div>
+<p class="small key"><b>Blue supports</b> the top class. <i>Orange opposes it.</i> Intensity is relative to this example.</p>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button class="primary" id="miss">Find an error</button></div>
+<label for="sample">Sample <output id="num"></output><input type="range" min="1" max="297" value="6" id="sample"></label>
+<label>Image transformation<select id="change"><option>Original</option><option>One pixel right</option><option>Middle rows hidden</option></select></label>
+<label>Target coverage (%)<select id="target"><option>80</option><option>90</option><option selected>95</option><option>99</option></select></label>
+</div>
+<div class="pane"><h2>Model decision</h2><div class="metrics" id="stats"></div>
+<p aria-live="polite" id="message"></p>
+<div id="bars"></div>
+<p class="small" id="cutoff"></p><small id="check"></small></div></div>
+<section class="pane"><h2>Stress test</h2><p>All 297 held-out digits, scored under each transformation. Coverage counts sets that include the correct label. Empty sets count as misses.</p>
+<div class="scroll"><table><thead><tr><th>Image</th><th>Accuracy</th><th>Coverage</th><th>Empty sets</th><th>Multiple labels</th><th>Mean size</th></tr></thead><tbody id="report"></tbody></table></div>
+<p class="small">Try the 99% target to see multi-label sets. Compare them with 95%, where this model often returns a single label or abstains.</p></section>
+<article id="method"><h2>What changed?</h2>
+<p>A 64–48–10 neural network reads an 8 × 8 grid. One column of displacement moves every stroke and clips the right edge. The classifier saw only unmodified images during training.</p>
+<h3>Experiment design</h3>
+<p>One seeded split reserves 1,000 digits for fitting weights, 200 for temperature scaling, 300 for conformal calibration and 297 for final testing. A single temperature rescales the logits. The prediction set keeps labels whose probabilities pass a cutoff derived from the calibration split.</p>
+<p>The target concerns marginal coverage under exchangeability. A specific sample, writer or shifted population can behave differently. All shifts reuse the original cutoff. An empty set prompts review. A set of one can still be wrong.</p>
+<h3>Interpreting the colors</h3><p>Integrated Gradients explains the winning raw logit relative to a blank image. For each ReLU the code computes exactly how much of the straight path is active. The residual checks that signed contributions add up to the change in logit. This checks the calculation, not causality.</p>
+<h3>Research and data</h3><ul>
+<li>Angelopoulos &amp; Bates, <a href="https://arxiv.org/abs/2107.07511">conformal prediction and distribution-free uncertainty</a>.</li>
+<li>Guo et al., <a href="https://proceedings.mlr.press/v70/guo17a.html">On Calibration of Modern Neural Networks</a>, ICML 2017.</li>
+<li>Sundararajan et al., <a href="https://proceedings.mlr.press/v70/sundararajan17a.html">Axiomatic Attribution for Deep Networks</a>, ICML 2017.</li>
+<li>Alpaydin &amp; Kaynak, <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, UCI 1998, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. A subset via scikit-learn was split, normalized and transformed here.</li>
+</ul></article></main><script type="module" src="ui.mjs"></script></body></html>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RenderRank | Nabil Al-Harethi</title><meta name="description" content="Three identical buttons. Only one works when you click it. Change the test condition and try each one.">
+<link rel="icon" href="/work/n.svg"><link rel="stylesheet" href="page.css"><script type="module" src="main.mjs"></script>
+</head><body id="top"><div class="pad"><header>
+<a class="brand" href="/"><img src="/work/n.svg" alt="" width="44" height="32">Nabil Al-Harethi</a>
+<nav id="links"><a href="/projects/renderrank">Case study</a><a href="/about">About</a><a href="/insights">Writing</a><a href="/resume/">CV</a></nav>
+<a class="contact" href="/contact">Get in touch</a>
+<button id="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</header></div>
+<main class="subpage"><div class="tag">Applied ML · Browser testing</div><h1>RenderRank</h1><p class="intro">Three identical buttons. Only one works when you click it. Change the test condition and try each one.</p>
+<section class="checkout-demo" aria-label="Simulated checkout">
+<label for="variant">Test condition</label>
+<select id="variant"><option value="good">Working button</option><option value="overlay">Transparent overlay</option><option value="missing">Missing click handler</option></select>
+<div class="rr-receipt"><strong>Canvas tote</strong><span>240 SEK</span></div>
+<div class="rr-wrap"><button class="pill" id="placeOrder">Place demo order</button><div id="cover" hidden></div></div>
+<p class="rr-note" role="status" id="rr-note">Press the button. This is a local simulation.</p></section>
+<script src="render-rank.js" defer></script><h2>What reaches the review queue?</h2><p>I generated 640 synthetic checkout comparisons across eight designs, including 160 faults. Each round held out one design. Each method could send 20% of that design’s cases for review, for a total of 128 reviews.</p><img style="width:100%;height:auto" loading="lazy" src="/work/RenderRank.webp" alt="At 128 reviews, the pixel method found 32 faults. Browser rules and a combined random forest each found 128."><h2>What the model missed</h2><p>Browser rules and the combined random forest tied at this review budget. Both missed every absent click handler. A screenshot and a hit test can agree on the button even when clicking it does nothing.</p><p>When the model had no training examples of clipping, it missed every clipped button in the queue. These results describe one family of generated pages. A real store may behave differently.</p><p>The demo above recreates the three button states. The benchmark in the download uses separate browser fixtures. It includes measurements, test scripts and a replay experiment.</p><div class="actions"><a class="pill" href="/RenderRank.zip">Download source ZIP</a><a class="line" href="/demos/">All demos</a></div></main><footer class="pad" id="contact"><div class="tag">Contact</div><h2>Let’s talk<span>.</span></h2>
+<a class="address" href="mailto:nabilalharethi@gmail.com">nabilalharethi@gmail.com</a>
+<div class="social"><a href="https://github.com/nabilalharethi">GitHub</a><a href="https://www.linkedin.com/in/nabil-al-harethi-1b88a6122/">LinkedIn</a><a href="/resume/">CV</a><a href="#top">Back to top</a></div></footer>
+</body></html>

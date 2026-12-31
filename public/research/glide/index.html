@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glide · Predictive pointing lab</title>
+<meta name="description" content="Explore how AI predicts pointer movement and test whether it helps you select small targets.">
+<link href="logo.svg" rel="icon" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="weights.js"></script><script defer src="benchmark.js"></script><script defer src="lab.js"></script>
+</head><body><div style="background:#191923;color:#d4d1de;font:13px/1.4 Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;padding:9px 5%;position:relative;z-index:1"><a href="/projects/glide" style="text-decoration:none;color:inherit">Nabil Al-Harethi · Portfolio</a><a href="/Glide.zip" download style="color:inherit;text-underline-offset:3px">Source ZIP</a></div>
+<header><div class="top wrap">
+<a href="./index.html" class="logo"><img src="logo.svg" alt="">Glide</a>
+<nav aria-label="Main"><button data-act="play">Playground</button><button data-act="results">Results</button><button data-act="method">Method</button></nav>
+<button data-act="study" class="cta" id="start">Start study</button>
+</div></header>
+<main id="main" class="wrap"></main>
+<dialog id="modal" aria-labelledby="modal-heading"><div id="inside"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

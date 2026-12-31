@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as d3 from "d3";
-import type { Project } from "@/data/projects";
+import type { Listing, Project } from "@/data/projects";
 import {
   architectureGraph,
   ordinalLabels,
@@ -551,19 +551,20 @@ export function BusinessCaseBars({ project }: { project: Project }) {
 /* 6. Portfolio — capability heatmap across projects                   */
 /* ------------------------------------------------------------------ */
 
-export function PortfolioMatrix({ projects }: { projects: Project[] }) {
+export function PortfolioMatrix({ projects }: { projects: Listing[] }) {
   const { ref, width } = useMeasure<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
     if (!width || !svgRef.current) return;
     const categories = Array.from(new Set(projects.flatMap((p) => p.categories))).sort();
-    const m = { top: 96, right: 16, bottom: 16, left: Math.min(300, Math.max(150, width * 0.34)) };
-    const cell = Math.min(72, (width - m.left - m.right) / categories.length);
+    const chartWidth = Math.max(700, width);
+    const m = { top: 125, right: 90, bottom: 16, left: Math.min(300, chartWidth * 0.34) };
+    const cell = Math.min(72, (chartWidth - m.left - m.right) / categories.length);
     const rowH = 40;
     const height = m.top + m.bottom + projects.length * rowH;
 
-    const svg = d3.select(svgRef.current).attr("viewBox", `0 0 ${width} ${height}`);
+    const svg = d3.select(svgRef.current).attr("viewBox", `0 0 ${chartWidth} ${height}`);
     svg.selectAll("*").remove();
     const g = svg.append("g");
 
@@ -620,7 +621,7 @@ export function PortfolioMatrix({ projects }: { projects: Project[] }) {
       }}
     >
       <div ref={ref} className="overflow-x-auto">
-        <svg ref={svgRef} className="min-w-[640px]" role="img" aria-label="Project capability matrix" />
+        <svg ref={svgRef} className="w-full min-w-[700px]" role="img" aria-label="Project capability matrix" />
       </div>
     </VizFigure>
   );

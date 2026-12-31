@@ -6,20 +6,17 @@ import { BulletList, PageHeader, Section } from "@/components/site/primitives";
 export const Route = createFileRoute("/capabilities")({
   head: () => ({
     meta: [
-      { title: "Capabilities | AI Strategy, Product Design and Governance Services" },
+      { title: "Capabilities | Nabil Al-Harethi" },
       {
         name: "description",
         content:
-          "AI readiness assessment, use-case prioritization, AI product design, business case development, and responsible AI governance — with concrete deliverables.",
+          "Full-stack development, machine learning, interactive visualization and AI evaluation.",
       },
-      {
-        property: "og:title",
-        content: "Capabilities | AI Strategy, Product Design and Governance Services",
-      },
+      { property: "og:title", content: "Capabilities | Nabil Al-Harethi" },
       {
         property: "og:description",
         content:
-          "What I can do for a company: readiness assessments, prioritization matrices, AI product design, ROI models, and governance frameworks.",
+          "Full-stack development, machine learning, interactive visualization and AI evaluation.",
       },
     ],
   }),
@@ -32,7 +29,7 @@ function Capabilities() {
       <PageHeader
         eyebrow="Capabilities"
         title="Capabilities"
-        intro="Five services that take an organization from an unclear AI ambition to a prioritized, governed, and measurable plan."
+        intro="I work across the model, the interface and the services that connect them. These are the skills I use in my projects."
       />
 
       <Section>
@@ -44,7 +41,7 @@ function Capabilities() {
             >
               <div>
                 <span className="font-mono text-xs text-primary">
-                  Service {String(i + 1).padStart(2, "0")}
+                  Area {String(i + 1).padStart(2, "0")}
                 </span>
                 <h2 className="mt-3 text-2xl font-bold">{c.title}</h2>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">{c.body}</p>
@@ -64,7 +61,7 @@ function Capabilities() {
             to="/portfolio"
             className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-ink-foreground hover:bg-ink/90"
           >
-            See these deliverables in projects
+            Explore the projects
             <ArrowRight className="size-4" />
           </Link>
           <Link

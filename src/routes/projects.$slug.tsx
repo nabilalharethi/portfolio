@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProject, projects } from "@/data/projects";
+import { demos } from "@/data/demos";
 import { heroFor } from "@/data/heroes";
 import { BulletList, DataTable, Diagram, Section, Tag } from "@/components/site/primitives";
+import { ResearchPage } from "@/components/site/ResearchPage";
 import { ProjectVisuals } from "@/components/viz/charts";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -18,13 +20,22 @@ export const Route = createFileRoute("/projects/$slug")({
       return { meta: [{ title: "Case study not found" }, { name: "robots", content: "noindex" }] };
     }
     const { project } = loaderData;
+    const canonical = `https://www.nabil.se/projects/${project.slug}`;
     return {
+      links: [{ rel: "canonical", href: canonical }],
       meta: [
         { title: `${project.cardTitle} | Nabil Al-Harethi` },
         { name: "description", content: project.summary },
         { property: "og:title", content: project.cardTitle },
         { property: "og:description", content: project.summary },
         { property: "og:type", content: "article" },
+        { property: "og:url", content: canonical },
+        ...(project.slug === "plotwitness"
+          ? [
+              { property: "og:image", content: "https://www.nabil.se/work/plotwitness-share.png" },
+              { property: "og:image:alt", content: "PlotWitness compared two layouts. Each scored 277 out of 1,024, with 516 cases changing correctness." },
+            ]
+          : []),
       ],
     };
   },
@@ -47,7 +58,7 @@ function Block({
           <p className="font-mono text-xs text-primary">{step}</p>
           <h2 className="mt-2 text-xl font-bold leading-snug">{title}</h2>
         </div>
-        <div className="max-w-3xl">{children}</div>
+        <div className="min-w-0 max-w-3xl">{children}</div>
       </div>
     </section>
   );
@@ -55,6 +66,7 @@ function Block({
 
 function CaseStudy() {
   const { project, next } = Route.useLoaderData();
+  if ("method" in project) return <ResearchPage project={project} next={next} />;
 
   return (
     <>
@@ -77,14 +89,14 @@ function CaseStudy() {
             <ArrowLeft className="size-4" />
             Portfolio
           </Link>
-          <h1 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-6xl">
+          <h1 className="mt-8 max-w-4xl break-words text-4xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-6xl">
             {project.title}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             {project.summary}
           </p>
           <Link
-            to="/demos"
+            to={demos.find((d) => d.caseSlug === project.slug)?.to ?? "/demos"}
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
           >
             Try the live demo
