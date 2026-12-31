@@ -5,20 +5,17 @@ import { PageHeader, Section } from "@/components/site/primitives";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Nabil Al-Harethi | AI Strategy and Digital Transformation" },
+      { title: "About | Nabil Al-Harethi" },
       {
         name: "description",
         content:
-          "From full-stack developer to AI strategist: how I combine business analysis, responsible AI governance, and human-centered product design in Växjö, Sweden.",
+          "AI product engineer and full-stack developer studying Interactive AI Systems at Linnaeus University in Växjö, Sweden.",
       },
-      {
-        property: "og:title",
-        content: "About Nabil Al-Harethi | AI Strategy and Digital Transformation",
-      },
+      { property: "og:title", content: "About | Nabil Al-Harethi" },
       {
         property: "og:description",
         content:
-          "Background in software development, interactive AI systems, AI and data strategy, digital transformation, and business studies.",
+          "AI product engineer and full-stack developer studying Interactive AI Systems at Linnaeus University in Växjö, Sweden.",
       },
     ],
   }),
@@ -30,20 +27,22 @@ function About() {
     <>
       <PageHeader
         eyebrow="About"
-        title="About Me"
-        intro={`I am an AI strategy and technology professional based in ${profile.location}. My background combines software development, interactive AI systems, AI and data strategy, digital transformation, and business studies.`}
+        title="About me"
+        intro="I’m Nabil, an AI product engineer based in Växjö, Sweden. I like the part of engineering where a model’s answer becomes someone’s decision."
       />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_0.8fr]">
           <div className="space-y-5 text-base leading-relaxed text-muted-foreground">
             <p>
-              I am especially interested in the space between technology and business. Many AI
-              projects fail not because the technology is impossible, but because the organization
-              lacks a clear strategy, users do not trust the system, or the solution does not fit
-              real business processes.
+              At SITA.dev I worked on an AI recruiting platform, from React interfaces to the data
+              behind interview transcripts. At RedRiver I built web features and real-time updates
+              in a .NET team.
             </p>
-            <p>My goal is to help organizations adopt AI in a way that is practical, responsible, and valuable.</p>
+            <p>
+              Today I’m studying Interactive AI Systems at Linnaeus University. I’m particularly
+              interested in what an interface should show when a model is unsure.
+            </p>
           </div>
           <div className="rounded-2xl border border-border bg-surface p-7">
             <p className="eyebrow">In short</p>
@@ -53,12 +52,12 @@ function About() {
       </Section>
 
       <div className="bg-surface py-2">
-        <Section eyebrow="My Story" title="From Developer to AI Strategist">
+        <Section eyebrow="My Story" title="From software to interactive AI">
           <div className="grid gap-6 md:grid-cols-3">
             {[
-              "I started with software development because I wanted to understand how technology is built. Through full-stack projects and internships, I gained experience with React, Next.js, TypeScript, ASP.NET Core, databases, APIs, and LLM-powered features.",
-              "However, I realized that building technology is only one part of the problem. The bigger challenge is deciding what should be built, why it should be built, how it creates business value, and how people will actually use it.",
-              "This led me to specialize in AI strategy, digital transformation, organizational change, AI innovation management, and UX design for AI.",
+              "In my computer science degree I studied how software behaves. My thesis looked at 806 websites and the gap between a written rule and the access it allows.",
+              "Working on real products taught me to follow a feature across the interface, the API and the database. A change to one field can affect the whole workflow.",
+              "In my current research I use visualization to make model mistakes easier to find. PlotWitness lets you trace a change in accuracy all the way back to an individual answer.",
             ].map((p, i) => (
               <div key={i} className="rounded-2xl border border-border bg-card p-7">
                 <span className="font-mono text-xs text-primary">0{i + 1}</span>

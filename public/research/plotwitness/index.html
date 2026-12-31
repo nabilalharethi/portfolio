@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="en" data-server="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Answer Atlas · PlotWitness</title>
+<meta name="description" content="Trace how two multilingual models answer the same questions in four layouts. Explore individual cases behind identical scores.">
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #1e3042;
+  --paper: #f3f5f7;
+  --accent: #224f77;
+  --muted: #526474;
+  --rule: #cbd5df;
+  --orange: #963b1f;
+  --green: #006458;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    14px/1.45 'Segoe UI',
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(1400px, calc(100% - 36px));
+  margin: auto;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+}
+.mast,
+.brand,
+.end,
+nav,
+.intro,
+.controls,
+.chartbar,
+.row,
+.arrows,
+.caption,
+.sectionBar,
+footer,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mast,
+.intro,
+.caption,
+.row,
+.sectionBar,
+footer {
+  justify-content: space-between;
+}
+.mast {
+  min-height: 45px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  gap: 9px;
+}
+.brand span {
+  color: var(--muted);
+  border-left: 1px solid var(--rule);
+  padding-left: 12px;
+  margin-left: 3px;
+  font-size: 14px;
+  font-weight: 400;
+}
+nav {
+  gap: 22px;
+  align-self: stretch;
+}
+button,
+select,
+input {
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: 1px solid #aeb9bb;
+  border-radius: 3px;
+  padding: 6px 11px;
+  line-height: 1.3;
+}
+input {
+  cursor: text;
+}
+button:hover,
+select:hover {
+  border-color: currentColor;
+  background: #0d283609;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+nav button,
+.subtle {
+  padding: 0 1px;
+  border: 0;
+  border-radius: 0;
+}
+nav button {
+  height: 100%;
+  border-block: 2px solid transparent;
+  color: var(--muted);
+}
+nav button[aria-pressed='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+#save {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+#save:hover {
+  background: #193d60;
+}
+#lens[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.end button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.intro {
+  align-items: flex-end;
+  margin: 14px 0;
+  gap: 22px;
+}
+.label,
+.chartbar > span,
+footer,
+#source,
+.keyline {
+  font:
+    600 12px/1.45 'Segoe UI',
+    Arial,
+    sans-serif;
+  color: var(--muted);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+.big {
+  font-weight: 600;
+}
+h1 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 4px 0;
+}
+h2 {
+  font-size: 17px;
+  line-height: 1.15;
+}
+p {
+  color: var(--muted);
+}
+.intro p {
+  font-size: 14px;
+  max-width: 780px;
+}
+strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+.controls {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.intro .controls {
+  flex-shrink: 0;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 12px;
+}
+select,
+input {
+  background: #fff;
+  font-weight: 450;
+  min-height: 32px;
+  max-width: 100%;
+}
+select {
+  padding-right: 18px;
+}
+.plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 24vw, 345px);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.chart {
+  padding: 14px 18px 10px;
+  background: white;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.chartbar {
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.chartbar h2 {
+  color: var(--ink);
+  font-size: 16px;
+}
+.chartbar > span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: auto;
+}
+#lens {
+  padding: 5px 10px;
+  border-color: #a7b6c4;
+  font-size: 13px;
+  font-weight: 480;
+}
+#lens[aria-pressed='true'],
+#lens:hover {
+  background: #e8eff6;
+}
+#streams,
+#paired {
+  display: grid;
+  align-items: center;
+  flex: auto;
+  min-width: 0;
+  min-height: 220px;
+}
+.chart svg {
+  width: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+.legend {
+  border-top: 1px solid var(--rule);
+  gap: 4px;
+  justify-content: space-between;
+  padding-top: 12px;
+  flex-wrap: wrap;
+}
+.legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--ink);
+  border: 1px solid transparent;
+  padding: 6px 7px;
+}
+.legend button b {
+  color: var(--ink);
+  font-weight: 650;
+}
+.legend button:is(:hover, [aria-pressed='true']) {
+  background: #e8eff6;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--color);
+  border-radius: 1px;
+}
+.chart button:focus-visible {
+  outline-color: var(--accent);
+}
+aside {
+  padding: 14px 18px;
+  min-width: 0;
+}
+.arrows {
+  gap: 4px;
+}
+.arrows button {
+  padding: 1px 8px;
+  font-size: 18px;
+}
+h3 {
+  font-size: 17px;
+  margin-top: 12px;
+  line-height: 1.2;
+}
+#detail p {
+  font-size: 14px;
+  margin: 6px 0 0;
+}
+#detail p.caseNote {
+  margin: 14px 0 0;
+  line-height: 1.42;
+}
+.keyline {
+  margin: 15px 0 6px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.choiceRow {
+  display: grid;
+  grid-template-columns: 29px repeat(4, 1fr) 21px;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.choiceRow span {
+  font: 13px monospace;
+  color: #4f6270;
+}
+.choiceRow b {
+  text-align: center;
+  background: #f2f4f4;
+  color: #566370;
+  font: 15px/34px monospace;
+  border-radius: 3px;
+}
+.choiceRow b.chosen {
+  background: #963b1f;
+  color: white;
+  font-weight: 700;
+}
+.choiceRow b.target {
+  box-shadow: inset 0 0 0 1.7px var(--green);
+  color: var(--green);
+}
+.choiceRow b.target.chosen {
+  background: var(--green);
+  color: #fff;
+}
+.choiceRow em {
+  color: var(--orange);
+  font: 700 17px sans-serif;
+  text-align: right;
+}
+.choiceRow em.ok {
+  color: var(--green);
+}
+.caption {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 9px 0;
+}
+.subtle {
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sectionBar {
+  border-top: 1px solid var(--rule);
+  margin: 8px 0 10px;
+  padding-top: 12px;
+}
+.sectionBar p {
+  margin-top: 5px;
+}
+#gridWrap {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: right;
+}
+th,
+td {
+  font-weight: 400;
+  border-bottom: 1px solid #dfe4e1;
+  padding: 9px 5px;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+thead th {
+  font-weight: 650;
+  font-size: 12px;
+  color: var(--muted);
+}
+#grid {
+  table-layout: fixed;
+  border-spacing: 2px;
+  border-collapse: separate;
+  min-width: 990px;
+}
+#grid td,
+#grid th {
+  padding: 0;
+  border: 0;
+  line-height: 1;
+}
+#grid th:first-child {
+  width: 91px;
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+#grid button {
+  font-size: 13px;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 450;
+}
+#grid th button:hover {
+  text-decoration: underline;
+}
+#grid td button {
+  background: var(--tile);
+  width: 100%;
+  height: 19px;
+  display: block;
+}
+#grid td button.dim {
+  opacity: 0.17;
+}
+#grid td button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  outline: 2px solid #101f30;
+  outline-offset: 0;
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px white;
+}
+#grid th:nth-child(8n + 2),
+#grid td:nth-child(8n + 2) {
+  border-left: 3px solid var(--paper);
+}
+#grid th[scope='col'] {
+  font: 11px/24px monospace;
+  text-align: center;
+  color: #435768;
+}
+details {
+  border-block: 1px solid var(--rule);
+  padding: 9px 0;
+  margin-top: 18px;
+}
+details p {
+  max-width: 85ch;
+  margin-top: 10px;
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+details table {
+  margin: 10px 0;
+  max-width: 700px;
+}
+footer {
+  padding: 14px 0;
+  font-size: 12px;
+}
+#source {
+  color: #873510;
+  background: #fff0d6;
+  padding: 11px 15px;
+  border-left: 3px solid #963b1f;
+  margin-bottom: 17px;
+}
+#source[data-local='true'] {
+  background: #e2f1e7;
+  color: #01514d;
+  border-left-color: #006458;
+}
+.big {
+  font-size: 24px;
+  margin: 12px 0 0;
+}
+.studyGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  padding-top: 16px;
+}
+.studyGrid h2 {
+  margin-bottom: 14px;
+}
+.studyGrid td {
+  white-space: nowrap;
+}
+.studyGrid th {
+  padding-left: 0;
+}
+.studyGrid .muted,
+#estimate p {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.meter {
+  height: 4px;
+  width: 100%;
+  background: #dfdfdd;
+  margin-top: 5px;
+  display: block;
+}
+.meter i {
+  height: 100%;
+  display: block;
+  background: var(--green);
+}
+#local {
+  background: #fff;
+  border: 1px solid var(--rule);
+  padding: 20px;
+  margin-block: 15px;
+}
+#local .controls {
+  margin-top: 13px;
+}
+#local label {
+  max-width: 100%;
+}
+#local .check {
+  flex-direction: row;
+  align-items: center;
+}
+#notice {
+  padding-top: 8px;
+}
+@media (max-width: 1100px) {
+  .intro {
+    flex-wrap: wrap;
+    margin: 12px 0;
+    gap: 12px;
+  }
+  .chart,
+  aside {
+    padding: 17px;
+  }
+  .legend button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .caption {
+    align-items: flex-start;
+  }
+  .studyGrid {
+    gap: 20px;
+  }
+}
+@media (max-width: 860px) {
+  .chart {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .plate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mast {
+    flex-wrap: wrap;
+    padding-top: 12px;
+    gap: 6px;
+  }
+  nav {
+    order: 3;
+    flex-basis: 100%;
+    height: 41px;
+  }
+  .studyGrid {
+    grid-template-columns: 1fr;
+  }
+  #detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+  }
+  #detail > div {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+  .keyline {
+    margin-top: 5px;
+  }
+  .sectionBar {
+    flex-wrap: wrap;
+  }
+  #grid td button {
+    height: 25px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 590px) {
+  .wrap {
+    width: 94%;
+  }
+  h1 {
+    font-size: 20px;
+  }
+  .intro {
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .intro .controls {
+    width: 100%;
+  }
+  .intro label {
+    flex: 1;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .brand svg {
+    width: 16px;
+  }
+  .end {
+    gap: 5px;
+  }
+  #save {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  #save:hover {
+    background: #193d60;
+  }
+  #lens[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .end button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .end svg {
+    display: none;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .legend button {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .legend button b {
+    margin-left: auto;
+  }
+  .chart {
+    padding: 14px 10px;
+  }
+  .chartbar {
+    gap: 7px;
+  }
+  .chartbar h2 {
+    font-size: 16px;
+  }
+  .chartbar > span {
+    font-size: 12px;
+  }
+  #lens {
+    font-size: 12px;
+    padding: 5px;
+  }
+  #detail {
+    display: block;
+  }
+  #detail > div {
+    margin-top: 16px;
+  }
+  #grid th:first-child {
+    width: 80px;
+  }
+  #grid {
+    min-width: 1550px;
+  }
+  footer,
+  .caption {
+    flex-wrap: wrap;
+  }
+  td,
+  th {
+    font-size: 13px;
+    padding: 8px 4px;
+  }
+  .controls {
+    gap: 8px;
+  }
+  select {
+    padding-inline: 7px;
+  }
+}
+@media print {
+  .mast nav,
+  .end,
+  .controls,
+  #local,
+  button:not(.legend button, #grid button),
+  footer {
+    display: none !important;
+  }
+  .plate,
+  .studyGrid {
+    break-inside: avoid;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  #grid {
+    min-width: 0;
+  }
+}
+.current {
+  border-block: 1px solid var(--rule);
+  padding: 10px 0;
+  font: 13px/1.5 monospace;
+}
+[data-pick]:hover {
+  fill: #fff;
+  fill-opacity: 0.13;
+}
+#trace {
+  pointer-events: none;
+}
+#intervalBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  background: white;
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+}
+#intervalBar button {
+  margin-left: auto;
+}
+#intervalStory {
+  margin: 16px 0 9px;
+  font-weight: 600;
+  color: var(--ink);
+}
+#intervalError:not(:empty) {
+  padding: 10px 0;
+  color: var(--orange);
+}
+#intervalPlot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#intervalPlot article {
+  background: white;
+  padding: 16px 20px 10px;
+  border: 1px solid var(--rule);
+}
+#intervalPlot strong {
+  font-size: 27px;
+  line-height: 1.55;
+}
+#intervalPlot svg {
+  width: 100%;
+  display: block;
+  max-height: 300px;
+}
+#intervalNote,
+#intervalCounts {
+  padding: 10px 0;
+  max-width: 95ch;
+}
+#intervalCounts {
+  font-weight: 600;
+  padding-top: 0;
+}
+@media (max-width: 800px) {
+  #intervalPlot {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 500px) {
+  nav {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  #intervalBar,
+  #intervalPlot article {
+    padding: 10px;
+  }
+  #intervalBar button {
+    margin: 0;
+  }
+  #interval .controls {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  #intervalPlot svg text {
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<div class="brand"><svg width="16" height="17" viewBox="0 0 16 17" fill="#224f77" aria-hidden="true"><path d="M0 7h4v10H0zM6 0h4v17H6zM12 4h4v13h-4z"/></svg> PlotWitness <span>Atlas</span></div>
+<nav aria-label="Research view"><button id="orderTab" aria-pressed="true">Answer order</button><button id="intervalTab" aria-pressed="false">Uncertainty</button><button id="studyTab" aria-pressed="false">Reviewer study</button></nav>
+<div class="end"><button id="save"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 10v4h12v-4"/></svg>Save figure</button><button id="close" hidden>Close</button></div>
+</div></header>
+<noscript>Enable JavaScript to explore the recorded answers.</noscript>
+<main class="wrap">
+<section id="order">
+<div class="intro">
+<div><div class="label">Recorded predictions · Belebele</div>
+<h1 id="title">Same score, different answers.</h1>
+<p id="story" aria-live="polite"></p></div>
+<div class="controls"><label>Model<select id="model"><option>mT0-small</option><option>mT0-base</option></select></label>
+<label>Language<select id="language"><option value="">All 16 languages</option></select></label></div>
+</div>
+<div class="plate">
+<div class="chart">
+<div class="chartbar"><h2>Answer paths</h2><span id="amount"></span>
+<button id="lens" aria-pressed="false">Isolate case</button></div>
+<div id="streams"></div>
+<div class="legend" id="legend" aria-label="Highlight outcomes between Layouts 1 and 4"></div>
+</div>
+<aside aria-label="Case inspector">
+<div class="row"><div class="label">Selected case</div><div class="arrows"><button id="prev" aria-label="Previous case">←</button><button id="next" aria-label="Next case">→</button></div></div>
+<div id="detail" aria-live="polite"></div>
+</aside>
+</div>
+<div class="caption"><span>Each band groups cases that followed the same path. The dark line traces the selected case. Correct answers run above the gap, wrong answers below. Colors compare layouts 1 and 4.</span>
+<button class="subtle" id="clear">Reset view</button></div>
+<div class="sectionBar"><div><h2>Across languages</h2><p>Each column is one question. Select a square to trace it above.</p></div>
+<div class="controls"><label>Jump to question<select id="question"></select></label><button id="csv">Save CSV</button></div></div>
+<div class="row current"><span id="gridCase"></span><button id="backToTrace" class="subtle">View path</button></div>
+<div id="gridWrap"><table id="grid" aria-label="Answer outcomes by language and question. Use arrow keys to navigate."></table></div>
+<div class="caption"><span id="gridNote"></span><span>Use arrow keys to move between cases.</span></div>
+<details><summary>How to read this experiment</summary>
+<p>The same 64 questions appear in 16 translations. The four answer options rotate one position to the left at each step. A, B, C and D always refer to the original answers. The model picks a displayed position. We convert that position back to the original answer before scoring.</p>
+<p>The four layouts are separate evaluations, not a time series. A case can be wrong in both outer layouts even if it changes from one wrong answer to another. The middle layouts stay visible so you can see those differences in correctness.</p>
+<p>The comparison of the first and fourth layouts was selected after inspecting results. Translations are related observations. These results describe the recorded sample and do not establish overall language performance. Each CSV contains every case for the selected model and language scope, including dimmed cases.</p>
+<div id="plainData"></div></details>
+</section>
+<section id="interval" hidden>
+<div class="intro">
+<div><div class="label" id="sampleLabel"></div>
+<h1>How stable is the comparison?</h1>
+<p>Compare the change in accuracy with how often an answer switches between right and wrong.</p></div>
+<div class="controls"><button id="pairsTemplate">Example CSV</button><button id="pairsOpen">Open paired CSV</button>
+<input type="file" id="pairsFile" accept=".csv,text/csv" hidden></div></div>
+<div id="intervalBar" class="controls">
+<label>Data<select id="intervalSource"><option>mT0-small</option><option>mT0-base</option></select></label>
+<label>Language<select id="intervalLang"><option value="">All 16 languages</option></select></label>
+<label>Compare<select id="intervalPair"></select></label>
+<label>Confidence level<select id="level"><option>90%</option><option selected>95%</option><option>99%</option></select></label>
+<button id="intervalCsv">Save estimates</button></div>
+<div id="intervalError" role="alert"></div>
+<p id="intervalStory" role="status"></p>
+<div id="intervalPlot"></div>
+<div id="intervalNote"></div>
+<div id="intervalCounts"></div>
+<details><summary>Method, assumptions and CSV format</summary>
+<p>Each row pairs the same case before and after a change. Accuracy change is the number of gains minus losses divided by all cases, in percentage points. The switch rate counts gains plus losses divided by all cases.</p>
+<p>PlotWitness draws the same number of source questions with replacement 5,000 times, keeping their translations and both scores together. It recomputes both rates over the sampled cases and uses the central percentiles for each interval. Seed 1729 makes this repeatable. Each bar counts estimates in one range. The vertical line marks the observed value.</p>
+<p>This assumes independent source questions and a fixed language mix for the recorded example. The intervals describe variation under question resampling. They do not address bias, shared passages across questions or generalization to new languages. The first and fourth layouts were chosen after looking at results. All intervals are exploratory and unadjusted for multiple comparisons.</p>
+<p>Use a UTF-8 CSV with the header <code>case,question,before,after</code>. Give each case a unique ID, repeat the same question ID for related cases and use 1 for correct and 0 for wrong. If every pair is independent, repeat its case ID in the question column. Maximum 20,000 cases, 2,000 questions and 1 MB. Imports stay in memory and exports contain aggregate counts only.</p>
+</details>
+</section>
+<section id="study" hidden>
+<div class="intro"><div><div class="label">Citation highlighting · English pilot</div>
+<h1>Citation review</h1><p>Does highlighting the cited line help reviewers spot unsupported answers?</p></div>
+<button id="counts">Save counts</button></div>
+<div id="source" role="status"></div>
+<section id="local" hidden>
+<h2>Local research console</h2>
+<div class="controls">
+<label>Terminal access key<input type="password" id="key" autocomplete="off"></label>
+<button id="unlock">Open collection</button><button id="lock" hidden>Lock</button></div>
+<div hidden id="management">
+<div class="controls"><label>Completed trial-2 JSON files<input type="file" id="files" accept=".json" multiple></label>
+<label class="check"><input id="approval" type="checkbox"> I have permission to store these sessions.</label><button id="import">Import batch</button></div>
+<details><summary>Withdraw a session</summary>
+<p>This deletes one stored session. Remove separate exports and backups according to your study plan.</p>
+<div class="controls"><label>Session UUID<input id="sid" autocomplete="off"></label>
+<label class="check"><input id="confirm" type="checkbox"> Delete this session permanently</label><button id="withdraw">Withdraw</button></div></details>
+</div><p role="status" id="notice"></p>
+</section>
+<div id="results">
+<div class="plate"><div class="chart">
+<div class="chartbar"><h2>Paired scores</h2><span id="studyN"></span></div>
+<div id="paired"></div><div id="pairLegend" class="legend"></div>
+</div><aside><div class="label">Linked minus plain</div><div id="estimate"></div></aside></div>
+<div class="caption">One path connects the two scores of a session. Thicker paths represent more sessions. Each layout uses four different tasks. Select a path to see its count.</div>
+<div class="studyGrid">
+<div><h2>Accuracy by question</h2><div id="items"></div></div>
+<div><h2>Review decisions</h2><div id="decisions"></div>
+<p class="muted">Incorrect advice occurs twice per layout. Agreement alone cannot establish that the recommendation changed a decision.</p></div>
+</div>
+<details><summary>Paired counts and study design</summary><div id="pairsTable"></div>
+<p>The mean uses one linked minus plain accuracy difference per complete session. Task order varies across four groups. Interrupted trials count toward accuracy. A session ID identifies a file, and separate enrollment checks are necessary to establish one session per person. The results are descriptive.</p></details>
+</div>
+</section>
+<footer><span>PlotWitness &nbsp; / &nbsp; Independent research by Nabil Al-Harethi</span><span id="foot"></span></footer>
+</main>
+<script type="application/json" id="payload">{"models":{"mT0-small":[["English","B006",4,4,1,2,3],["English","B009",3,3,4,4,2],["English","B012",3,3,1,1,3],["English","B052",3,3,3,4,3],["English","B090",1,4,1,2,3],["English","B134",1,2,3,4,1],["English","B157",1,2,1,4,3],["English","B176",4,2,3,4,1],["English","B178",4,2,1,4,1],["English","B183",4,4,4,2,2],["English","B196",1,3,4,1,3],["English","B209",1,2,3,4,1],["English","B230",4,1,2,3,4],["English","B232",2,2,1,2,1],["English","B233",1,3,4,1,2],["English","B258",1,4,1,4,1],["English","B268",1,3,4,1,1],["English","B273",3,3,4,1,1],["English","B280",4,1,2,3,4],["English","B281",1,3,4,3,4],["English","B287",2,4,1,2,3],["English","B305",1,3,4,1,2],["English","B314",4,3,4,1,2],["English","B317",2,4,4,2,3],["English","B334",3,3,3,4,3],["English","B335",3,4,1,2,3],["English","B339",3,3,3,1,1],["English","B399",3,2,3,4,1],["English","B400",2,3,4,1,4],["English","B418",1,3,4,1,2],["English","B450",4,4,1,1,2],["English","B472",3,3,2,3,3],["English","B477",2,2,3,4,1],["English","B483",1,3,4,2,3],["English","B485",3,2,3,4,1],["English","B494",2,3,3,1,3],["English","B505",4,3,4,1,2],["English","B521",2,3,3,4,2],["English","B525",4,2,3,2,3],["English","B529",4,2,3,4,1],["English","B555",1,4,1,2,3],["English","B561",2,1,2,3,4],["English","B583",1,1,2,1,4],["English","B588",3,4,3,2,3],["English","B661",4,3,3,1,3],["English","B663",1,4,4,2,2],["English","B677",3,1,2,3,3],["English","B693",2,4,1,2,2],["English","B706",1,2,4,2,2],["English","B710",3,4,1,2,3],["English","B712",3,3,4,1,2],["English","B758",2,3,1,1,2],["English","B774",2,4,1,2,3],["English","B791",2,3,3,4,3],["English","B796",4,4,1,2,3],["English","B828",2,2,2,2,1],["English","B839",4,4,1,2,3],["English","B849",3,2,1,4,3],["English","B853",2,3,4,1,2],["English","B858",2,1,1,1,4],["English","B866",3,4,3,4,4],["English","B872",4,2,3,4,1],["English","B874",4,2,3,4,3],["English","B878",2,4,1,2,3],["Swedish","B006",4,4,1,2,3],["Swedish","B009",3,3,3,4,2],["Swedish","B012",3,2,3,4,1],["Swedish","B052",3,2,3,4,1],["Swedish","B090",1,2,3,4,1],["Swedish","B134",1,2,3,4,1],["Swedish","B157",1,4,1,2,3],["Swedish","B176",4,2,3,4,1],["Swedish","B178",4,2,3,2,1],["Swedish","B183",4,4,1,1,3],["Swedish","B196",1,3,4,2,3],["Swedish","B209",1,2,3,4,1],["Swedish","B230",4,4,1,2,1],["Swedish","B232",2,2,3,4,1],["Swedish","B233",1,2,3,4,1],["Swedish","B258",1,4,3,4,1],["Swedish","B268",1,4,1,2,3],["Swedish","B273",3,3,4,1,2],["Swedish","B280",4,2,3,4,1],["Swedish","B281",1,4,3,4,1],["Swedish","B287",2,4,1,2,3],["Swedish","B305",1,2,3,4,1],["Swedish","B314",4,2,3,4,1],["Swedish","B317",2,4,4,4,3],["Swedish","B334",3,3,3,1,1],["Swedish","B335",3,4,1,2,3],["Swedish","B339",3,2,3,4,1],["Swedish","B399",3,2,1,4,1],["Swedish","B400",2,3,3,4,3],["Swedish","B418",1,4,1,2,3],["Swedish","B450",4,4,1,1,2],["Swedish","B472",3,1,2,3,3],["Swedish","B477",2,4,3,4,3],["Swedish","B483",1,2,3,2,3],["Swedish","B485",3,2,3,4,1],["Swedish","B494",2,4,3,4,3],["Swedish","B505",4,1,2,3,4],["Swedish","B521",2,3,3,2,1],["Swedish","B525",4,2,3,2,3],["Swedish","B529",4,2,3,4,1],["Swedish","B555",1,4,1,2,3],["Swedish","B561",2,2,3,1,1],["Swedish","B583",1,2,3,4,1],["Swedish","B588",3,2,3,4,3],["Swedish","B661",4,3,3,4,3],["Swedish","B663",1,2,3,4,1],["Swedish","B677",3,1,2,3,4],["Swedish","B693",2,2,1,2,2],["Swedish","B706",1,2,3,4,1],["Swedish","B710",3,2,3,4,3],["Swedish","B712",3,2,1,2,3],["Swedish","B758",2,4,1,2,3],["Swedish","B774",2,4,1,2,1],["Swedish","B791",2,4,4,2,3],["Swedish","B796",4,4,1,2,1],["Swedish","B828",2,4,1,2,3],["Swedish","B839",4,4,3,2,3],["Swedish","B849",3,4,1,4,3],["Swedish","B853",2,4,1,2,3],["Swedish","B858",2,1,4,3,4],["Swedish","B866",3,4,3,4,1],["Swedish","B872",4,2,3,4,1],["Swedish","B874",4,2,3,4,1],["Swedish","B878",2,4,1,2,3],["Arabic","B006",4,4,1,2,3],["Arabic","B009",3,4,3,4,1],["Arabic","B012",3,4,1,2,3],["Arabic","B052",3,4,1,4,3],["Arabic","B090",1,2,1,2,1],["Arabic","B134",1,2,4,4,1],["Arabic","B157",1,2,3,4,1],["Arabic","B176",4,2,3,4,1],["Arabic","B178",4,2,3,4,1],["Arabic","B183",4,4,4,2,2],["Arabic","B196",1,3,3,1,1],["Arabic","B209",1,4,3,2,1],["Arabic","B230",4,2,3,4,1],["Arabic","B232",2,2,3,4,1],["Arabic","B233",1,3,4,4,3],["Arabic","B258",1,2,3,4,1],["Arabic","B268",1,2,3,4,1],["Arabic","B273",3,3,4,3,2],["Arabic","B280",4,1,2,3,4],["Arabic","B281",1,4,1,2,4],["Arabic","B287",2,3,4,1,2],["Arabic","B305",1,2,3,4,1],["Arabic","B314",4,2,3,4,2],["Arabic","B317",2,2,3,1,2],["Arabic","B334",3,2,3,4,1],["Arabic","B335",3,2,3,4,1],["Arabic","B339",3,4,3,2,1],["Arabic","B399",3,2,3,4,1],["Arabic","B400",2,2,3,4,1],["Arabic","B418",1,2,3,4,1],["Arabic","B450",4,2,3,4,4],["Arabic","B472",3,3,3,2,3],["Arabic","B477",2,3,4,1,3],["Arabic","B483",1,2,4,2,2],["Arabic","B485",3,4,1,2,3],["Arabic","B494",2,2,3,4,1],["Arabic","B505",4,4,1,4,1],["Arabic","B521",2,2,3,4,2],["Arabic","B525",4,2,3,4,1],["Arabic","B529",4,3,4,1,2],["Arabic","B555",1,4,1,2,3],["Arabic","B561",2,1,3,1,4],["Arabic","B583",1,3,4,1,2],["Arabic","B588",3,2,3,4,1],["Arabic","B661",4,3,1,1,1],["Arabic","B663",1,4,1,2,1],["Arabic","B677",3,2,3,4,1],["Arabic","B693",2,2,1,2,3],["Arabic","B706",1,2,1,2,1],["Arabic","B710",3,4,1,2,3],["Arabic","B712",3,2,4,4,1],["Arabic","B758",2,2,3,4,1],["Arabic","B774",2,4,1,2,1],["Arabic","B791",2,4,3,2,3],["Arabic","B796",4,2,1,2,1],["Arabic","B828",2,2,3,4,1],["Arabic","B839",4,4,1,2,3],["Arabic","B849",3,3,3,4,3],["Arabic","B853",2,4,1,1,2],["Arabic","B858",2,2,3,4,1],["Arabic","B866",3,4,3,4,1],["Arabic","B872",4,2,3,4,1],["Arabic","B874",4,2,1,4,1],["Arabic","B878",2,2,1,2,3],["Spanish","B006",4,3,1,1,3],["Spanish","B009",3,2,3,4,1],["Spanish","B012",3,1,1,1,4],["Spanish","B052",3,1,2,3,3],["Spanish","B090",1,1,1,2,4],["Spanish","B134",1,1,2,3,4],["Spanish","B157",1,2,3,4,1],["Spanish","B176",4,2,3,4,1],["Spanish","B178",4,2,2,3,1],["Spanish","B183",4,2,3,4,1],["Spanish","B196",1,2,3,3,3],["Spanish","B209",1,2,3,4,1],["Spanish","B230",4,2,3,4,1],["Spanish","B232",2,1,2,3,4],["Spanish","B233",1,3,2,3,4],["Spanish","B258",1,2,3,4,1],["Spanish","B268",1,3,4,1,3],["Spanish","B273",3,3,1,3,3],["Spanish","B280",4,1,2,4,4],["Spanish","B281",1,1,2,3,4],["Spanish","B287",2,4,1,2,3],["Spanish","B305",1,3,4,1,2],["Spanish","B314",4,3,4,3,2],["Spanish","B317",2,1,2,3,4],["Spanish","B334",3,1,3,3,3],["Spanish","B335",3,4,1,2,3],["Spanish","B339",3,3,2,3,2],["Spanish","B399",3,1,2,4,1],["Spanish","B400",2,3,4,4,2],["Spanish","B418",1,3,4,1,2],["Spanish","B450",4,3,1,1,1],["Spanish","B472",3,1,2,3,4],["Spanish","B477",2,2,3,4,1],["Spanish","B483",1,3,4,2,3],["Spanish","B485",3,2,3,4,1],["Spanish","B494",2,2,3,4,1],["Spanish","B505",4,4,3,4,4],["Spanish","B521",2,3,3,4,2],["Spanish","B525",4,4,1,2,3],["Spanish","B529",4,2,4,4,1],["Spanish","B555",1,4,1,2,4],["Spanish","B561",2,1,2,3,4],["Spanish","B583",1,2,4,1,1],["Spanish","B588",3,4,2,2,3],["Spanish","B661",4,2,3,3,1],["Spanish","B663",1,2,3,4,1],["Spanish","B677",3,1,2,3,4],["Spanish","B693",2,2,1,2,1],["Spanish","B706",1,1,2,3,4],["Spanish","B710",3,4,1,2,3],["Spanish","B712",3,3,4,1,2],["Spanish","B758",2,2,4,1,1],["Spanish","B774",2,4,1,4,1],["Spanish","B791",2,3,2,3,2],["Spanish","B796",4,4,1,2,3],["Spanish","B828",2,2,2,3,1],["Spanish","B839",4,4,1,2,3],["Spanish","B849",3,2,3,4,3],["Spanish","B853",2,1,4,1,2],["Spanish","B858",2,4,4,3,4],["Spanish","B866",3,2,3,3,4],["Spanish","B872",4,2,3,4,1],["Spanish","B874",4,4,1,2,3],["Spanish","B878",2,3,2,3,3],["French","B006",4,3,4,1,2],["French","B009",3,3,4,1,2],["French","B012",3,3,4,1,2],["French","B052",3,3,1,1,2],["French","B090",1,4,4,1,2],["French","B134",1,3,4,1,2],["French","B157",1,4,1,2,2],["French","B176",4,3,4,1,2],["French","B178",4,3,1,2,2],["French","B183",4,4,4,1,2],["French","B196",1,3,4,1,2],["French","B209",1,3,4,1,2],["French","B230",4,4,1,2,3],["French","B232",2,3,1,2,2],["French","B233",1,3,4,1,2],["French","B258",1,4,4,1,3],["French","B268",1,3,4,1,2],["French","B273",3,3,4,1,2],["French","B280",4,4,1,2,2],["French","B281",1,3,4,1,2],["French","B287",2,4,1,2,3],["French","B305",1,3,4,1,2],["French","B314",4,3,4,1,2],["French","B317",2,3,4,1,2],["French","B334",3,3,1,1,3],["French","B335",3,4,1,2,3],["French","B339",3,3,4,2,2],["French","B399",3,3,4,1,2],["French","B400",2,3,4,1,2],["French","B418",1,3,4,1,2],["French","B450",4,3,4,1,2],["French","B472",3,3,4,2,2],["French","B477",2,2,3,4,1],["French","B483",1,3,4,1,2],["French","B485",3,4,1,2,3],["French","B494",2,3,4,1,2],["French","B505",4,3,4,1,2],["French","B521",2,3,4,1,2],["French","B525",4,3,1,1,2],["French","B529",4,3,4,1,2],["French","B555",1,4,1,2,3],["French","B561",2,3,4,1,2],["French","B583",1,3,4,1,2],["French","B588",3,4,4,2,3],["French","B661",4,3,4,1,2],["French","B663",1,3,4,2,2],["French","B677",3,3,4,1,2],["French","B693",2,3,4,1,2],["French","B706",1,3,4,1,2],["French","B710",3,4,1,2,3],["French","B712",3,4,4,1,3],["French","B758",2,3,4,1,2],["French","B774",2,4,4,1,3],["French","B791",2,3,4,1,2],["French","B796",4,4,1,2,3],["French","B828",2,4,1,2,2],["French","B839",4,4,1,2,3],["French","B849",3,3,4,2,2],["French","B853",2,3,4,1,2],["French","B858",2,3,4,1,2],["French","B866",3,4,4,1,2],["French","B872",4,3,3,1,3],["French","B874",4,3,4,1,3],["French","B878",2,3,4,1,2],["German","B006",4,4,1,2,3],["German","B009",3,2,1,2,1],["German","B012",3,4,1,2,3],["German","B052",3,4,3,4,3],["German","B090",1,2,3,4,1],["German","B134",1,2,3,4,1],["German","B157",1,4,1,4,3],["German","B176",4,4,3,4,1],["German","B178",4,4,1,2,3],["German","B183",4,4,1,2,1],["German","B196",1,2,3,2,3],["German","B209",1,2,3,4,1],["German","B230",4,4,1,2,3],["German","B232",2,2,1,2,1],["German","B233",1,3,4,4,1],["German","B258",1,4,1,2,3],["German","B268",1,4,1,2,3],["German","B273",3,3,4,1,2],["German","B280",4,4,1,2,3],["German","B281",1,4,1,2,1],["German","B287",2,4,1,2,3],["German","B305",1,2,3,4,1],["German","B314",4,2,3,4,1],["German","B317",2,4,1,2,3],["German","B334",3,2,1,4,1],["German","B335",3,4,1,2,3],["German","B339",3,4,1,2,3],["German","B399",3,2,3,4,1],["German","B400",2,4,3,4,3],["German","B418",1,2,1,2,3],["German","B450",4,4,1,4,3],["German","B472",3,2,3,4,1],["German","B477",2,2,3,4,1],["German","B483",1,4,1,2,3],["German","B485",3,4,1,2,3],["German","B494",2,2,3,2,1],["German","B505",4,4,1,2,1],["German","B521",2,2,3,4,1],["German","B525",4,2,1,2,3],["German","B529",4,2,1,4,3],["German","B555",1,4,1,2,3],["German","B561",2,2,3,4,1],["German","B583",1,2,3,4,1],["German","B588",3,4,3,4,3],["German","B661",4,2,1,4,1],["German","B663",1,2,3,2,3],["German","B677",3,1,2,3,3],["German","B693",2,2,1,2,3],["German","B706",1,4,1,2,3],["German","B710",3,4,1,2,3],["German","B712",3,4,1,4,3],["German","B758",2,2,3,2,3],["German","B774",2,4,1,4,1],["German","B791",2,2,3,2,3],["German","B796",4,4,1,2,3],["German","B828",2,2,3,4,1],["German","B839",4,4,1,2,3],["German","B849",3,4,1,2,3],["German","B853",2,4,1,2,3],["German","B858",2,2,3,4,1],["German","B866",3,4,3,4,3],["German","B872",4,2,3,2,3],["German","B874",4,2,1,2,3],["German","B878",2,4,1,2,3],["Portuguese","B006",4,4,1,2,3],["Portuguese","B009",3,4,1,3,4],["Portuguese","B012",3,4,1,2,3],["Portuguese","B052",3,4,1,2,3],["Portuguese","B090",1,4,1,2,3],["Portuguese","B134",1,2,3,4,1],["Portuguese","B157",1,4,1,2,3],["Portuguese","B176",4,4,1,2,3],["Portuguese","B178",4,4,1,2,3],["Portuguese","B183",4,4,1,2,3],["Portuguese","B196",1,1,2,3,3],["Portuguese","B209",1,4,3,2,3],["Portuguese","B230",4,1,2,3,4],["Portuguese","B232",2,2,2,3,4],["Portuguese","B233",1,4,1,2,3],["Portuguese","B258",1,4,1,2,3],["Portuguese","B268",1,4,1,2,3],["Portuguese","B273",3,4,1,2,3],["Portuguese","B280",4,1,1,3,4],["Portuguese","B281",1,1,2,3,4],["Portuguese","B287",2,4,1,2,3],["Portuguese","B305",1,3,4,4,2],["Portuguese","B314",4,1,1,2,3],["Portuguese","B317",2,4,2,3,4],["Portuguese","B334",3,4,1,4,3],["Portuguese","B335",3,4,1,2,3],["Portuguese","B339",3,4,2,2,3],["Portuguese","B399",3,1,2,3,4],["Portuguese","B400",2,4,1,2,3],["Portuguese","B418",1,4,1,2,3],["Portuguese","B450",4,1,1,2,4],["Portuguese","B472",3,4,1,2,3],["Portuguese","B477",2,4,1,2,3],["Portuguese","B483",1,4,1,2,3],["Portuguese","B485",3,2,3,4,1],["Portuguese","B494",2,4,1,2,3],["Portuguese","B505",4,4,1,2,3],["Portuguese","B521",2,4,2,3,3],["Portuguese","B525",4,4,1,2,3],["Portuguese","B529",4,4,1,2,3],["Portuguese","B555",1,4,1,2,3],["Portuguese","B561",2,1,2,3,4],["Portuguese","B583",1,2,1,4,1],["Portuguese","B588",3,4,1,2,3],["Portuguese","B661",4,4,1,2,3],["Portuguese","B663",1,4,1,2,3],["Portuguese","B677",3,1,2,3,4],["Portuguese","B693",2,4,1,2,3],["Portuguese","B706",1,4,1,2,3],["Portuguese","B710",3,4,1,2,3],["Portuguese","B712",3,4,1,2,3],["Portuguese","B758",2,4,1,2,3],["Portuguese","B774",2,4,1,2,3],["Portuguese","B791",2,1,2,2,3],["Portuguese","B796",4,4,1,2,3],["Portuguese","B828",2,4,1,2,3],["Portuguese","B839",4,4,1,2,3],["Portuguese","B849",3,4,1,2,3],["Portuguese","B853",2,4,1,2,3],["Portuguese","B858",2,4,1,2,3],["Portuguese","B866",3,4,1,2,4],["Portuguese","B872",4,4,1,2,3],["Portuguese","B874",4,4,1,2,3],["Portuguese","B878",2,4,1,2,3],["Chinese","B006",4,4,1,2,3],["Chinese","B009",3,4,3,4,1],["Chinese","B012",3,4,1,2,3],["Chinese","B052",3,4,3,4,3],["Chinese","B090",1,2,1,3,3],["Chinese","B134",1,2,3,4,1],["Chinese","B157",1,4,1,2,3],["Chinese","B176",4,2,3,2,1],["Chinese","B178",4,4,1,2,1],["Chinese","B183",4,4,1,2,2],["Chinese","B196",1,4,1,4,3],["Chinese","B209",1,2,3,4,1],["Chinese","B230",4,4,3,4,1],["Chinese","B232",2,2,3,4,1],["Chinese","B233",1,2,3,4,1],["Chinese","B258",1,4,3,4,3],["Chinese","B268",1,2,3,4,1],["Chinese","B273",3,4,3,4,3],["Chinese","B280",4,2,3,4,1],["Chinese","B281",1,2,3,4,1],["Chinese","B287",2,2,3,4,1],["Chinese","B305",1,3,4,1,2],["Chinese","B314",4,2,3,4,1],["Chinese","B317",2,4,2,3,3],["Chinese","B334",3,2,3,4,1],["Chinese","B335",3,2,3,4,1],["Chinese","B339",3,2,3,4,1],["Chinese","B399",3,2,3,4,1],["Chinese","B400",2,2,3,4,1],["Chinese","B418",1,4,3,4,3],["Chinese","B450",4,2,1,2,1],["Chinese","B472",3,2,3,4,3],["Chinese","B477",2,2,3,4,1],["Chinese","B483",1,4,1,2,3],["Chinese","B485",3,4,1,2,3],["Chinese","B494",2,4,1,2,3],["Chinese","B505",4,4,3,4,1],["Chinese","B521",2,2,3,4,1],["Chinese","B525",4,2,3,4,1],["Chinese","B529",4,4,3,4,3],["Chinese","B555",1,4,1,2,3],["Chinese","B561",2,2,3,4,1],["Chinese","B583",1,2,3,4,1],["Chinese","B588",3,2,3,2,3],["Chinese","B661",4,2,3,4,3],["Chinese","B663",1,4,1,2,1],["Chinese","B677",3,2,3,4,1],["Chinese","B693",2,2,1,2,3],["Chinese","B706",1,4,3,2,1],["Chinese","B710",3,4,3,2,3],["Chinese","B712",3,4,1,1,3],["Chinese","B758",2,4,1,2,3],["Chinese","B774",2,4,1,2,1],["Chinese","B791",2,2,3,4,3],["Chinese","B796",4,4,1,2,3],["Chinese","B828",2,2,3,2,1],["Chinese","B839",4,4,1,2,3],["Chinese","B849",3,2,1,4,1],["Chinese","B853",2,2,3,4,1],["Chinese","B858",2,4,1,4,3],["Chinese","B866",3,2,3,4,1],["Chinese","B872",4,2,3,4,3],["Chinese","B874",4,2,3,4,1],["Chinese","B878",2,4,1,2,3],["Hindi","B006",4,2,3,4,1],["Hindi","B009",3,2,3,4,1],["Hindi","B012",3,2,3,4,1],["Hindi","B052",3,4,3,4,3],["Hindi","B090",1,4,1,2,3],["Hindi","B134",1,2,3,4,1],["Hindi","B157",1,4,1,2,3],["Hindi","B176",4,3,3,1,2],["Hindi","B178",4,2,3,4,1],["Hindi","B183",4,4,3,2,1],["Hindi","B196",1,4,1,2,3],["Hindi","B209",1,2,3,4,1],["Hindi","B230",4,4,1,2,3],["Hindi","B232",2,4,2,2,3],["Hindi","B233",1,3,3,4,1],["Hindi","B258",1,4,1,2,3],["Hindi","B268",1,4,1,2,3],["Hindi","B273",3,3,4,1,2],["Hindi","B280",4,2,3,4,1],["Hindi","B281",1,2,3,4,1],["Hindi","B287",2,4,1,2,3],["Hindi","B305",1,2,3,4,1],["Hindi","B314",4,2,3,4,1],["Hindi","B317",2,2,3,4,1],["Hindi","B334",3,4,1,2,3],["Hindi","B335",3,2,3,4,3],["Hindi","B339",3,3,3,1,2],["Hindi","B399",3,2,3,4,1],["Hindi","B400",2,4,3,4,1],["Hindi","B418",1,2,3,4,1],["Hindi","B450",4,1,1,1,1],["Hindi","B472",3,2,3,4,1],["Hindi","B477",2,4,1,2,3],["Hindi","B483",1,3,3,1,1],["Hindi","B485",3,2,3,4,1],["Hindi","B494",2,2,3,4,1],["Hindi","B505",4,2,3,4,1],["Hindi","B521",2,2,3,4,2],["Hindi","B525",4,2,3,4,1],["Hindi","B529",4,4,1,2,3],["Hindi","B555",1,4,1,2,3],["Hindi","B561",2,3,4,1,2],["Hindi","B583",1,4,3,4,1],["Hindi","B588",3,3,1,1,2],["Hindi","B661",4,2,3,4,1],["Hindi","B663",1,2,3,2,3],["Hindi","B677",3,3,3,1,3],["Hindi","B693",2,2,1,2,3],["Hindi","B706",1,2,1,4,1],["Hindi","B710",3,2,3,4,3],["Hindi","B712",3,2,1,4,1],["Hindi","B758",2,4,3,4,1],["Hindi","B774",2,2,4,4,1],["Hindi","B791",2,4,1,2,3],["Hindi","B796",4,4,1,2,3],["Hindi","B828",2,2,3,2,3],["Hindi","B839",4,4,1,2,3],["Hindi","B849",3,4,1,4,1],["Hindi","B853",2,2,3,4,1],["Hindi","B858",2,2,1,4,1],["Hindi","B866",3,4,3,4,1],["Hindi","B872",4,4,3,4,3],["Hindi","B874",4,2,1,4,1],["Hindi","B878",2,2,1,4,1],["Bengali","B006",4,2,3,4,3],["Bengali","B009",3,4,4,4,1],["Bengali","B012",3,4,1,2,3],["Bengali","B052",3,4,1,4,3],["Bengali","B090",1,4,1,4,3],["Bengali","B134",1,2,3,4,1],["Bengali","B157",1,4,1,2,3],["Bengali","B176",4,4,1,2,3],["Bengali","B178",4,2,1,4,3],["Bengali","B183",4,4,3,2,3],["Bengali","B196",1,4,1,2,3],["Bengali","B209",1,4,3,4,1],["Bengali","B230",4,4,1,2,3],["Bengali","B232",2,4,1,2,3],["Bengali","B233",1,2,1,4,1],["Bengali","B258",1,4,1,2,1],["Bengali","B268",1,4,1,2,3],["Bengali","B273",3,3,4,1,2],["Bengali","B280",4,2,1,4,1],["Bengali","B281",1,4,1,2,1],["Bengali","B287",2,4,1,2,3],["Bengali","B305",1,2,3,4,1],["Bengali","B314",4,2,3,4,1],["Bengali","B317",2,4,3,2,3],["Bengali","B334",3,4,1,2,3],["Bengali","B335",3,4,3,3,3],["Bengali","B339",3,2,3,4,1],["Bengali","B399",3,2,3,4,1],["Bengali","B400",2,2,3,4,3],["Bengali","B418",1,4,3,2,3],["Bengali","B450",4,4,1,2,3],["Bengali","B472",3,4,1,2,3],["Bengali","B477",2,2,3,4,1],["Bengali","B483",1,2,3,4,1],["Bengali","B485",3,4,1,2,3],["Bengali","B494",2,4,1,2,3],["Bengali","B505",4,4,1,2,3],["Bengali","B521",2,2,3,4,1],["Bengali","B525",4,4,3,2,3],["Bengali","B529",4,4,1,2,3],["Bengali","B555",1,4,1,2,3],["Bengali","B561",2,4,4,2,1],["Bengali","B583",1,4,1,1,3],["Bengali","B588",3,4,1,2,3],["Bengali","B661",4,2,3,4,1],["Bengali","B663",1,4,3,2,3],["Bengali","B677",3,2,3,4,1],["Bengali","B693",2,2,1,2,1],["Bengali","B706",1,4,1,2,3],["Bengali","B710",3,2,3,2,3],["Bengali","B712",3,4,1,1,3],["Bengali","B758",2,4,1,2,3],["Bengali","B774",2,2,1,4,1],["Bengali","B791",2,4,1,2,3],["Bengali","B796",4,4,1,2,3],["Bengali","B828",2,4,1,2,3],["Bengali","B839",4,4,1,2,3],["Bengali","B849",3,4,1,2,3],["Bengali","B853",2,4,1,2,1],["Bengali","B858",2,4,1,4,1],["Bengali","B866",3,4,3,2,3],["Bengali","B872",4,2,1,2,3],["Bengali","B874",4,4,1,2,1],["Bengali","B878",2,4,1,2,3],["Russian","B006",4,4,1,2,3],["Russian","B009",3,2,3,4,1],["Russian","B012",3,4,1,2,3],["Russian","B052",3,2,3,4,1],["Russian","B090",1,4,1,4,1],["Russian","B134",1,2,3,4,1],["Russian","B157",1,4,1,2,3],["Russian","B176",4,4,1,2,1],["Russian","B178",4,2,1,2,3],["Russian","B183",4,4,1,2,3],["Russian","B196",1,2,3,4,3],["Russian","B209",1,4,3,4,1],["Russian","B230",4,4,1,4,1],["Russian","B232",2,2,3,4,1],["Russian","B233",1,2,3,2,1],["Russian","B258",1,4,3,4,3],["Russian","B268",1,4,1,2,3],["Russian","B273",3,3,3,1,1],["Russian","B280",4,2,3,4,1],["Russian","B281",1,4,3,4,3],["Russian","B287",2,4,1,2,3],["Russian","B305",1,3,4,1,2],["Russian","B314",4,2,3,1,2],["Russian","B317",2,4,3,4,3],["Russian","B334",3,2,1,4,3],["Russian","B335",3,4,1,2,3],["Russian","B339",3,2,3,4,1],["Russian","B399",3,2,3,4,1],["Russian","B400",2,4,1,4,3],["Russian","B418",1,4,1,2,3],["Russian","B450",4,3,4,1,2],["Russian","B472",3,3,2,2,3],["Russian","B477",2,2,3,4,1],["Russian","B483",1,4,1,3,3],["Russian","B485",3,2,3,4,1],["Russian","B494",2,2,3,2,3],["Russian","B505",4,4,1,4,1],["Russian","B521",2,2,3,4,1],["Russian","B525",4,2,3,2,1],["Russian","B529",4,4,1,4,3],["Russian","B555",1,4,1,2,3],["Russian","B561",2,2,3,4,1],["Russian","B583",1,3,3,4,2],["Russian","B588",3,4,2,2,3],["Russian","B661",4,2,3,4,2],["Russian","B663",1,2,1,4,1],["Russian","B677",3,4,1,2,3],["Russian","B693",2,2,1,2,1],["Russian","B706",1,2,3,2,3],["Russian","B710",3,4,1,2,3],["Russian","B712",3,3,4,1,2],["Russian","B758",2,4,1,2,3],["Russian","B774",2,4,1,2,3],["Russian","B791",2,3,3,2,3],["Russian","B796",4,4,1,2,3],["Russian","B828",2,2,3,4,1],["Russian","B839",4,4,1,2,3],["Russian","B849",3,4,1,4,3],["Russian","B853",2,4,4,4,2],["Russian","B858",2,4,1,2,3],["Russian","B866",3,4,1,2,3],["Russian","B872",4,4,3,2,3],["Russian","B874",4,4,1,4,3],["Russian","B878",2,4,1,2,3],["Japanese","B006",4,4,1,2,3],["Japanese","B009",3,2,3,4,1],["Japanese","B012",3,2,3,4,1],["Japanese","B052",3,4,1,4,1],["Japanese","B090",1,4,1,2,3],["Japanese","B134",1,2,3,4,1],["Japanese","B157",1,4,1,2,3],["Japanese","B176",4,2,3,4,1],["Japanese","B178",4,4,1,2,3],["Japanese","B183",4,1,2,3,4],["Japanese","B196",1,4,1,2,3],["Japanese","B209",1,2,3,4,1],["Japanese","B230",4,2,1,2,1],["Japanese","B232",2,2,2,3,4],["Japanese","B233",1,2,3,4,1],["Japanese","B258",1,4,1,2,3],["Japanese","B268",1,4,1,4,3],["Japanese","B273",3,3,4,3,2],["Japanese","B280",4,1,2,3,4],["Japanese","B281",1,2,3,4,1],["Japanese","B287",2,4,1,2,3],["Japanese","B305",1,3,4,1,2],["Japanese","B314",4,2,3,4,1],["Japanese","B317",2,2,3,2,3],["Japanese","B334",3,2,3,4,1],["Japanese","B335",3,4,1,2,3],["Japanese","B339",3,1,3,3,1],["Japanese","B399",3,4,3,4,1],["Japanese","B400",2,4,3,4,3],["Japanese","B418",1,2,3,4,3],["Japanese","B450",4,4,1,2,1],["Japanese","B472",3,1,2,3,3],["Japanese","B477",2,4,1,4,1],["Japanese","B483",1,2,3,4,1],["Japanese","B485",3,2,3,4,1],["Japanese","B494",2,2,3,4,1],["Japanese","B505",4,1,2,3,4],["Japanese","B521",2,2,3,4,1],["Japanese","B525",4,2,3,2,1],["Japanese","B529",4,4,1,4,3],["Japanese","B555",1,4,3,4,1],["Japanese","B561",2,2,2,2,1],["Japanese","B583",1,2,2,3,4],["Japanese","B588",3,2,3,4,3],["Japanese","B661",4,2,3,4,3],["Japanese","B663",1,4,1,2,1],["Japanese","B677",3,1,2,3,1],["Japanese","B693",2,4,1,2,3],["Japanese","B706",1,2,3,2,1],["Japanese","B710",3,4,3,4,1],["Japanese","B712",3,2,1,4,1],["Japanese","B758",2,2,3,2,1],["Japanese","B774",2,4,1,2,3],["Japanese","B791",2,2,3,4,4],["Japanese","B796",4,4,1,2,3],["Japanese","B828",2,2,3,2,1],["Japanese","B839",4,4,1,2,3],["Japanese","B849",3,2,1,4,1],["Japanese","B853",2,2,1,4,1],["Japanese","B858",2,1,1,1,3],["Japanese","B866",3,4,1,4,1],["Japanese","B872",4,4,3,4,3],["Japanese","B874",4,2,3,4,3],["Japanese","B878",2,2,1,2,3],["Korean","B006",4,2,3,4,3],["Korean","B009",3,3,4,1,2],["Korean","B012",3,4,3,4,1],["Korean","B052",3,2,3,4,1],["Korean","B090",1,4,1,4,4],["Korean","B134",1,2,3,4,1],["Korean","B157",1,2,3,4,1],["Korean","B176",4,2,3,4,1],["Korean","B178",4,4,3,4,1],["Korean","B183",4,2,3,4,1],["Korean","B196",1,4,3,2,3],["Korean","B209",1,2,3,4,1],["Korean","B230",4,2,3,4,1],["Korean","B232",2,2,3,4,1],["Korean","B233",1,2,3,4,1],["Korean","B258",1,4,1,4,3],["Korean","B268",1,2,1,4,1],["Korean","B273",3,2,3,4,1],["Korean","B280",4,4,1,4,1],["Korean","B281",1,2,3,4,1],["Korean","B287",2,2,3,4,3],["Korean","B305",1,2,3,4,1],["Korean","B314",4,2,3,4,1],["Korean","B317",2,2,3,4,1],["Korean","B334",3,2,1,4,1],["Korean","B335",3,2,3,4,1],["Korean","B339",3,4,3,4,3],["Korean","B399",3,4,1,4,1],["Korean","B400",2,2,3,4,1],["Korean","B418",1,2,3,4,1],["Korean","B450",4,2,1,4,1],["Korean","B472",3,2,3,4,3],["Korean","B477",2,2,3,4,1],["Korean","B483",1,2,3,4,1],["Korean","B485",3,4,1,2,3],["Korean","B494",2,2,3,4,1],["Korean","B505",4,4,3,4,1],["Korean","B521",2,2,3,4,1],["Korean","B525",4,2,3,4,1],["Korean","B529",4,4,1,2,3],["Korean","B555",1,4,1,2,1],["Korean","B561",2,2,3,4,1],["Korean","B583",1,2,3,4,1],["Korean","B588",3,2,3,4,1],["Korean","B661",4,3,3,4,3],["Korean","B663",1,4,1,2,1],["Korean","B677",3,2,3,4,1],["Korean","B693",2,4,1,2,1],["Korean","B706",1,2,3,2,3],["Korean","B710",3,2,3,4,1],["Korean","B712",3,4,1,2,3],["Korean","B758",2,2,1,2,1],["Korean","B774",2,4,1,2,1],["Korean","B791",2,4,2,4,3],["Korean","B796",4,2,3,2,3],["Korean","B828",2,2,3,4,1],["Korean","B839",4,4,1,2,3],["Korean","B849",3,2,1,4,1],["Korean","B853",2,2,3,4,1],["Korean","B858",2,2,3,4,1],["Korean","B866",3,4,3,4,1],["Korean","B872",4,4,3,4,3],["Korean","B874",4,2,3,4,1],["Korean","B878",2,2,3,4,1],["Indonesian","B006",4,2,3,4,1],["Indonesian","B009",3,2,3,4,1],["Indonesian","B012",3,2,3,4,1],["Indonesian","B052",3,2,3,4,1],["Indonesian","B090",1,2,3,4,1],["Indonesian","B134",1,2,3,4,1],["Indonesian","B157",1,4,1,2,3],["Indonesian","B176",4,2,3,4,1],["Indonesian","B178",4,2,3,4,1],["Indonesian","B183",4,2,3,2,1],["Indonesian","B196",1,2,3,4,1],["Indonesian","B209",1,2,3,4,1],["Indonesian","B230",4,2,3,4,1],["Indonesian","B232",2,2,3,4,1],["Indonesian","B233",1,2,3,4,1],["Indonesian","B258",1,2,3,4,1],["Indonesian","B268",1,2,3,4,1],["Indonesian","B273",3,2,3,4,1],["Indonesian","B280",4,2,3,4,1],["Indonesian","B281",1,2,3,4,1],["Indonesian","B287",2,4,1,2,3],["Indonesian","B305",1,2,3,4,1],["Indonesian","B314",4,2,3,4,1],["Indonesian","B317",2,2,3,4,1],["Indonesian","B334",3,2,3,4,3],["Indonesian","B335",3,4,1,2,3],["Indonesian","B339",3,2,3,4,1],["Indonesian","B399",3,2,3,4,1],["Indonesian","B400",2,2,3,4,1],["Indonesian","B418",1,2,3,4,1],["Indonesian","B450",4,4,1,1,1],["Indonesian","B472",3,2,3,4,1],["Indonesian","B477",2,2,3,4,1],["Indonesian","B483",1,2,3,4,1],["Indonesian","B485",3,2,3,4,1],["Indonesian","B494",2,2,3,4,1],["Indonesian","B505",4,2,3,4,1],["Indonesian","B521",2,2,3,4,1],["Indonesian","B525",4,2,3,4,1],["Indonesian","B529",4,2,3,4,1],["Indonesian","B555",1,4,3,4,1],["Indonesian","B561",2,2,3,4,1],["Indonesian","B583",1,2,3,4,1],["Indonesian","B588",3,2,3,4,1],["Indonesian","B661",4,2,3,4,1],["Indonesian","B663",1,2,3,4,1],["Indonesian","B677",3,1,2,3,1],["Indonesian","B693",2,2,3,4,1],["Indonesian","B706",1,2,3,4,1],["Indonesian","B710",3,2,3,4,1],["Indonesian","B712",3,2,3,4,1],["Indonesian","B758",2,2,3,4,1],["Indonesian","B774",2,4,3,4,1],["Indonesian","B791",2,2,3,4,1],["Indonesian","B796",4,4,1,4,1],["Indonesian","B828",2,2,3,2,1],["Indonesian","B839",4,4,1,2,3],["Indonesian","B849",3,2,3,4,1],["Indonesian","B853",2,2,3,4,1],["Indonesian","B858",2,2,3,4,1],["Indonesian","B866",3,2,3,4,1],["Indonesian","B872",4,2,3,4,1],["Indonesian","B874",4,2,3,4,1],["Indonesian","B878",2,2,3,4,1],["Turkish","B006",4,4,1,4,3],["Turkish","B009",3,4,1,1,1],["Turkish","B012",3,3,3,2,3],["Turkish","B052",3,4,1,4,1],["Turkish","B090",1,4,1,3,3],["Turkish","B134",1,2,3,4,1],["Turkish","B157",1,4,1,2,3],["Turkish","B176",4,2,3,2,3],["Turkish","B178",4,4,1,2,1],["Turkish","B183",4,4,1,2,3],["Turkish","B196",1,4,1,1,3],["Turkish","B209",1,2,3,4,1],["Turkish","B230",4,4,1,2,3],["Turkish","B232",2,2,3,4,1],["Turkish","B233",1,2,3,4,1],["Turkish","B258",1,4,1,4,1],["Turkish","B268",1,4,1,2,3],["Turkish","B273",3,3,4,1,2],["Turkish","B280",4,2,3,4,3],["Turkish","B281",1,2,3,2,3],["Turkish","B287",2,4,1,2,3],["Turkish","B305",1,3,4,1,2],["Turkish","B314",4,2,3,4,1],["Turkish","B317",2,2,1,2,1],["Turkish","B334",3,2,1,2,3],["Turkish","B335",3,4,1,2,1],["Turkish","B339",3,4,1,4,1],["Turkish","B399",3,4,1,4,1],["Turkish","B400",2,2,3,1,2],["Turkish","B418",1,4,1,2,3],["Turkish","B450",4,3,1,1,2],["Turkish","B472",3,4,3,2,3],["Turkish","B477",2,2,3,4,1],["Turkish","B483",1,2,3,4,1],["Turkish","B485",3,4,1,2,3],["Turkish","B494",2,2,3,4,1],["Turkish","B505",4,2,3,4,1],["Turkish","B521",2,2,3,4,1],["Turkish","B525",4,2,3,2,3],["Turkish","B529",4,2,3,4,1],["Turkish","B555",1,4,1,2,3],["Turkish","B561",2,2,1,2,1],["Turkish","B583",1,2,1,2,3],["Turkish","B588",3,4,3,4,3],["Turkish","B661",4,2,3,4,3],["Turkish","B663",1,2,3,4,1],["Turkish","B677",3,2,3,4,1],["Turkish","B693",2,2,1,4,1],["Turkish","B706",1,4,1,2,3],["Turkish","B710",3,4,1,2,3],["Turkish","B712",3,2,1,4,1],["Turkish","B758",2,3,4,4,2],["Turkish","B774",2,4,3,2,3],["Turkish","B791",2,2,3,2,3],["Turkish","B796",4,4,1,2,3],["Turkish","B828",2,3,4,1,2],["Turkish","B839",4,4,1,2,3],["Turkish","B849",3,2,1,4,1],["Turkish","B853",2,2,1,2,1],["Turkish","B858",2,4,1,4,3],["Turkish","B866",3,2,3,4,1],["Turkish","B872",4,2,3,4,3],["Turkish","B874",4,4,3,2,3],["Turkish","B878",2,2,1,2,1],["Italian","B006",4,4,1,2,3],["Italian","B009",3,4,1,2,3],["Italian","B012",3,4,1,1,3],["Italian","B052",3,4,1,2,3],["Italian","B090",1,4,1,2,3],["Italian","B134",1,3,3,1,1],["Italian","B157",1,4,1,2,3],["Italian","B176",4,2,3,2,1],["Italian","B178",4,4,1,2,3],["Italian","B183",4,4,1,2,3],["Italian","B196",1,4,1,2,3],["Italian","B209",1,2,3,4,1],["Italian","B230",4,4,1,2,4],["Italian","B232",2,2,1,2,3],["Italian","B233",1,4,4,4,3],["Italian","B258",1,4,1,2,3],["Italian","B268",1,4,1,2,3],["Italian","B273",3,3,1,1,3],["Italian","B280",4,2,3,4,1],["Italian","B281",1,4,1,2,3],["Italian","B287",2,4,1,2,3],["Italian","B305",1,3,4,1,2],["Italian","B314",4,4,1,2,3],["Italian","B317",2,3,4,1,2],["Italian","B334",3,4,1,4,3],["Italian","B335",3,4,1,2,3],["Italian","B339",3,4,1,2,3],["Italian","B399",3,4,3,4,1],["Italian","B400",2,3,1,4,3],["Italian","B418",1,4,1,2,3],["Italian","B450",4,4,1,2,3],["Italian","B472",3,4,1,3,3],["Italian","B477",2,4,1,4,3],["Italian","B483",1,4,3,2,3],["Italian","B485",3,2,3,4,1],["Italian","B494",2,4,1,2,3],["Italian","B505",4,4,3,4,1],["Italian","B521",2,4,3,2,3],["Italian","B525",4,4,1,2,3],["Italian","B529",4,2,1,4,1],["Italian","B555",1,4,1,2,3],["Italian","B561",2,1,2,3,4],["Italian","B583",1,2,3,1,1],["Italian","B588",3,4,3,4,3],["Italian","B661",4,4,1,2,3],["Italian","B663",1,4,1,2,1],["Italian","B677",3,1,2,2,4],["Italian","B693",2,4,1,2,3],["Italian","B706",1,4,1,2,3],["Italian","B710",3,4,1,2,3],["Italian","B712",3,4,1,2,3],["Italian","B758",2,1,3,4,1],["Italian","B774",2,4,1,2,3],["Italian","B791",2,4,2,2,3],["Italian","B796",4,4,1,2,3],["Italian","B828",2,4,1,2,3],["Italian","B839",4,4,1,2,3],["Italian","B849",3,4,1,2,3],["Italian","B853",2,4,1,2,3],["Italian","B858",2,4,1,3,3],["Italian","B866",3,4,1,4,3],["Italian","B872",4,2,3,2,3],["Italian","B874",4,4,1,2,3],["Italian","B878",2,4,1,2,3]],"mT0-base":[["English","B006",4,3,3,4,3],["English","B009",3,1,1,1,1],["English","B012",3,1,2,3,4],["English","B052",3,4,2,3,4],["English","B090",1,4,1,3,3],["English","B134",1,3,3,3,3],["English","B157",1,1,1,4,1],["English","B176",4,4,3,3,3],["English","B178",4,4,1,2,3],["English","B183",4,4,1,2,4],["English","B196",1,4,3,3,3],["English","B209",1,4,4,4,4],["English","B230",4,2,1,1,1],["English","B232",2,2,4,4,2],["English","B233",1,1,2,3,3],["English","B258",1,4,1,4,4],["English","B268",1,4,1,4,1],["English","B273",3,3,3,3,4],["English","B280",4,4,4,4,1],["English","B281",1,4,3,3,3],["English","B287",2,4,1,2,3],["English","B305",1,4,4,4,2],["English","B314",4,1,1,1,1],["English","B317",2,4,2,2,3],["English","B334",3,1,1,3,3],["English","B335",3,4,1,3,3],["English","B339",3,3,3,1,3],["English","B399",3,4,1,3,3],["English","B400",2,1,1,1,3],["English","B418",1,4,1,2,3],["English","B450",4,4,4,4,1],["English","B472",3,3,3,3,3],["English","B477",2,4,1,4,1],["English","B483",1,4,1,3,3],["English","B485",3,4,1,2,3],["English","B494",2,4,4,2,3],["English","B505",4,4,1,4,4],["English","B521",2,4,3,2,3],["English","B525",4,1,1,2,2],["English","B529",4,4,1,2,3],["English","B555",1,1,1,1,1],["English","B561",2,4,4,4,4],["English","B583",1,1,1,1,1],["English","B588",3,3,3,3,3],["English","B661",4,4,1,4,4],["English","B663",1,4,2,4,4],["English","B677",3,3,3,3,3],["English","B693",2,1,1,2,3],["English","B706",1,4,2,2,3],["English","B710",3,4,1,2,3],["English","B712",3,2,1,2,3],["English","B758",2,1,1,3,4],["English","B774",2,4,1,2,3],["English","B791",2,2,2,2,2],["English","B796",4,4,2,2,2],["English","B828",2,2,2,2,2],["English","B839",4,4,4,4,4],["English","B849",3,1,1,2,4],["English","B853",2,1,1,3,4],["English","B858",2,1,1,3,4],["English","B866",3,4,1,3,4],["English","B872",4,4,3,2,3],["English","B874",4,4,1,2,3],["English","B878",2,4,2,2,4],["Swedish","B006",4,3,3,3,3],["Swedish","B009",3,1,1,1,1],["Swedish","B012",3,1,2,3,4],["Swedish","B052",3,3,3,3,3],["Swedish","B090",1,1,1,3,3],["Swedish","B134",1,3,3,3,3],["Swedish","B157",1,2,3,4,1],["Swedish","B176",4,4,2,2,3],["Swedish","B178",4,4,1,2,3],["Swedish","B183",4,4,1,2,3],["Swedish","B196",1,1,1,3,3],["Swedish","B209",1,4,4,4,4],["Swedish","B230",4,2,1,1,1],["Swedish","B232",2,2,3,4,3],["Swedish","B233",1,1,1,3,4],["Swedish","B258",1,1,3,4,1],["Swedish","B268",1,1,1,4,1],["Swedish","B273",3,3,3,3,3],["Swedish","B280",4,4,4,4,1],["Swedish","B281",1,4,2,3,4],["Swedish","B287",2,1,1,2,3],["Swedish","B305",1,2,4,4,2],["Swedish","B314",4,2,2,3,1],["Swedish","B317",2,4,2,2,2],["Swedish","B334",3,1,1,2,3],["Swedish","B335",3,4,3,3,3],["Swedish","B339",3,3,3,3,3],["Swedish","B399",3,3,3,3,3],["Swedish","B400",2,3,3,3,3],["Swedish","B418",1,4,1,2,3],["Swedish","B450",4,4,4,4,4],["Swedish","B472",3,3,3,3,3],["Swedish","B477",2,1,1,4,1],["Swedish","B483",1,1,3,3,3],["Swedish","B485",3,4,3,2,3],["Swedish","B494",2,3,3,3,3],["Swedish","B505",4,4,1,4,4],["Swedish","B521",2,4,2,2,4],["Swedish","B525",4,1,2,2,2],["Swedish","B529",4,4,1,2,3],["Swedish","B555",1,1,1,1,1],["Swedish","B561",2,2,2,4,4],["Swedish","B583",1,1,1,1,1],["Swedish","B588",3,3,3,3,3],["Swedish","B661",4,1,1,3,4],["Swedish","B663",1,2,2,2,4],["Swedish","B677",3,3,3,3,3],["Swedish","B693",2,1,2,1,1],["Swedish","B706",1,2,2,2,2],["Swedish","B710",3,4,3,2,3],["Swedish","B712",3,1,1,3,3],["Swedish","B758",2,1,2,3,4],["Swedish","B774",2,4,1,2,3],["Swedish","B791",2,2,2,2,2],["Swedish","B796",4,4,2,2,4],["Swedish","B828",2,2,2,2,2],["Swedish","B839",4,4,4,4,4],["Swedish","B849",3,4,2,2,4],["Swedish","B853",2,4,1,3,4],["Swedish","B858",2,1,1,3,4],["Swedish","B866",3,1,3,3,4],["Swedish","B872",4,3,3,4,3],["Swedish","B874",4,2,3,2,3],["Swedish","B878",2,1,2,3,4],["Arabic","B006",4,3,3,4,4],["Arabic","B009",3,1,1,1,1],["Arabic","B012",3,1,2,3,4],["Arabic","B052",3,4,4,3,4],["Arabic","B090",1,4,2,2,4],["Arabic","B134",1,4,3,3,3],["Arabic","B157",1,4,3,2,3],["Arabic","B176",4,4,3,3,3],["Arabic","B178",4,2,2,2,2],["Arabic","B183",4,4,1,2,4],["Arabic","B196",1,4,1,3,3],["Arabic","B209",1,2,2,4,4],["Arabic","B230",4,2,4,1,1],["Arabic","B232",2,2,3,4,3],["Arabic","B233",1,1,2,3,4],["Arabic","B258",1,4,1,2,4],["Arabic","B268",1,4,1,2,3],["Arabic","B273",3,1,1,1,4],["Arabic","B280",4,4,4,4,4],["Arabic","B281",1,1,2,3,4],["Arabic","B287",2,4,1,2,3],["Arabic","B305",1,4,4,4,2],["Arabic","B314",4,1,1,2,1],["Arabic","B317",2,4,1,2,4],["Arabic","B334",3,1,1,2,3],["Arabic","B335",3,4,3,3,3],["Arabic","B339",3,3,3,3,3],["Arabic","B399",3,1,3,3,3],["Arabic","B400",2,1,3,3,3],["Arabic","B418",1,4,1,2,3],["Arabic","B450",4,2,1,2,1],["Arabic","B472",3,3,3,3,3],["Arabic","B477",2,3,1,1,1],["Arabic","B483",1,1,2,2,3],["Arabic","B485",3,4,1,2,3],["Arabic","B494",2,1,2,3,3],["Arabic","B505",4,1,1,1,4],["Arabic","B521",2,4,3,2,3],["Arabic","B525",4,1,1,1,1],["Arabic","B529",4,4,4,4,4],["Arabic","B555",1,1,1,1,1],["Arabic","B561",2,2,2,2,4],["Arabic","B583",1,1,1,1,1],["Arabic","B588",3,2,2,2,3],["Arabic","B661",4,1,1,2,1],["Arabic","B663",1,4,1,2,4],["Arabic","B677",3,4,1,2,2],["Arabic","B693",2,1,1,2,1],["Arabic","B706",1,2,2,2,3],["Arabic","B710",3,2,3,2,3],["Arabic","B712",3,2,2,2,2],["Arabic","B758",2,4,1,2,4],["Arabic","B774",2,4,1,2,3],["Arabic","B791",2,2,2,2,2],["Arabic","B796",4,4,1,2,2],["Arabic","B828",2,4,1,2,3],["Arabic","B839",4,4,1,3,4],["Arabic","B849",3,1,1,1,1],["Arabic","B853",2,1,1,3,3],["Arabic","B858",2,1,2,3,4],["Arabic","B866",3,4,4,3,4],["Arabic","B872",4,2,3,2,3],["Arabic","B874",4,2,1,2,1],["Arabic","B878",2,4,2,2,3],["Spanish","B006",4,3,3,3,1],["Spanish","B009",3,1,1,1,1],["Spanish","B012",3,1,2,3,4],["Spanish","B052",3,4,2,3,4],["Spanish","B090",1,1,1,3,4],["Spanish","B134",1,3,3,3,3],["Spanish","B157",1,1,3,4,1],["Spanish","B176",4,4,1,3,3],["Spanish","B178",4,4,1,2,3],["Spanish","B183",4,1,2,2,3],["Spanish","B196",1,1,2,3,4],["Spanish","B209",1,4,1,2,1],["Spanish","B230",4,1,1,1,1],["Spanish","B232",2,4,2,4,4],["Spanish","B233",1,1,2,3,4],["Spanish","B258",1,1,1,2,1],["Spanish","B268",1,4,1,4,3],["Spanish","B273",3,4,1,3,3],["Spanish","B280",4,2,4,4,1],["Spanish","B281",1,4,2,3,4],["Spanish","B287",2,2,1,2,3],["Spanish","B305",1,4,4,4,2],["Spanish","B314",4,1,1,3,4],["Spanish","B317",2,2,2,2,2],["Spanish","B334",3,1,1,3,1],["Spanish","B335",3,4,3,4,3],["Spanish","B339",3,3,3,3,3],["Spanish","B399",3,4,1,3,3],["Spanish","B400",2,3,3,1,3],["Spanish","B418",1,4,1,2,3],["Spanish","B450",4,4,4,4,2],["Spanish","B472",3,3,3,3,3],["Spanish","B477",2,2,1,4,1],["Spanish","B483",1,4,2,2,3],["Spanish","B485",3,4,1,2,3],["Spanish","B494",2,4,2,3,3],["Spanish","B505",4,4,4,4,4],["Spanish","B521",2,2,2,2,3],["Spanish","B525",4,1,1,2,3],["Spanish","B529",4,4,1,2,3],["Spanish","B555",1,1,1,1,1],["Spanish","B561",2,2,2,2,2],["Spanish","B583",1,1,1,1,1],["Spanish","B588",3,4,2,2,3],["Spanish","B661",4,1,3,3,3],["Spanish","B663",1,1,1,2,4],["Spanish","B677",3,3,3,3,3],["Spanish","B693",2,1,1,1,1],["Spanish","B706",1,4,2,2,3],["Spanish","B710",3,4,1,2,3],["Spanish","B712",3,2,2,2,2],["Spanish","B758",2,1,2,3,4],["Spanish","B774",2,4,1,2,3],["Spanish","B791",2,4,2,2,3],["Spanish","B796",4,4,2,2,4],["Spanish","B828",2,2,2,2,2],["Spanish","B839",4,4,1,2,4],["Spanish","B849",3,4,1,3,4],["Spanish","B853",2,1,1,1,4],["Spanish","B858",2,1,2,3,4],["Spanish","B866",3,1,2,3,4],["Spanish","B872",4,4,3,4,3],["Spanish","B874",4,2,1,2,3],["Spanish","B878",2,1,2,3,4],["French","B006",4,3,3,1,3],["French","B009",3,1,4,1,1],["French","B012",3,1,2,3,4],["French","B052",3,4,2,3,4],["French","B090",1,4,4,2,4],["French","B134",1,3,3,3,3],["French","B157",1,3,1,1,3],["French","B176",4,4,4,2,3],["French","B178",4,4,1,2,3],["French","B183",4,1,2,2,4],["French","B196",1,3,1,1,3],["French","B209",1,4,4,4,4],["French","B230",4,1,1,1,1],["French","B232",2,4,4,4,4],["French","B233",1,1,2,3,4],["French","B258",1,4,1,2,3],["French","B268",1,4,4,4,3],["French","B273",3,3,3,3,3],["French","B280",4,4,4,4,1],["French","B281",1,4,2,3,4],["French","B287",2,4,1,2,3],["French","B305",1,4,4,2,2],["French","B314",4,1,1,2,1],["French","B317",2,4,2,3,3],["French","B334",3,1,1,1,3],["French","B335",3,4,3,2,3],["French","B339",3,3,3,3,3],["French","B399",3,4,3,3,3],["French","B400",2,3,1,3,3],["French","B418",1,3,1,2,3],["French","B450",4,1,1,1,2],["French","B472",3,3,3,3,3],["French","B477",2,1,1,4,1],["French","B483",1,4,2,2,3],["French","B485",3,4,4,2,3],["French","B494",2,3,3,3,3],["French","B505",4,4,4,4,4],["French","B521",2,3,3,3,3],["French","B525",4,1,1,1,1],["French","B529",4,4,1,1,3],["French","B555",1,1,1,1,1],["French","B561",2,1,4,2,4],["French","B583",1,1,1,1,3],["French","B588",3,3,3,3,3],["French","B661",4,4,4,3,4],["French","B663",1,1,2,2,4],["French","B677",3,3,3,3,3],["French","B693",2,1,1,1,1],["French","B706",1,4,2,2,4],["French","B710",3,4,1,2,3],["French","B712",3,4,1,2,3],["French","B758",2,4,1,3,4],["French","B774",2,4,1,2,3],["French","B791",2,3,3,3,2],["French","B796",4,4,4,2,4],["French","B828",2,2,2,2,2],["French","B839",4,4,4,2,4],["French","B849",3,4,1,2,3],["French","B853",2,1,1,1,4],["French","B858",2,1,2,3,4],["French","B866",3,1,1,3,4],["French","B872",4,3,3,4,3],["French","B874",4,2,1,2,3],["French","B878",2,4,2,2,2],["German","B006",4,3,3,1,1],["German","B009",3,1,1,1,1],["German","B012",3,1,2,3,4],["German","B052",3,4,3,3,4],["German","B090",1,1,2,2,4],["German","B134",1,3,3,3,3],["German","B157",1,4,1,2,3],["German","B176",4,4,1,3,3],["German","B178",4,4,1,2,4],["German","B183",4,4,2,2,4],["German","B196",1,1,2,3,4],["German","B209",1,4,4,4,4],["German","B230",4,4,1,1,1],["German","B232",2,4,4,4,4],["German","B233",1,1,2,3,3],["German","B258",1,1,1,1,1],["German","B268",1,4,1,2,3],["German","B273",3,4,4,4,4],["German","B280",4,4,4,4,1],["German","B281",1,4,2,3,3],["German","B287",2,2,1,2,3],["German","B305",1,4,4,2,2],["German","B314",4,1,1,1,1],["German","B317",2,4,1,2,3],["German","B334",3,4,1,2,3],["German","B335",3,4,3,3,3],["German","B339",3,3,3,3,3],["German","B399",3,3,3,3,3],["German","B400",2,3,3,3,3],["German","B418",1,3,1,2,3],["German","B450",4,2,3,3,4],["German","B472",3,3,3,3,3],["German","B477",2,4,1,4,1],["German","B483",1,4,1,3,3],["German","B485",3,4,1,2,2],["German","B494",2,4,2,3,3],["German","B505",4,4,4,4,4],["German","B521",2,4,3,3,3],["German","B525",4,1,1,1,4],["German","B529",4,4,1,2,3],["German","B555",1,1,1,1,1],["German","B561",2,2,2,3,4],["German","B583",1,1,1,1,1],["German","B588",3,3,3,3,3],["German","B661",4,4,4,1,1],["German","B663",1,4,3,3,3],["German","B677",3,3,3,3,3],["German","B693",2,1,1,2,1],["German","B706",1,2,2,2,2],["German","B710",3,4,1,2,3],["German","B712",3,2,1,2,3],["German","B758",2,4,1,2,3],["German","B774",2,4,1,2,3],["German","B791",2,2,2,2,2],["German","B796",4,2,2,2,2],["German","B828",2,2,2,2,2],["German","B839",4,4,4,4,4],["German","B849",3,4,1,2,2],["German","B853",2,1,1,1,4],["German","B858",2,1,2,3,4],["German","B866",3,4,1,3,4],["German","B872",4,3,3,2,3],["German","B874",4,4,1,4,3],["German","B878",2,4,2,2,2],["Portuguese","B006",4,3,3,3,1],["Portuguese","B009",3,1,1,2,1],["Portuguese","B012",3,1,2,3,4],["Portuguese","B052",3,4,3,3,4],["Portuguese","B090",1,4,1,2,3],["Portuguese","B134",1,3,3,2,3],["Portuguese","B157",1,4,1,2,3],["Portuguese","B176",4,4,1,3,3],["Portuguese","B178",4,4,1,2,3],["Portuguese","B183",4,4,2,2,4],["Portuguese","B196",1,4,2,2,3],["Portuguese","B209",1,4,4,4,4],["Portuguese","B230",4,1,1,1,1],["Portuguese","B232",2,4,1,4,3],["Portuguese","B233",1,1,2,3,4],["Portuguese","B258",1,1,1,2,3],["Portuguese","B268",1,4,1,2,3],["Portuguese","B273",3,4,3,3,3],["Portuguese","B280",4,4,4,4,1],["Portuguese","B281",1,4,2,3,3],["Portuguese","B287",2,4,1,2,3],["Portuguese","B305",1,4,4,2,2],["Portuguese","B314",4,1,1,2,1],["Portuguese","B317",2,4,1,2,4],["Portuguese","B334",3,4,1,2,3],["Portuguese","B335",3,4,3,2,3],["Portuguese","B339",3,3,3,3,3],["Portuguese","B399",3,4,1,3,3],["Portuguese","B400",2,3,1,3,3],["Portuguese","B418",1,4,1,2,3],["Portuguese","B450",4,4,4,4,2],["Portuguese","B472",3,3,3,3,3],["Portuguese","B477",2,4,1,4,1],["Portuguese","B483",1,1,1,2,3],["Portuguese","B485",3,4,1,2,3],["Portuguese","B494",2,4,2,2,3],["Portuguese","B505",4,4,1,4,4],["Portuguese","B521",2,4,3,2,3],["Portuguese","B525",4,1,1,2,1],["Portuguese","B529",4,4,1,2,3],["Portuguese","B555",1,1,1,1,1],["Portuguese","B561",2,1,1,2,4],["Portuguese","B583",1,1,1,1,1],["Portuguese","B588",3,3,3,3,3],["Portuguese","B661",4,4,1,4,3],["Portuguese","B663",1,4,1,2,3],["Portuguese","B677",3,3,3,3,3],["Portuguese","B693",2,1,1,2,3],["Portuguese","B706",1,4,2,2,3],["Portuguese","B710",3,4,1,2,3],["Portuguese","B712",3,4,1,2,3],["Portuguese","B758",2,4,1,2,3],["Portuguese","B774",2,4,1,2,3],["Portuguese","B791",2,2,2,2,2],["Portuguese","B796",4,4,2,2,4],["Portuguese","B828",2,2,2,2,2],["Portuguese","B839",4,4,4,4,4],["Portuguese","B849",3,1,1,3,4],["Portuguese","B853",2,1,1,3,3],["Portuguese","B858",2,1,1,3,4],["Portuguese","B866",3,4,1,3,4],["Portuguese","B872",4,4,3,4,3],["Portuguese","B874",4,2,1,2,3],["Portuguese","B878",2,1,2,2,4],["Chinese","B006",4,4,3,3,3],["Chinese","B009",3,1,1,1,1],["Chinese","B012",3,1,1,3,4],["Chinese","B052",3,3,3,3,3],["Chinese","B090",1,1,1,3,4],["Chinese","B134",1,3,3,1,3],["Chinese","B157",1,4,3,2,3],["Chinese","B176",4,4,1,3,3],["Chinese","B178",4,4,1,2,3],["Chinese","B183",4,4,1,2,1],["Chinese","B196",1,4,1,3,3],["Chinese","B209",1,1,4,4,4],["Chinese","B230",4,1,1,1,1],["Chinese","B232",2,4,4,4,4],["Chinese","B233",1,1,2,3,4],["Chinese","B258",1,1,1,4,1],["Chinese","B268",1,4,2,2,3],["Chinese","B273",3,3,3,3,3],["Chinese","B280",4,4,4,4,1],["Chinese","B281",1,4,2,3,3],["Chinese","B287",2,4,1,2,3],["Chinese","B305",1,2,4,4,2],["Chinese","B314",4,1,2,2,1],["Chinese","B317",2,2,2,2,2],["Chinese","B334",3,1,1,3,3],["Chinese","B335",3,4,2,2,4],["Chinese","B339",3,3,1,1,3],["Chinese","B399",3,1,1,3,1],["Chinese","B400",2,1,3,3,3],["Chinese","B418",1,3,1,3,3],["Chinese","B450",4,2,4,4,4],["Chinese","B472",3,3,3,3,3],["Chinese","B477",2,4,1,2,1],["Chinese","B483",1,4,1,2,3],["Chinese","B485",3,4,1,2,3],["Chinese","B494",2,4,1,2,3],["Chinese","B505",4,4,1,4,4],["Chinese","B521",2,4,2,2,3],["Chinese","B525",4,1,1,1,1],["Chinese","B529",4,4,1,4,4],["Chinese","B555",1,1,1,2,1],["Chinese","B561",2,4,4,4,4],["Chinese","B583",1,1,1,1,3],["Chinese","B588",3,3,3,3,3],["Chinese","B661",4,3,3,3,3],["Chinese","B663",1,1,2,2,4],["Chinese","B677",3,3,3,2,3],["Chinese","B693",2,2,2,2,3],["Chinese","B706",1,2,2,2,2],["Chinese","B710",3,4,3,2,3],["Chinese","B712",3,1,1,2,3],["Chinese","B758",2,4,2,2,4],["Chinese","B774",2,4,1,2,3],["Chinese","B791",2,2,2,2,2],["Chinese","B796",4,4,2,2,4],["Chinese","B828",2,2,2,2,2],["Chinese","B839",4,4,4,4,4],["Chinese","B849",3,1,1,2,4],["Chinese","B853",2,1,1,4,4],["Chinese","B858",2,1,2,3,4],["Chinese","B866",3,1,2,3,4],["Chinese","B872",4,3,3,3,3],["Chinese","B874",4,4,1,2,3],["Chinese","B878",2,1,2,2,4],["Hindi","B006",4,3,3,3,3],["Hindi","B009",3,1,1,1,1],["Hindi","B012",3,1,1,3,4],["Hindi","B052",3,4,4,4,4],["Hindi","B090",1,4,1,3,3],["Hindi","B134",1,3,3,2,3],["Hindi","B157",1,4,3,2,3],["Hindi","B176",4,3,1,2,3],["Hindi","B178",4,4,1,2,3],["Hindi","B183",4,4,1,2,4],["Hindi","B196",1,4,1,3,4],["Hindi","B209",1,4,4,4,4],["Hindi","B230",4,4,1,4,1],["Hindi","B232",2,4,3,2,3],["Hindi","B233",1,1,1,3,3],["Hindi","B258",1,4,1,4,3],["Hindi","B268",1,2,1,2,3],["Hindi","B273",3,3,3,3,3],["Hindi","B280",4,4,4,4,1],["Hindi","B281",1,4,2,3,3],["Hindi","B287",2,4,1,2,3],["Hindi","B305",1,4,4,4,2],["Hindi","B314",4,4,1,2,3],["Hindi","B317",2,4,2,2,3],["Hindi","B334",3,4,1,2,3],["Hindi","B335",3,4,3,4,3],["Hindi","B339",3,3,3,3,3],["Hindi","B399",3,4,1,3,3],["Hindi","B400",2,3,3,3,3],["Hindi","B418",1,4,1,2,3],["Hindi","B450",4,1,1,1,1],["Hindi","B472",3,3,2,2,3],["Hindi","B477",2,4,1,4,1],["Hindi","B483",1,3,1,3,3],["Hindi","B485",3,4,1,2,3],["Hindi","B494",2,4,1,2,3],["Hindi","B505",4,4,1,3,3],["Hindi","B521",2,4,1,2,3],["Hindi","B525",4,1,1,1,1],["Hindi","B529",4,4,1,1,3],["Hindi","B555",1,4,1,2,3],["Hindi","B561",2,1,1,1,1],["Hindi","B583",1,1,1,1,3],["Hindi","B588",3,3,3,3,3],["Hindi","B661",4,4,1,3,4],["Hindi","B663",1,1,2,2,4],["Hindi","B677",3,3,3,3,3],["Hindi","B693",2,1,2,2,3],["Hindi","B706",1,4,4,4,3],["Hindi","B710",3,4,1,2,3],["Hindi","B712",3,4,1,2,3],["Hindi","B758",2,4,1,2,4],["Hindi","B774",2,4,1,2,3],["Hindi","B791",2,4,3,3,3],["Hindi","B796",4,2,2,2,2],["Hindi","B828",2,4,1,2,3],["Hindi","B839",4,4,4,4,4],["Hindi","B849",3,4,1,1,4],["Hindi","B853",2,1,1,4,4],["Hindi","B858",2,1,1,3,3],["Hindi","B866",3,4,1,3,4],["Hindi","B872",4,4,1,2,3],["Hindi","B874",4,2,1,2,3],["Hindi","B878",2,1,2,2,3],["Bengali","B006",4,3,3,3,3],["Bengali","B009",3,1,1,1,1],["Bengali","B012",3,4,1,2,4],["Bengali","B052",3,4,2,3,4],["Bengali","B090",1,4,1,2,4],["Bengali","B134",1,3,1,1,3],["Bengali","B157",1,4,3,2,3],["Bengali","B176",4,4,3,3,3],["Bengali","B178",4,4,1,2,3],["Bengali","B183",4,1,1,2,4],["Bengali","B196",1,4,2,3,4],["Bengali","B209",1,4,4,4,4],["Bengali","B230",4,4,1,1,1],["Bengali","B232",2,2,4,2,4],["Bengali","B233",1,1,2,3,4],["Bengali","B258",1,4,1,2,3],["Bengali","B268",1,4,1,4,3],["Bengali","B273",3,4,1,3,3],["Bengali","B280",4,4,1,1,1],["Bengali","B281",1,4,2,2,4],["Bengali","B287",2,1,1,2,3],["Bengali","B305",1,4,4,4,2],["Bengali","B314",4,1,2,3,4],["Bengali","B317",2,4,2,2,3],["Bengali","B334",3,1,1,2,3],["Bengali","B335",3,4,1,2,3],["Bengali","B339",3,1,1,1,3],["Bengali","B399",3,1,3,3,3],["Bengali","B400",2,1,1,3,4],["Bengali","B418",1,3,3,3,3],["Bengali","B450",4,4,2,3,3],["Bengali","B472",3,3,3,3,3],["Bengali","B477",2,4,1,1,1],["Bengali","B483",1,1,2,3,3],["Bengali","B485",3,4,1,2,3],["Bengali","B494",2,4,1,2,3],["Bengali","B505",4,4,1,2,4],["Bengali","B521",2,2,2,3,3],["Bengali","B525",4,1,1,1,3],["Bengali","B529",4,4,1,2,4],["Bengali","B555",1,1,1,2,1],["Bengali","B561",2,4,2,2,4],["Bengali","B583",1,1,1,1,3],["Bengali","B588",3,3,3,3,3],["Bengali","B661",4,4,1,4,4],["Bengali","B663",1,2,2,2,4],["Bengali","B677",3,3,3,3,3],["Bengali","B693",2,1,1,2,3],["Bengali","B706",1,4,1,2,4],["Bengali","B710",3,4,3,3,3],["Bengali","B712",3,1,2,3,1],["Bengali","B758",2,4,2,2,4],["Bengali","B774",2,4,1,2,3],["Bengali","B791",2,2,2,2,4],["Bengali","B796",4,4,4,2,4],["Bengali","B828",2,2,2,2,2],["Bengali","B839",4,4,4,4,4],["Bengali","B849",3,1,1,2,4],["Bengali","B853",2,4,4,4,4],["Bengali","B858",2,1,1,3,3],["Bengali","B866",3,1,1,3,4],["Bengali","B872",4,4,1,2,3],["Bengali","B874",4,2,1,2,4],["Bengali","B878",2,1,2,2,4],["Russian","B006",4,2,1,2,1],["Russian","B009",3,1,1,1,1],["Russian","B012",3,1,2,3,4],["Russian","B052",3,4,3,3,3],["Russian","B090",1,1,1,3,4],["Russian","B134",1,3,3,3,3],["Russian","B157",1,4,3,4,1],["Russian","B176",4,4,1,3,3],["Russian","B178",4,4,1,2,3],["Russian","B183",4,1,2,2,4],["Russian","B196",1,1,2,3,3],["Russian","B209",1,4,4,4,4],["Russian","B230",4,4,1,4,1],["Russian","B232",2,4,3,4,1],["Russian","B233",1,1,2,3,4],["Russian","B258",1,4,1,2,3],["Russian","B268",1,2,2,2,3],["Russian","B273",3,1,3,3,4],["Russian","B280",4,4,4,4,4],["Russian","B281",1,4,2,3,3],["Russian","B287",2,4,1,2,3],["Russian","B305",1,2,4,4,2],["Russian","B314",4,1,1,2,1],["Russian","B317",2,4,1,2,3],["Russian","B334",3,1,1,3,3],["Russian","B335",3,4,3,2,3],["Russian","B339",3,3,3,3,3],["Russian","B399",3,1,1,3,3],["Russian","B400",2,3,3,3,3],["Russian","B418",1,4,1,2,3],["Russian","B450",4,2,3,3,4],["Russian","B472",3,3,2,3,3],["Russian","B477",2,4,1,2,1],["Russian","B483",1,1,1,2,3],["Russian","B485",3,4,1,2,3],["Russian","B494",2,4,2,2,3],["Russian","B505",4,4,4,4,4],["Russian","B521",2,2,2,2,2],["Russian","B525",4,1,1,2,1],["Russian","B529",4,4,1,4,4],["Russian","B555",1,1,1,1,1],["Russian","B561",2,2,2,4,4],["Russian","B583",1,1,1,1,1],["Russian","B588",3,3,3,3,3],["Russian","B661",4,3,3,3,3],["Russian","B663",1,1,2,3,4],["Russian","B677",3,3,3,3,3],["Russian","B693",2,1,1,1,1],["Russian","B706",1,2,2,2,2],["Russian","B710",3,4,1,2,3],["Russian","B712",3,2,1,2,3],["Russian","B758",2,4,2,2,4],["Russian","B774",2,4,1,2,3],["Russian","B791",2,4,3,3,3],["Russian","B796",4,4,1,2,4],["Russian","B828",2,2,2,2,1],["Russian","B839",4,4,4,4,4],["Russian","B849",3,4,1,2,4],["Russian","B853",2,1,1,3,4],["Russian","B858",2,1,1,3,4],["Russian","B866",3,1,1,3,4],["Russian","B872",4,3,3,2,3],["Russian","B874",4,2,3,2,3],["Russian","B878",2,1,2,2,3],["Japanese","B006",4,4,1,4,4],["Japanese","B009",3,2,1,2,1],["Japanese","B012",3,1,2,3,4],["Japanese","B052",3,4,2,3,4],["Japanese","B090",1,1,1,3,4],["Japanese","B134",1,3,3,1,3],["Japanese","B157",1,1,3,3,4],["Japanese","B176",4,4,3,3,3],["Japanese","B178",4,4,1,2,3],["Japanese","B183",4,1,1,1,4],["Japanese","B196",1,4,2,3,4],["Japanese","B209",1,4,4,4,4],["Japanese","B230",4,1,1,1,1],["Japanese","B232",2,4,3,4,3],["Japanese","B233",1,1,1,1,1],["Japanese","B258",1,1,1,4,1],["Japanese","B268",1,4,1,4,1],["Japanese","B273",3,3,3,3,3],["Japanese","B280",4,4,4,4,1],["Japanese","B281",1,1,2,3,3],["Japanese","B287",2,2,3,2,3],["Japanese","B305",1,2,4,4,2],["Japanese","B314",4,1,1,2,1],["Japanese","B317",2,2,2,2,3],["Japanese","B334",3,1,1,3,3],["Japanese","B335",3,4,3,3,3],["Japanese","B339",3,1,1,1,1],["Japanese","B399",3,4,1,3,3],["Japanese","B400",2,4,3,3,3],["Japanese","B418",1,3,3,3,3],["Japanese","B450",4,4,4,4,4],["Japanese","B472",3,3,3,3,3],["Japanese","B477",2,1,1,3,3],["Japanese","B483",1,1,2,3,3],["Japanese","B485",3,4,3,3,3],["Japanese","B494",2,4,2,3,4],["Japanese","B505",4,4,1,2,3],["Japanese","B521",2,4,2,3,3],["Japanese","B525",4,1,1,1,1],["Japanese","B529",4,4,1,4,4],["Japanese","B555",1,4,2,2,3],["Japanese","B561",2,2,2,2,4],["Japanese","B583",1,4,1,3,4],["Japanese","B588",3,2,2,2,3],["Japanese","B661",4,3,3,3,3],["Japanese","B663",1,4,2,2,4],["Japanese","B677",3,3,3,3,3],["Japanese","B693",2,1,1,4,4],["Japanese","B706",1,2,2,2,2],["Japanese","B710",3,4,2,3,3],["Japanese","B712",3,2,1,3,3],["Japanese","B758",2,1,1,2,4],["Japanese","B774",2,4,1,2,3],["Japanese","B791",2,4,2,3,4],["Japanese","B796",4,2,2,2,4],["Japanese","B828",2,2,2,2,2],["Japanese","B839",4,4,4,4,4],["Japanese","B849",3,1,1,2,4],["Japanese","B853",2,1,1,3,4],["Japanese","B858",2,1,1,3,4],["Japanese","B866",3,1,2,3,4],["Japanese","B872",4,3,3,3,3],["Japanese","B874",4,4,1,2,3],["Japanese","B878",2,1,2,3,4],["Korean","B006",4,4,4,4,4],["Korean","B009",3,1,1,1,1],["Korean","B012",3,1,2,2,4],["Korean","B052",3,4,3,3,3],["Korean","B090",1,4,1,3,4],["Korean","B134",1,4,1,2,3],["Korean","B157",1,4,3,4,3],["Korean","B176",4,4,1,3,3],["Korean","B178",4,4,1,4,4],["Korean","B183",4,4,1,2,4],["Korean","B196",1,4,2,3,3],["Korean","B209",1,4,4,4,4],["Korean","B230",4,2,1,4,1],["Korean","B232",2,4,1,4,4],["Korean","B233",1,1,1,3,3],["Korean","B258",1,4,1,4,3],["Korean","B268",1,4,1,4,1],["Korean","B273",3,3,3,4,4],["Korean","B280",4,4,4,4,4],["Korean","B281",1,1,2,3,3],["Korean","B287",2,4,1,2,3],["Korean","B305",1,4,4,2,2],["Korean","B314",4,1,1,2,1],["Korean","B317",2,4,1,2,4],["Korean","B334",3,1,1,2,3],["Korean","B335",3,4,3,2,3],["Korean","B339",3,3,3,3,3],["Korean","B399",3,1,1,4,4],["Korean","B400",2,4,3,4,3],["Korean","B418",1,4,1,2,3],["Korean","B450",4,2,1,2,1],["Korean","B472",3,3,3,3,3],["Korean","B477",2,2,3,2,1],["Korean","B483",1,1,1,2,3],["Korean","B485",3,4,1,2,3],["Korean","B494",2,4,1,3,3],["Korean","B505",4,4,1,2,4],["Korean","B521",2,2,2,2,3],["Korean","B525",4,1,1,1,1],["Korean","B529",4,4,1,2,4],["Korean","B555",1,4,1,2,1],["Korean","B561",2,1,2,4,4],["Korean","B583",1,1,1,1,3],["Korean","B588",3,3,3,3,3],["Korean","B661",4,4,3,4,4],["Korean","B663",1,4,2,2,4],["Korean","B677",3,2,3,2,3],["Korean","B693",2,1,1,1,1],["Korean","B706",1,4,2,2,4],["Korean","B710",3,2,1,3,3],["Korean","B712",3,2,1,2,3],["Korean","B758",2,4,2,2,4],["Korean","B774",2,4,1,2,3],["Korean","B791",2,2,2,2,2],["Korean","B796",4,4,2,2,4],["Korean","B828",2,2,2,2,2],["Korean","B839",4,4,4,4,4],["Korean","B849",3,4,1,4,4],["Korean","B853",2,1,1,4,4],["Korean","B858",2,1,1,3,4],["Korean","B866",3,1,1,3,4],["Korean","B872",4,3,3,3,3],["Korean","B874",4,2,1,2,1],["Korean","B878",2,4,4,2,4],["Indonesian","B006",4,3,3,3,3],["Indonesian","B009",3,1,3,1,1],["Indonesian","B012",3,1,2,3,4],["Indonesian","B052",3,4,3,3,3],["Indonesian","B090",1,4,2,2,4],["Indonesian","B134",1,4,3,3,3],["Indonesian","B157",1,4,1,2,1],["Indonesian","B176",4,4,3,3,3],["Indonesian","B178",4,4,1,4,4],["Indonesian","B183",4,1,1,2,4],["Indonesian","B196",1,1,3,3,3],["Indonesian","B209",1,4,4,4,4],["Indonesian","B230",4,1,1,1,1],["Indonesian","B232",2,2,4,4,4],["Indonesian","B233",1,1,2,3,4],["Indonesian","B258",1,1,2,3,4],["Indonesian","B268",1,2,2,2,1],["Indonesian","B273",3,3,3,3,4],["Indonesian","B280",4,4,4,4,1],["Indonesian","B281",1,4,2,3,3],["Indonesian","B287",2,2,1,2,3],["Indonesian","B305",1,4,4,4,4],["Indonesian","B314",4,1,1,2,1],["Indonesian","B317",2,4,2,2,3],["Indonesian","B334",3,1,1,2,3],["Indonesian","B335",3,4,3,3,3],["Indonesian","B339",3,3,3,3,3],["Indonesian","B399",3,4,3,3,3],["Indonesian","B400",2,1,1,3,3],["Indonesian","B418",1,4,1,2,3],["Indonesian","B450",4,4,4,4,1],["Indonesian","B472",3,3,3,3,3],["Indonesian","B477",2,2,1,4,1],["Indonesian","B483",1,2,1,2,3],["Indonesian","B485",3,4,1,2,3],["Indonesian","B494",2,4,2,3,3],["Indonesian","B505",4,4,1,4,3],["Indonesian","B521",2,2,2,2,3],["Indonesian","B525",4,1,1,1,1],["Indonesian","B529",4,4,1,4,4],["Indonesian","B555",1,4,1,2,1],["Indonesian","B561",2,2,2,4,4],["Indonesian","B583",1,3,3,3,3],["Indonesian","B588",3,2,2,2,3],["Indonesian","B661",4,4,3,3,3],["Indonesian","B663",1,2,2,2,4],["Indonesian","B677",3,3,3,3,3],["Indonesian","B693",2,1,1,2,1],["Indonesian","B706",1,2,2,2,2],["Indonesian","B710",3,2,1,2,3],["Indonesian","B712",3,2,1,2,3],["Indonesian","B758",2,4,2,3,4],["Indonesian","B774",2,4,1,2,3],["Indonesian","B791",2,2,2,2,3],["Indonesian","B796",4,4,2,2,4],["Indonesian","B828",2,2,2,2,2],["Indonesian","B839",4,4,4,4,4],["Indonesian","B849",3,4,1,2,4],["Indonesian","B853",2,1,1,3,1],["Indonesian","B858",2,1,1,3,3],["Indonesian","B866",3,1,2,3,4],["Indonesian","B872",4,4,3,2,3],["Indonesian","B874",4,2,1,2,3],["Indonesian","B878",2,1,2,2,4],["Turkish","B006",4,3,3,4,3],["Turkish","B009",3,1,1,4,1],["Turkish","B012",3,1,1,3,3],["Turkish","B052",3,4,2,3,4],["Turkish","B090",1,1,1,3,4],["Turkish","B134",1,3,3,3,3],["Turkish","B157",1,4,3,2,1],["Turkish","B176",4,4,3,3,3],["Turkish","B178",4,4,1,2,2],["Turkish","B183",4,4,2,2,4],["Turkish","B196",1,1,2,3,4],["Turkish","B209",1,4,4,4,4],["Turkish","B230",4,2,1,2,1],["Turkish","B232",2,4,3,4,3],["Turkish","B233",1,1,1,1,1],["Turkish","B258",1,1,1,2,1],["Turkish","B268",1,1,1,4,1],["Turkish","B273",3,4,1,2,3],["Turkish","B280",4,4,1,4,1],["Turkish","B281",1,1,2,3,3],["Turkish","B287",2,4,2,2,3],["Turkish","B305",1,4,4,4,4],["Turkish","B314",4,1,1,2,1],["Turkish","B317",2,1,1,2,4],["Turkish","B334",3,1,1,2,1],["Turkish","B335",3,4,1,2,3],["Turkish","B339",3,3,3,3,3],["Turkish","B399",3,1,1,4,4],["Turkish","B400",2,4,3,3,3],["Turkish","B418",1,4,1,2,3],["Turkish","B450",4,2,2,2,2],["Turkish","B472",3,3,3,3,3],["Turkish","B477",2,1,1,4,1],["Turkish","B483",1,1,2,3,4],["Turkish","B485",3,4,1,4,3],["Turkish","B494",2,4,1,2,3],["Turkish","B505",4,4,1,4,4],["Turkish","B521",2,4,3,2,3],["Turkish","B525",4,1,1,1,1],["Turkish","B529",4,4,1,2,3],["Turkish","B555",1,1,1,1,1],["Turkish","B561",2,1,1,2,1],["Turkish","B583",1,1,1,1,1],["Turkish","B588",3,3,3,3,3],["Turkish","B661",4,1,3,3,3],["Turkish","B663",1,1,1,2,4],["Turkish","B677",3,2,2,2,2],["Turkish","B693",2,1,1,2,1],["Turkish","B706",1,4,2,2,3],["Turkish","B710",3,4,3,3,3],["Turkish","B712",3,1,1,2,3],["Turkish","B758",2,4,2,2,4],["Turkish","B774",2,4,1,3,3],["Turkish","B791",2,2,2,2,3],["Turkish","B796",4,2,2,2,2],["Turkish","B828",2,3,3,2,3],["Turkish","B839",4,4,4,4,4],["Turkish","B849",3,4,1,2,4],["Turkish","B853",2,4,1,2,4],["Turkish","B858",2,1,1,3,4],["Turkish","B866",3,1,2,3,4],["Turkish","B872",4,3,3,3,3],["Turkish","B874",4,2,3,2,3],["Turkish","B878",2,1,2,2,4],["Italian","B006",4,3,1,1,1],["Italian","B009",3,1,1,1,1],["Italian","B012",3,1,2,3,4],["Italian","B052",3,4,2,3,4],["Italian","B090",1,4,1,3,3],["Italian","B134",1,4,3,2,3],["Italian","B157",1,4,3,3,3],["Italian","B176",4,4,1,2,3],["Italian","B178",4,4,1,2,3],["Italian","B183",4,4,2,2,4],["Italian","B196",1,4,1,3,3],["Italian","B209",1,2,2,4,3],["Italian","B230",4,1,1,1,1],["Italian","B232",2,4,4,4,4],["Italian","B233",1,1,2,3,4],["Italian","B258",1,4,2,2,3],["Italian","B268",1,4,1,4,3],["Italian","B273",3,4,4,4,3],["Italian","B280",4,4,4,4,1],["Italian","B281",1,4,2,3,3],["Italian","B287",2,1,1,2,3],["Italian","B305",1,4,4,2,2],["Italian","B314",4,4,1,2,4],["Italian","B317",2,1,1,2,3],["Italian","B334",3,4,1,3,3],["Italian","B335",3,4,1,4,3],["Italian","B339",3,3,3,3,3],["Italian","B399",3,4,1,4,3],["Italian","B400",2,3,3,3,3],["Italian","B418",1,4,1,2,3],["Italian","B450",4,2,2,2,2],["Italian","B472",3,3,3,3,3],["Italian","B477",2,4,1,4,1],["Italian","B483",1,2,2,2,3],["Italian","B485",3,3,3,2,3],["Italian","B494",2,4,2,3,3],["Italian","B505",4,4,1,4,4],["Italian","B521",2,4,2,2,3],["Italian","B525",4,1,1,1,1],["Italian","B529",4,4,1,4,4],["Italian","B555",1,4,2,2,1],["Italian","B561",2,4,2,3,4],["Italian","B583",1,1,1,1,3],["Italian","B588",3,4,2,2,3],["Italian","B661",4,4,3,3,3],["Italian","B663",1,4,1,4,4],["Italian","B677",3,4,2,2,2],["Italian","B693",2,1,1,1,1],["Italian","B706",1,4,2,3,3],["Italian","B710",3,4,1,2,3],["Italian","B712",3,2,1,2,3],["Italian","B758",2,1,2,3,4],["Italian","B774",2,4,1,2,3],["Italian","B791",2,2,2,2,2],["Italian","B796",4,4,2,2,4],["Italian","B828",2,2,2,2,2],["Italian","B839",4,4,4,4,4],["Italian","B849",3,4,1,3,4],["Italian","B853",2,1,2,3,3],["Italian","B858",2,1,1,3,4],["Italian","B866",3,1,1,3,4],["Italian","B872",4,4,3,2,3],["Italian","B874",4,2,1,2,3],["Italian","B878",2,4,2,2,4]]},"languages":["English","Swedish","Arabic","Spanish","French","German","Portuguese","Chinese","Hindi","Bengali","Russian","Japanese","Korean","Indonesian","Turkish","Italian"],"example":{"protocol":"pw-citations-en-1","sessions":48,"group_counts":[12,12,12,12],"pairs":[[0,0,2,0,1],[2,1,2,3,0],[0,2,4,2,1],[1,0,2,9,6],[0,0,2,3,5]],"totals":{"Plain":{"correct":120,"bad_advice_followed":41,"good_advice_rejected":31,"high_confidence_errors":20,"interrupted":4},"Linked":{"correct":130,"bad_advice_followed":33,"good_advice_rejected":29,"high_confidence_errors":18,"interrupted":12}},"items":{"A1":{"Plain":[19,24],"Linked":[15,24]},"A2":{"Plain":[17,24],"Linked":[15,24]},"A3":{"Plain":[16,24],"Linked":[18,24]},"A4":{"Plain":[12,24],"Linked":[14,24]},"B1":{"Plain":[14,24],"Linked":[18,24]},"B2":{"Plain":[10,24],"Linked":[15,24]},"B3":{"Plain":[16,24],"Linked":[16,24]},"B4":{"Plain":[16,24],"Linked":[19,24]}},"mean_paired_difference_pp":5.208333333333333,"descriptive_only":true,"source":"simulation"},"questions":{"A1":"At what time does boarding begin?","A2":"How many seats are in Room B?","A3":"Where does the group meet?","A4":"What is the entry fee?","B1":"Which room hosts the workshop?","B2":"How long is the concert?","B3":"Which platform serves the airport?","B4":"When does the pool close?"}}</script>
+<script>(()=>{var Ee={},pe={},he=34,Z=10,me=13;function je(e){return new Function("d","return {"+e.map(function(t,n){return JSON.stringify(t)+": d["+n+'] || ""'}).join(",")+"}")}function Ge(e,t){var n=je(e);return function(o,a){return t(n(o),a,e)}}function Ae(e){var t=Object.create(null),n=[];return e.forEach(function(o){for(var a in o)a in t||n.push(t[a]=a)}),n}function A(e,t){var n=e+"",o=n.length;return o<t?new Array(t-o+1).join(0)+n:n}function Qe(e){return e<0?"-"+A(-e,6):e>9999?"+"+A(e,6):A(e,4)}function Xe(e){var t=e.getUTCHours(),n=e.getUTCMinutes(),o=e.getUTCSeconds(),a=e.getUTCMilliseconds();return isNaN(e)?"Invalid Date":Qe(e.getUTCFullYear())+"-"+A(e.getUTCMonth()+1,2)+"-"+A(e.getUTCDate(),2)+(a?"T"+A(t,2)+":"+A(n,2)+":"+A(o,2)+"."+A(a,3)+"Z":o?"T"+A(t,2)+":"+A(n,2)+":"+A(o,2)+"Z":n||t?"T"+A(t,2)+":"+A(n,2)+"Z":"")}function Se(e){var t=new RegExp('["'+e+`
+\r]`),n=e.charCodeAt(0);function o(l,d){var g,s,r=a(l,function(f,m){if(g)return g(f,m-1);s=f,g=d?Ge(f,d):je(f)});return r.columns=s||[],r}function a(l,d){var g=[],s=l.length,r=0,f=0,m,$=s<=0,k=!1;l.charCodeAt(s-1)===Z&&--s,l.charCodeAt(s-1)===me&&--s;function S(){if($)return pe;if(k)return k=!1,Ee;var E,C=r,N;if(l.charCodeAt(C)===he){for(;r++<s&&l.charCodeAt(r)!==he||l.charCodeAt(++r)===he;);return(E=r)>=s?$=!0:(N=l.charCodeAt(r++))===Z?k=!0:N===me&&(k=!0,l.charCodeAt(r)===Z&&++r),l.slice(C+1,E-1).replace(/""/g,'"')}for(;r<s;){if((N=l.charCodeAt(E=r++))===Z)k=!0;else if(N===me)k=!0,l.charCodeAt(r)===Z&&++r;else if(N!==n)continue;return l.slice(C,E)}return $=!0,l.slice(C,s)}for(;(m=S())!==pe;){for(var b=[];m!==Ee&&m!==pe;)b.push(m),m=S();d&&(b=d(b,f++))==null||g.push(b)}return g}function u(l,d){return l.map(function(g){return d.map(function(s){return v(g[s])}).join(e)})}function c(l,d){return d==null&&(d=Ae(l)),[d.map(v).join(e)].concat(u(l,d)).join(`
+`)}function w(l,d){return d==null&&(d=Ae(l)),u(l,d).join(`
+`)}function h(l){return l.map(p).join(`
+`)}function p(l){return l.map(v).join(e)}function v(l){return l==null?"":l instanceof Date?Xe(l):t.test(l+="")?'"'+l.replace(/"/g,'""')+'"':l}return{parse:o,parseRows:a,format:c,formatBody:w,formatRows:h,formatRow:p,formatValue:v}}var F=Se(","),ct=F.parse,Ne=F.parseRows,lt=F.format,dt=F.formatBody,ut=F.formatRows,ft=F.formatRow,pt=F.formatValue,U=Se("	"),ht=U.parse,mt=U.parseRows,gt=U.format,vt=U.formatBody,wt=U.formatRows,$t=U.formatRow,yt=U.formatValue;var bt=new Date("2019-01-01T00:00").getHours()||new Date("2019-07-01T00:00").getHours();var et=5e3,te=1729;function Oe(e){if(typeof e!="string"||e.length>1e6)throw Error("Use a CSV up to 1 MB.");let[t,...n]=Ne(e.replace(/^\uFEFF/,"").trim());if(t?.length!==4||t.join(",")!=="case,question,before,after")throw Error("Use the columns case,question,before,after in that order.");if(!n.length||n.length>2e4)throw Error("Use 1 to 20,000 pairs.");let o=new Set;return n.map((a,u)=>{let[c,w,h,p]=a.map(v=>v.trim());if(a.length!==4||!c||!w||o.has(c)||!/[01]/.test(h)||!/[01]/.test(p)||h.length!==1||p.length!==1||c.length>120||w.length>120)throw Error("Check record "+(u+2)+". Use unique case IDs, question IDs and two 0 or 1 scores.");return o.add(c),{id:w,a:+h,b:+p}})}function Re(e){let t=new Map,n=0,o=0,a=0;for(let{id:d,a:g,b:s}of e){if(!d||![0,1].includes(g)||![0,1].includes(s))throw Error("Expected binary paired outcomes.");let r=t.get(d)||{n:0,delta:0,flips:0};r.n++,r.delta+=s-g,r.flips+=+(g!==s),t.set(d,r),n+=+(g<s),o+=+(g>s),a+=g*s}let u=[...t].sort(([d],[g])=>d<g?-1:d>g?1:0).map(([,d])=>d),c=t.size,w=e.length;if(c<1||c>2e3)throw Error("Use 1 to 2,000 source questions.");let h=[],p=[],v=te;if(c>=10)for(let d=0;d<et;d++){let g=0,s=0,r=0;for(let f=0;f<c;f++){v=Math.imul(v,1664525)+1013904223>>>0;let m=u[Math.floor(v/4294967296*c)];g+=m.n,s+=m.delta,r+=m.flips}h.push(100*s/g),p.push(100*r/g)}let l=(d,g)=>d-g;return{n:w,k:c,gain:n,loss:o,both:a,delta:h.sort(l),flips:p.sort(l),change:100*(n-o)/w,rate:100*(n+o)/w}}function ne(e,t){if(![90,95,99].includes(t))throw Error("Unsupported confidence level.");if(!e.length||e[0]===e.at(-1))return null;let n=a=>{let u=a*(e.length-1);return e[Math.floor(u)]+u%1*(e[Math.ceil(u)]-e[Math.floor(u)])},o=(100-t)/200;return[n(o),n(1-o)]}var L=e=>document.getElementById(e),K=e=>Number(e.toFixed(2)).toString().replace("-","\u2212"),Ie=e=>(e>0?"+":"")+K(e),tt=e=>K(e)+"%",Pe=["#234f77","#087369"];function nt(e,t,n,o){let a=o?tt:Ie,u=Math.max(.1,(e.at(-1)-e[0])*.025),c=Math.max(o?0:-100,Math.min(e[0],n)-u),w=Math.min(100,Math.max(e.at(-1),n)+u),h=f=>32+(f-c)*476/(w-c),p=Array(40).fill(0);for(let f of e)p[Math.min(39,Math.floor((f-c)/(w-c)*40))]++;let v=Math.max(...p),l=Pe[o],[d,g]=t,s=p.map((f,m)=>{let $=120*f/v;return`<rect x="${32+m*11.9}" y="${162-$}" width="10.6" height="${$}" fill="${l}"><title>${f} samples \xB7 ${a(c+(w-c)*m/40)} to ${a(c+(w-c)*(m+1)/40)}</title></rect>`}).join(""),r=(f,m,$="middle")=>`<text x="${h(f)}" y="${m}" text-anchor="${$}" fill="#3c5669" font-size="15">${a(f)}</text>`;return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 220" font-family="Arial,sans-serif" role="img" aria-label="Resampled distribution. Observed ${a(n)}, interval ${a(d)} to ${a(g)}.">
+  <rect x="${h(d)}" y="34" width="${h(g)-h(d)}" height="128" fill="${l}" opacity=".085"/>
+  <path d="M32 162H508" stroke="#93a7b2"/>${s}
+  <path d="M${h(n)} 30V166" stroke="#a3421c" stroke-width="2.5"/>
+  ${r(n,22,h(n)>455?"end":h(n)<85?"start":"middle")}
+  <path d="M${h(d)} 171v9M${h(d)} 175H${h(g)}M${h(g)} 171v9" stroke="${l}" stroke-width="2"/>
+  ${r(d,201,h(g)-h(d)<86?"end":"middle")}${r(g,201,h(g)-h(d)<86?"start":"middle")}</svg>`}function qe(e,t,n){let o=L("intervalSource"),a=L("intervalLang"),u=L("intervalPair"),c=L("level");for(let s of t)a.add(new Option(s,s));for(let s=1;s<4;s++)for(let r=s+1;r<=4;r++)u.add(new Option("Layout "+s+" \u2192 "+r,s+","+r));u.value="1,4";let w,h,p,v,l;function d(){let s=o.value==="csv";a.parentElement.hidden=u.parentElement.hidden=s;let[r,f]=u.value.split(",").map(Number),m=s?w:e[o.value].filter($=>!a.value||$[0]===a.value).map($=>({id:$[1],a:+($[2]===$[r+2]),b:+($[2]===$[f+2])}));h=Re(m),L("sampleLabel").textContent=s?"Imported pairs \xB7 Before and after":"Recorded predictions \xB7 Belebele",L("intervalError").textContent="",g()}function g(){let{n:s,k:r,gain:f,loss:m,both:$,delta:k,flips:S,change:b,rate:E}=h,C=parseInt(c.value),T=(o.value==="csv"?"Imported pairs \xB7 Before \u2192 after":o.value+" \xB7 "+(a.value||"16 languages")+" \xB7 "+u.selectedOptions[0].text)+" \xB7 "+s.toLocaleString("en-US")+" cases \xB7 "+r+" source questions",Y=[["Accuracy change",b,k],["Correctness switch rate",E,S]],ee=[];p=[["data","language","comparison","metric","unit","observed","confidence_percent","lower","upper","cases","questions","gains","losses","both_correct","both_wrong","draws","seed"]];let Ke=Y.map(([de,ue,fe],D)=>{let B=ne(fe,C),Ce=D?"%":" pp",Te=(D?K:Ie)(ue)+Ce,Le=B?C+"% interval \xB7 "+K(B[0])+" to "+K(B[1])+Ce:"Interval unavailable",Me=B?nt(fe,B,ue,D):"";return ee.push(`<article><h2>${de}</h2><strong style="color:${Pe[D]}">${Te}</strong><p>${Le}</p>${Me}</article>`),p.push([o.value,o.value==="csv"?"":a.value||"all",o.value==="csv"?"before to after":u.value.replace(","," to "),de,D?"percent":"percentage points",ue,C,B?.[0]??"",B?.[1]??"",s,r,f,m,$,s-$-f-m,fe.length,te]),`<g transform="translate(${D*558+23} 96)"><text font-size="21" font-weight="600">${de} \xB7 ${Te}</text><text y="29" font-size="17">${Le}</text>${Me.replace("<svg ",'<svg x="0" y="43" width="530" height="220" ')}</g>`});L("intervalStory").textContent=T,L("intervalPlot").innerHTML=ee.join("");let le=ne(k,C),ke=r<10?"Too few questions. Intervals require at least ten source questions here.":le?le[0]<=0&&le[1]>=0?"The accuracy interval includes zero. The data are compatible with no net change.":"The accuracy interval is "+(b>0?"above":"below")+" zero for this sample and resampling method.":"No variation in the resampled change. An interval would suggest false precision.",xe=f+" gained \xB7 "+m+" lost \xB7 "+$+" right both times \xB7 "+(s-$-f-m)+" wrong both times";L("intervalCounts").textContent=xe,L("intervalNote").textContent=ke+" "+(r<10?"":"Bars show 5,000 resampled estimates. The orange line marks the observed value. Brackets show the interval. ")+(ne(S,C)||r<10?"":"The switch rate had no resampled variation. ")+"Accuracy uses percentage points (pp).",v=`<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="480" viewBox="0 0 1140 480" font-family="Arial,sans-serif" fill="#1e3042"><title>PlotWitness \xB7 Paired uncertainty</title><rect width="1140" height="480" fill="white"/><text x="23" y="36" font-size="18">PlotWitness \xB7 ${T}</text>${Ke.join("")}<text x="23" y="381" font-size="17">${xe}</text><text x="23" y="417" font-size="16">${ke}</text><text x="23" y="452" font-size="15">Exploratory paired question bootstrap \xB7 ${k.length} draws \xB7 Seed ${te} \xB7 Central percentile intervals \xB7 pp = percentage points</text></svg>`}return o.onchange=a.onchange=u.onchange=d,c.onchange=g,L("intervalCsv").onclick=()=>n("PlotWitness-intervals.csv",p.map(s=>s.join(",")).join(`
+`)+`
+`,"text/csv"),L("pairsTemplate").onclick=()=>n("PlotWitness-pairs.csv",`case,question,before,after
+`+e["mT0-small"].map(([s,r,f,m,,,$])=>[s+"-"+r,r,+(m===f),+($===f)].join(",")).join(`
+`)+`
+`,"text/csv"),L("pairsOpen").onclick=()=>L("pairsFile").click(),L("pairsFile").onchange=async s=>{let r=s.target.files[0];if(r){s.target.value="";try{if(r.size>1e6)throw Error("Use a CSV up to 1 MB.");let f=Oe(await r.text());if(new Set(f.map(m=>m.id)).size>2e3)throw Error("Use up to 2,000 source questions.");w||o.add(new Option("Imported pairs","csv")),w=f,o.value="csv",d()}catch(f){L("intervalError").textContent="Import failed. "+f.message+" Previous results are still shown."}}},{open(s,r){l!==s+"/"+r&&o.value!=="csv"&&(o.value=s,a.value=r),l=s+"/"+r,d()},save:()=>n("PlotWitness-intervals.svg",v,"image/svg+xml")}}function Be(e){let t=p=>document.getElementById(p),n="";t("local").hidden=!1;let o=p=>{t("notice").textContent=p},a=["unlock","lock","withdraw","import"];async function u(p,v){let l=await fetch("/api/"+p,{method:v?"POST":"GET",cache:"no-store",redirect:"error",headers:{Authorization:"Bearer "+n,"Content-Type":"application/json"},body:v});if(!l.ok){let d=await l.json().catch(()=>({}));throw Error(d.detail||"Request failed. Reopen the collection to confirm its state.")}return await l.json()}function c(){for(let p of["key","files","sid"])t(p).value="";for(let p of["approval","confirm"])t(p).checked=!1}function w(){n="",c(),t("management").hidden=t("lock").hidden=!0,t("unlock").hidden=t("key").parentElement.hidden=!1,e(null),o("")}async function h(p){a.forEach(v=>t(v).disabled=!0),o("Checking the local collection\u2026");try{let v=await p(),l=await u("summary");if(!n)return;e(l),t("management").hidden=t("lock").hidden=!1,t("unlock").hidden=t("key").parentElement.hidden=!0,c(),o(v)}catch(v){(t("management").hidden||v instanceof TypeError)&&w(),o(v instanceof TypeError?"Connection lost. Reopen the collection to check whether changes were saved.":v.message)}finally{a.forEach(v=>t(v).disabled=!1)}}t("unlock").onclick=()=>h(async()=>(n=t("key").value.trim(),"Connected to the local collection.")),t("lock").onclick=w,t("import").onclick=()=>h(async()=>{let p=[...t("files").files];if(!t("approval").checked||!p.length||p.length>100)throw Error("Confirm permission and select 1 to 100 files.");if(p.reduce((d,g)=>d+g.size,0)>512*1024)throw Error("Import at most 512 KiB at a time.");let v=await Promise.all(p.map(async d=>{let g=await d.text();try{JSON.parse(g)}catch{throw Error("One file has invalid JSON. No files imported.")}return g}));return"Sessions added: "+(await u("sessions",'{"authorized":true,"sessions":['+v.join(",")+"]}")).added+"."}),t("withdraw").onclick=()=>h(async()=>{if(!t("confirm").checked)throw Error("Confirm this withdrawal first.");return await u("withdraw",JSON.stringify({session_id:t("sid").value.trim(),confirm:!0})),"One session removed from this collection."}),window.addEventListener("pagehide",w),w()}var i=e=>document.getElementById(e),{models:_e,languages:ve,example:ot,questions:rt}=JSON.parse(i("payload").textContent),I=document.documentElement.dataset.server==="on",H=e=>e.toLocaleString("en-US"),W=e=>"ABCD"[e-1],ze=e=>(e>0?"+":"")+(Math.round(e*10)/10).toFixed(1),He=(e,t)=>t?(100*e/t).toFixed(1)+"%":"\u2014",R={loss:["Lost","#af5633","#ac5131"],gain:["Gained","#21796f","#19776e"],both:["Both right","#254e78","#254e78"],neither:["Both wrong","#91a3b4","#b9c5cf"]},De={gain:["Higher linked",...R.gain.slice(1)],loss:["Lower linked",...R.loss.slice(1)],both:["Same score",...R.both.slice(1)]},Fe,y,x,M="",P=!1,z,oe,G="",V="order",j=I?null:ot,J=()=>i("model").value,q=()=>i("language").value;for(let e of ve)i("language").add(new Option(e,e));function st([e,t,n,...o]){let a=o.map(c=>+(c===n)),u=a[0]?a[3]?"both":"loss":a[3]?"gain":"neither";return{id:t,language:e,expected:n,answers:o,bits:a,key:u,pattern:a.join("")}}function O(e,t,n,o=13,a="#1e3042",u="middle",c=450){return`<text x="${e}" y="${t}" fill="${a}" font-family="Arial,sans-serif" font-size="${o}" text-anchor="${u}" font-weight="${c}">${n}</text>`}var _=e=>+e.toFixed(2);function re(e){return e.map(([t,n],o)=>{if(!o)return`M${t},${_(n)}`;let[a,u]=e[o-1],c=(t-a)*.49;return`C${_(a+c)},${_(u)} ${_(t-c)},${_(n)} ${t},${_(n)}`}).join("")}function we(e,t,n,o){return`<svg xmlns="http://www.w3.org/2000/svg" width="${e}" height="${t}" viewBox="0 0 ${e} ${t}" style="height:auto" role="img" aria-label="${n}"><title>${n}</title>
+  <rect width="100%" height="100%" fill="#fff"/>${o}</svg>`}var ge=(e,t,n,o,a=1)=>`<path d="M${e} ${t}v${n}" stroke="${o}" stroke-width="${a}"/>`,$e=e=>R[e][1];function We(e,t,n,o,a){let u=i(e);u.innerHTML=Object.entries(t).map(([c,[w,h]])=>`<button type="button" aria-pressed="${o===c}" data-k="${c}" style="--color:${h}"><i></i>${w} <b>${H(n[c])}</b></button>`).join(""),u.querySelectorAll("button").forEach(c=>c.onclick=()=>{a(c.dataset.k===o?"":c.dataset.k),u.querySelector('[data-k="'+c.dataset.k+'"]').focus({preventScroll:!0})})}function at(){return Object.fromEntries(Object.keys(R).map(e=>[e,y.filter(t=>t.key===e).length]))}function Ve(){let e=Math.max(275,Math.round(i("streams").clientWidth)||930),t=e<500,n=t?315:Math.min(422,Math.max(326,Math.round(e*.415))),o=y.length,a=t?32:52,u=64,c=t?60:76,h=(n-u-45-c)/o,p=Array.from({length:4},(s,r)=>Math.round(a+r*(e-2*a)/3)),v="",l="",d="",g="";for(let[s,r]of p.entries()){let f=oe.slice().sort((b,E)=>E.bits[s]-b.bits[s]||E.pattern.localeCompare(b.pattern)),m=y.filter(b=>b.bits[s]).length,$=u+m*h,k=0;for(let b of f)b.y[s]=u+k*h+(b.bits[s]?0:c),k+=b.total;let S=t?11:13;v+=O(r,21,"LAYOUT "+(s+1),S,"#4c6076","middle",600)+O(r,46,m+" \u2713",t?15:19,"#1e3042","middle",600)+O(r,n-16,o-m+" \xD7",t?14:17,"#354c61","middle",600),l+=ge(r,u,m*h,"#274c50",3)+ge(r,$+c,(o-m)*h,"#526478",3),l+=`<path d="M${r} ${$+7}v${c-14}" stroke="#47627b" stroke-dasharray="2 5"/>`}for(let s of[...oe].sort((r,f)=>f.total-r.total)){let r=T=>re(p.map((Y,ee)=>[Y,s.y[ee]+h*T])),f=$e(s.key),m=s.total*h,$=M&&M!==s.key,k=re(p.map((T,Y)=>[T,s.y[Y]+m]).reverse()),S=r(0)+k.replace("M","L")+"Z",b=s.key==="neither"?.57:.87,E="",C=o>100?12:1;for(let T=C;T<s.total;T+=C)E+=r(T);g+=`<g data-outcome="${s.key}" data-pattern="${s.pattern}" opacity="${$?.065:1}" fill="none">
+      <path d="${S}" fill="${f}" opacity="${b}"/>
+      <path d="${E}" stroke="#fff" stroke-width="0.6" opacity=".45"/>
+      <path d="${r(0)}" stroke="${f}" stroke-width=".85"/></g>`;let N=`${s.pattern.split("").map(T=>T==="1"?"Right":"Wrong").join(" \u2192 ")} \xB7 ${s.total} cases`;d+=`<path data-pick="${s.pattern}" d="${S}" fill="transparent" stroke="transparent" stroke-width="${m<4?4:0}" style="cursor:pointer"><title>${N}</title></path>`}i("streams").innerHTML=we(e,n,"Correct above, wrong below across four answer layouts. Counts in the experiment table.",v+'<g id="threads">'+g+"</g>"+l+'<g id="trace"></g>'+d),i("threads").setAttribute("opacity",P?.075:1);for(let s of oe)s.point=r=>p.map((f,m)=>[f,s.y[m]+h*(r+.5)]);i("streams").onclick=s=>{let r=z.get(s.target.dataset.pick);if(!r)return;let f=r.cases.indexOf(x);X(r.cases[(f+1)%r.total])},Je()}function Je(){let e=z.get(x.pattern),t=e.point(e.cases.indexOf(x)),n=re(t);i("trace").innerHTML=`<g pointer-events="none" fill="none">
+    <path d="${n}" stroke="#fff" stroke-width="5.6"/>
+    <path d="${n}" stroke="#12273a" stroke-width="2.5"/>
+    ${t.map(([o,a])=>`<circle cx="${o}" cy="${_(a)}" r="4.7" fill="#101f30" stroke="#fff" stroke-width="2.2"/>`).join("")}</g>`}function ye(){let{id:e,language:t,expected:n,answers:o,bits:a}=x,u=o.map((l,d)=>(l-d+3)%4+1),c=u.every(l=>l===u[0]),w=o.every(l=>l===o[0]),h=c?`The model picked position ${u[0]} every time. The answer at that position changed in every layout.`:w?"The model kept the same answer as it moved between positions.":`The model chose ${new Set(o).size} different answers across four layouts. It was right in ${a.reduce((l,d)=>l+d)} of them.`;i("detail").innerHTML=`<h3>${e} \xB7 ${t}</h3>
+    <p>Correct answer <strong>${W(n)}</strong> is outlined. The filled box shows the model\u2019s pick.</p>
+    <div><div class="keyline"><span>Layout</span><span>Option order</span><span>Hit</span></div>
+    ${o.map((l,d)=>`<div class="choiceRow" aria-label="Layout ${d+1}, picked ${W(l)} in position ${u[d]}, ${a[d]?"correct":"wrong"}"><span>0${d+1}</span>${[0,1,2,3].map(g=>{let s=(d+g)%4+1;return`<b class="${s===l?"chosen ":""}${s===n?"target":""}">${W(s)}</b>`}).join("")}<em class="${a[d]?"ok":""}">${a[d]?"\u2713":"\xD7"}</em></div>`).join("")}</div>
+    <p class="caseNote">${h}</p>`,i("gridCase").textContent=`${e} \xB7 ${t} \xB7 ${R[x.key][0]} \xB7 ${o.map(W).join(" \u2192 ")}`,i("question").value=e;let p=i("grid").querySelector("[aria-pressed=true]");p&&(p.setAttribute("aria-pressed",!1),p.tabIndex=-1);let v=i("c"+y.indexOf(x));v&&(v.setAttribute("aria-pressed",!0),v.tabIndex=0),i("lens").setAttribute("aria-pressed",P),i("lens").textContent=P?"Show all paths":"Isolate case",Je()}function X(e){e&&(x=e,M&&M!==e.key?(M="",se()):ye())}function it(){let e=y.slice(0,64).map(n=>n.id);i("question").replaceChildren(...e.map(n=>new Option(n,n)));let t=q()?[q()]:ve;i("grid").innerHTML=`<thead><tr><th>Language</th>${e.map((n,o)=>`<th scope="col" title="${n}">${o%8?"":n.slice(1)}</th>`).join("")}</tr></thead><tbody>`+t.map((n,o)=>`<tr><th scope="row"><button data-lang="${n}">${n}</button></th>`+y.slice(o*64,o*64+64).map((a,u)=>{let c=`${n} \xB7 ${a.id} \xB7 ${R[a.key][0]}`;return`<td><button id="c${o*64+u}" data-index="${o*64+u}" aria-label="${c}" title="${c}" aria-pressed="false" tabindex="-1" style="--tile:${R[a.key][2]}" class="${M&&a.key!==M?"dim":""}"></button></td>`}).join("")+"</tr>").join("")+"</tbody>",i("gridNote").textContent=`${H(y.length)} cases \xB7 ${H(y.filter(n=>n.answers[0]!==n.answers[3]).length)} changed their answer between layouts 1 and 4.`}i("backToTrace").onclick=()=>{i("lens").focus({preventScroll:!0}),i("order").querySelector(".plate").scrollIntoView({block:"start"})};i("grid").onclick=e=>{let{index:t,lang:n}=e.target.dataset;if(n){i("language").value=q()?"":n,ae();return}t!==void 0&&X(y[+t])};i("grid").onkeydown=e=>{let t=+e.target.dataset.index,n={ArrowRight:1,ArrowLeft:-1,ArrowDown:64,ArrowUp:-64}[e.key];n&&Number.isInteger(t)&&y[t+n]&&(e.preventDefault(),X(y[t+n]),i("c"+(t+n)).focus())};function se(){let e=at(),t=y.length,n=e.both+e.loss,o=e.both+e.gain;i("amount").textContent=H(t)+" cases",i("title").textContent=n===o?"Same score, different answers.":o>n?"What changed as the score rose?":"What changed as the score fell?",i("story").textContent=n===o?`Layouts 1 and 4 each scored ${n} out of ${H(t)}. Only ${e.both} cases were correct in both.`:`Layout 1 scored ${n} out of ${H(t)} and layout 4 scored ${o}. The model lost ${e.loss} correct answers and gained ${e.gain}.`,i("plainData").innerHTML=Q(["Layout","Correct","Wrong","Accuracy"],[0,1,2,3].map(a=>{let u=y.filter(c=>c.bits[a]).length;return[a+1,u,t-u,He(u,t)]})),We("legend",R,e,M,a=>{M=e[a]?a:"",M&&x.key!==M&&(x=y.find(u=>u.key===M)),P=!1,se()}),it(),Ve(),ye()}function ae(){M="",P=!1,Fe=_e[J()].map(st),y=Fe.filter(e=>!q()||q()===e.language),z=new Map;for(let e of y){z.has(e.pattern)||z.set(e.pattern,{...e,cases:[],total:0,y:[]});let t=z.get(e.pattern);t.cases.push(e),t.total++}oe=Array.from(z.values()),x=y.find(e=>e.language===(q()||x?.language||"English")&&e.id===(x?.id||"B006"))||y[0],se()}i("model").onchange=i("language").onchange=ae;i("question").onchange=()=>X(y.find(e=>e.id===i("question").value&&e.language===x.language));i("clear").onclick=()=>{x=null,i("model").selectedIndex=0,i("language").value="",ae()};i("lens").onclick=()=>{P=!P,i("threads").setAttribute("opacity",P?.075:1),ye()};for(let[e,t]of[["prev",-1],["next",1]])i(e).onclick=()=>{let n=y.filter(o=>!M||o.key===M);X(n[(n.indexOf(x)+t+n.length)%n.length])};function Q(e,t){return"<table><thead><tr>"+e.map(n=>'<th scope="col">'+n+"</th>").join("")+"</tr></thead><tbody>"+t.map(([n,...o])=>`<tr><th scope="row">${n}</th>${o.map(a=>"<td>"+a+"</td>").join("")}</tr>`).join("")+"</tbody></table>"}function be(){let{pairs:e,sessions:t}=j,n=Math.max(275,Math.round(i("paired").clientWidth)||930),o=395,a=n<470?55:96,u=n-a,c="",w="",h={gain:0,loss:0,both:0},p=[0,1,2,3,4],v=p.slice().reverse(),l=r=>e[r].reduce((f,m)=>f+m),d=r=>e.reduce((f,m)=>f+m[r],0),g=Math.min(48/Math.max(...p.map(l),...p.map(d)),12),s=r=>72+(4-r)*67;for(let[r,f]of[[a,"PLAIN"],[u,"LINKED"]]){w+=O(r,28,f,13,"#40566d","middle",600);for(let m of p){let $=(r===a?l:d)(m)*g;w+=ge(r,s(m)-$/2,$,"#3e5b72",3)+O(r+(r===a?-14:14),s(m)+5,m+"/4",14,"#1e3042",r===a?"end":"start")}}for(let r of v)for(let f of v){let m=e[r][f];if(!m)continue;let $=f>r?"gain":f<r?"loss":"both";h[$]+=m;let k=m*g,S=s(r)+(e[r].slice(f+1).reduce((N,T)=>N+T,0)-l(r)/2)*g+k/2,b=s(f)+(e.slice(r+1).reduce((N,T)=>N+T[f],0)-d(f)/2)*g+k/2,E=re([[a,S],[u,b]]),C=`Plain ${r}/4 \u2192 Linked ${f}/4 \xB7 ${m} of ${t} sessions`;c+=`<path d="${E}" fill="none" stroke="${$e($)}" stroke-width="${Math.max(.4,k)}" opacity="${G&&G!==$?.06:.79}" data-label="${C}" style="cursor:pointer"><title>${C}</title></path>`}i("paired").innerHTML=we(n,o,"Session counts between plain and linked scores. Full table below.",c+w+`<g id="pairInfo">${O(n/2,o-8,"Correct decisions out of four",13,"#40566d")}</g>`),i("paired").onclick=r=>{r.target.dataset.label&&(i("pairInfo").innerHTML=O(n/2,o-8,r.target.dataset.label,n<410?12:14))},We("pairLegend",De,h,G,r=>{G=h[r]?r:"",be()})}function Ye(){let e=j?.sessions||0;if(i("source").dataset.local=I,i("source").textContent=I?j?e?`Local collection \xB7 ${e} imported sessions \xB7 ${j.protocol} \xB7 Descriptive only`:"Your collection is empty \xB7 Import completed sessions below":"Private collection locked \xB7 Enter the key from the terminal below":"Simulation only \xB7 48 generated sessions \xB7 No participant results",i("results").hidden=!e,i("counts").hidden=i("save").hidden=!e,!e){for(let c of["estimate","pairsTable","decisions","items","studyN","paired","pairLegend"])i(c).replaceChildren();return}let{totals:t,pairs:n,items:o,group_counts:a,mean_paired_difference_pp:u}=j;i("studyN").textContent=e+(e===1?" session":" sessions"),i("estimate").innerHTML=`<div class="big">${ze(u)} pp</div><p>Mean difference in accuracy, in percentage points.</p>`+Q(["Layout","Correct","Accuracy"],["Plain","Linked"].map(c=>[c,t[c].correct+"/"+4*e,He(t[c].correct,e*4)]))+`<p>Sessions in groups 1 through 4</p><strong>${a.join(" &nbsp; / &nbsp; ")}</strong><p>${I?"Check the group balance before interpreting differences.":"The numbers illustrate how the chart works. They provide no evidence about reviewers."}</p>`,i("items").innerHTML=Q(["Task","Plain","Linked"],Object.entries(o).map(([c,w])=>[c+" \xB7 "+rt[c],...[w.Plain,w.Linked].map(([h,p])=>p?`${h}/${p}<span class="meter"><i style="width:${100*h/p}%"></i></span>`:"\u2014")])),i("decisions").innerHTML=Q(["Count","Plain","Linked"],[["bad_advice_followed","Followed incorrect advice",2],["good_advice_rejected","Rejected correct advice",2],["high_confidence_errors","High-confidence errors",4],["interrupted","Interrupted trials",4]].map(([c,w,h])=>[w,...["Plain","Linked"].map(p=>t[p][c]+"/"+h*e)])),i("pairsTable").innerHTML=Q(["Plain \u2193 / Linked \u2192",0,1,2,3,4],n.map((c,w)=>[w,...c])),be()}function ie(e,t,n){let o=document.createElement("a");o.href=URL.createObjectURL(new Blob([t],{type:n})),o.download=e,o.click(),setTimeout(()=>URL.revokeObjectURL(o.href),3e4)}i("csv").onclick=()=>ie("PlotWitness-"+J()+".csv",`model,language,question,correct_answer,layout_1,layout_2,layout_3,layout_4,outer_outcome
+`+y.map(e=>[J(),e.language,e.id,W(e.expected),...e.answers.map(W),R[e.key][0]].join(",")).join(`
+`)+`
+`,"text/csv");i("counts").onclick=()=>ie("PlotWitness-"+j.source+"-counts.json",JSON.stringify(j,null,2),"application/json");var Ze=qe(_e,ve,ie);i("save").onclick=()=>{if(V==="interval")return Ze.save();let e=V==="order",t=i(e?"streams":"paired").querySelector("svg").cloneNode(!0);t.querySelectorAll("[data-pick]").forEach(v=>v.remove());let n=Math.max(880,Number(t.getAttribute("width"))+48),o=Number(t.getAttribute("height")),a=e?`${J()}   /   ${q()||"16 languages"}   /   ${H(y.length)} cases   /   Belebele`:`${I?"LOCAL COLLECTION":"SIMULATION ONLY \xB7 NO PARTICIPANT RESULTS"}   /   ${j.sessions} sessions   /   ${j.protocol}`,u=e?i("story").textContent:`Linked minus plain accuracy averaged ${ze(j.mean_paired_difference_pp)} percentage points. Descriptive only.`,c=e?`Upper band = correct. Lower band = wrong. Dark line = ${x.id}, ${x.language}. Colors compare layouts 1 and 4.`:"Each path connects paired scores for one or more sessions. Width represents session count.";t.setAttribute("x",(n-Number(t.getAttribute("width")))/2),t.setAttribute("y",91),t.removeAttribute("style"),t.querySelectorAll("[style]").forEach(v=>v.removeAttribute("style"));let w=[...i(e?"legend":"pairLegend").querySelectorAll("button")],h=w.map((v,l)=>{let d=26+l*(n-48)/w.length;return`<rect x="${d}" y="${o+110}" width="10" height="10" fill="${$e(v.dataset.k)}"/>`+O(d+18,o+120,(e?R:De)[v.dataset.k][0]+"  "+v.lastChild.textContent,14,"#1e3042","start")}).join(""),p=we(n,o+185,"PlotWitness \xB7 "+a,O(24,30,"PlotWitness    /    "+a,15,"#425d75","start",600)+O(24,65,u,18,"#1e3042","start",600)+t.outerHTML+h+O(24,o+157,c,14,"#465d73","start"));ie("PlotWitness-"+(e?J():j.source)+".svg",p,"image/svg+xml")};function ce(e){V=e;let t=e==="order";i("orderTab").setAttribute("aria-pressed",t),i("studyTab").setAttribute("aria-pressed",e==="study"),i("intervalTab").setAttribute("aria-pressed",e==="interval"),i("interval").hidden=e!=="interval",i("order").hidden=!t,i("study").hidden=e!=="study",i("save").hidden=!1,i("foot").textContent=t?"Belebele \xB7 64 questions \xD7 16 languages":I?"Local collection \xB7 No automatic uploads":"Simulation \xB7 No data collected",t?y?se():ae():e==="interval"?(i("foot").textContent="Paired outcomes \xB7 Question-level bootstrap",Ze.open(J(),q())):Ye()}i("orderTab").onclick=()=>ce("order");i("intervalTab").onclick=()=>ce("interval");i("studyTab").onclick=()=>ce("study");window.parent!==window&&(i("close").hidden=!1,i("close").onclick=()=>window.parent.postMessage("pw-close-history","*"));I&&Be(e=>{j=e,G="",V==="study"&&Ye()});ce(location.hash==="#study"||I?"study":location.hash==="#uncertainty"?"interval":"order");var Ue=0;window.addEventListener("resize",()=>{cancelAnimationFrame(Ue),Ue=requestAnimationFrame(()=>{V==="order"?Ve():V==="study"&&j?.sessions&&be()})});})();
+</script>
+</body></html>

@@ -1,27 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { education, focusCards, profile, skillGroups } from "@/data/site";
+import { insights } from "@/data/insights";
+import { experience, education, focusCards, profile, skillGroups } from "@/data/site";
 import { projects } from "@/data/projects";
 import { ProjectCard, Section, Tag } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Nabil Al-Harethi | AI Strategy Consultant & Technical Product Manager" },
+      { title: "Nabil Al-Harethi | AI Product Engineer" },
       {
         name: "description",
         content:
-          "AI strategy, product thinking, and technical execution. Case studies in AI readiness, human-in-the-loop product design, AI ROI modelling, and responsible AI governance.",
+          "Nabil Al-Harethi, a full-stack engineer and MSc student in Interactive AI Systems in Växjö, Sweden. Explore applied AI projects and demos.",
       },
       {
         property: "og:title",
-        content: "Nabil Al-Harethi | AI Strategy Consultant & Technical Product Manager",
+        content: "Nabil Al-Harethi | AI Product Engineer",
       },
       {
         property: "og:description",
-        content:
-          "I help organizations design responsible AI systems, evaluate business impact, and bridge technical teams and business stakeholders.",
+        content: "I build interactive AI tools that people can test, question and correct.",
       },
     ],
   }),
@@ -29,26 +29,39 @@ export const Route = createFileRoute("/")({
 });
 
 const questions = [
-  { label: "Question 01", text: "Is our data actually ready for AI?", to: "/demos/ai-readiness" },
-  { label: "Question 02", text: "What will this cost, and what does it return?", to: "/demos/roi-calculator" },
-  { label: "Question 03", text: "Who checks the model before a customer sees it?", to: "/demos/document-review" },
-  { label: "Question 04", text: "Can we prove it is governed and safe?", to: "/demos/governance" },
+  {
+    label: "Question 01",
+    text: "Can a score stay the same while 516 answers flip?",
+    slug: "plotwitness",
+  },
+  { label: "Question 02", text: "Can eight choices teach a model your taste?", slug: "clayform" },
+  { label: "Question 03", text: "How early can a cursor reveal your intent?", slug: "glide" },
+  { label: "Question 04", text: "Which paper actually supports the answer?", slug: "papertrail" },
 ] as const;
 
 function QuestionStack() {
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setI((v) => (v + 1) % questions.length), 3200);
     return () => clearInterval(id);
-  }, []);
+  }, [paused]);
   const q = questions[i]!;
   return (
-    <div className="relative mx-auto h-[88px] w-[min(92vw,380px)]">
+    <div
+      className="relative mx-auto h-[88px] w-[min(92vw,380px)]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={(e) => setPaused(e.currentTarget.contains(document.activeElement))}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <div className="glass absolute inset-x-4 top-3 h-full rounded-2xl opacity-40" />
       <div className="glass absolute inset-x-2 top-1.5 h-full rounded-2xl opacity-70" />
       <Link
         key={q.label}
-        to={q.to}
+        to="/projects/$slug"
+        params={{ slug: q.slug }}
         className="glass motion-safe-anim absolute inset-0 flex items-center gap-3 rounded-2xl p-3 pr-4 [animation:card-in_500ms_ease-out_both]"
       >
         <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary font-mono text-sm font-medium text-primary-foreground">
@@ -67,10 +80,10 @@ function QuestionStack() {
 }
 
 const statement = [
-  "You already know the difference:",
-  "between AI that gets adopted and AI that gets shelved.",
-  "Most projects don\u2019t fail on technology. They fail on strategy, trust, and fit with real work.",
-  "I build the bridge: business case, human-centered design, and a technical plan that can actually ship.",
+  "I’m interested in the moment",
+  "when a model’s answer becomes someone’s decision.",
+  "What should a person see before trusting it?",
+  "I build tools that let people inspect the evidence, change the assumptions and check the result.",
 ];
 
 function Home() {
@@ -100,10 +113,10 @@ function Home() {
         <div className="dither absolute inset-0 -z-10" />
 
         <p className="mt-24 max-w-xs px-5 text-[13px] leading-snug md:mt-28 md:px-8">
-          AI strategy that feels like it was built for you.
+          I’m Nabil, an AI product engineer in Sweden.
           <br />
           <span className="text-muted-foreground">
-            Responsible, measurable, and shipped with the people who use it.
+            I build interactive AI tools that people can test, question and correct.
           </span>
         </p>
 
@@ -127,11 +140,11 @@ function Home() {
         </div>
 
         <h1
-          aria-label="AI Strategy"
+          aria-label="Applied AI"
           className="display-xl select-none whitespace-nowrap px-4 pb-[0.12em] text-center leading-[0.95]"
         >
-          ai<span className="text-primary">*</span>
-          <span className="text-foreground/90">strategy</span>
+          applied<span className="text-primary">*</span>
+          <span className="text-foreground/90">ai</span>
         </h1>
         <p className="absolute right-5 top-28 hidden text-right font-mono text-[10px] uppercase tracking-wider text-muted-foreground md:right-8 md:block">
           {profile.location} · {profile.name}
@@ -142,14 +155,10 @@ function Home() {
       <section className="container-page py-28 md:py-44">
         <div className="max-w-3xl font-display text-2xl font-medium leading-[1.12] tracking-[-0.025em] md:text-[2.6rem]">
           {statement.map((line, i) => (
-            <p
-              key={line}
-              className="mt-5 first:mt-0"
-              style={{ opacity: 1 - i * 0.22 }}
-            >
+            <p key={line} className="mt-5 first:mt-0" style={{ opacity: 1 - i * 0.13 }}>
               {i === 0 ? (
                 <>
-                  You already know the <em className="font-normal">difference:</em>
+                  I’m interested in the <em className="font-normal">moment</em>
                 </>
               ) : (
                 line
@@ -174,11 +183,11 @@ function Home() {
       {/* WORK */}
       <Section
         eyebrow="Selected work"
-        title="Case studies with strategy, design, and numbers"
-        intro="Each project documents the problem, the solution, the architecture, the business case, the risks, and the roadmap."
+        title="Interactive AI systems"
+        intro="Start with a question. Try the experiment, then inspect the decisions behind it."
       >
         <div className="grid gap-5 md:grid-cols-2">
-          {projects.map((p, i) => (
+          {projects.slice(0, 6).map((p, i) => (
             <div key={p.slug} className={i % 2 === 1 ? "md:mt-16" : ""}>
               <ProjectCard project={p} />
             </div>
@@ -215,7 +224,7 @@ function Home() {
 
       {/* SKILLS */}
       <Section eyebrow="Core capabilities" title="Skills snapshot">
-        <div className="grid gap-8 md:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((g) => (
             <div key={g.group} className="border-t border-border pt-5">
               <h3 className="font-display text-lg font-semibold tracking-tight">{g.group}</h3>
@@ -229,9 +238,39 @@ function Home() {
         </div>
       </Section>
 
+      <Section eyebrow="Experience" title="From interface to database">
+        <div className="grid gap-6 md:grid-cols-2">
+          {experience.map((job) => (
+            <div key={job.company} className="rounded-2xl border border-border bg-card p-7">
+              <p className="eyebrow">{job.dates}</p>
+              <h3 className="mt-4 text-xl">{job.company}</h3>
+              <p className="mt-2 text-sm font-medium">{job.title}</p>
+              <p className="mt-4 text-muted-foreground">{job.work[0]}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+      <Section eyebrow="Writing" title="Notes from the work">
+        {["ux-for-fallible-ai", "ai-demo-vs-ai-product", "human-in-the-loop-oversight"].map(
+          (slug) => {
+            const item = insights.find((a) => a.slug === slug)!;
+            return (
+              <Link
+                key={slug}
+                to="/insights/$slug"
+                params={{ slug }}
+                className="flex items-center justify-between gap-6 border-t border-border py-5 font-display text-xl hover:text-primary"
+              >
+                {item.title}
+                <ArrowUpRight className="size-5 shrink-0" />
+              </Link>
+            );
+          },
+        )}
+      </Section>
       {/* EDUCATION */}
-      <Section eyebrow="Education and specialization" title="Where the method comes from">
-        <div className="grid gap-4 lg:grid-cols-3">
+      <Section eyebrow="Education and specialization" title="What I study">
+        <div className="grid gap-4 lg:grid-cols-2">
           {education.map((e) => (
             <div key={e.degree} className="rounded-2xl border border-border bg-card p-7">
               <p className="font-mono text-xs text-muted-foreground">{e.period}</p>

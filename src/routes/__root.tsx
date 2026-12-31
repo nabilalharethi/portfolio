@@ -17,7 +17,6 @@ import { UnderConstruction } from "@/components/site/UnderConstruction";
 // Site-wide access gate. Flip to true when the site is ready to go live.
 const SITE_LIVE = true;
 
-
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -40,7 +39,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -86,20 +85,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#0d0d0d" },
       {
         title: SITE_LIVE
-          ? "Nabil Al-Harethi | AI Strategy Consultant & Technical Product Manager"
+          ? "Nabil Al-Harethi | AI Product Engineer"
           : "Nabil Al-Harethi | Site Under Construction",
       },
       {
         name: "description",
         content:
-          "Portfolio of Nabil Al-Harethi, focusing on AI strategy, technical product management, responsible AI, digital transformation, and human-centered AI systems.",
+          "Nabil Al-Harethi builds interactive AI systems and tools for visualizing model behavior in Växjö, Sweden.",
       },
       { name: "author", content: "Nabil Al-Harethi" },
-      { property: "og:title", content: "Nabil Al-Harethi | AI Strategy & Product Portfolio" },
+      { property: "og:title", content: "Nabil Al-Harethi | Applied AI Portfolio" },
       {
         property: "og:description",
         content:
-          "AI strategy, responsible AI governance, and technical product management case studies from Växjö, Sweden.",
+          "Applied AI, machine learning, information visualization and human-computer interaction.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -124,8 +123,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('nabil-theme')==='light')document.documentElement.className='light'}catch{}`,
+          }}
+        />
         <HeadContent />
       </head>
       <body>
@@ -160,4 +164,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

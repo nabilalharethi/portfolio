@@ -212,3 +212,66 @@
 @media (prefers-reduced-motion: reduce) {
   .motion-safe-anim { animation: none !important; }
 }
+
+/* Keep the original dark palette. The same yellow appears on actions in both modes. */
+:root.dark { color-scheme: dark; }
+:root.light {
+ color-scheme: light;
+ --background:#f8f8f5;
+ --surface:#eeefeb;
+ --foreground:#151613;
+ --card:#fff;
+ --card-foreground:var(--foreground);
+ --popover:#fff;
+ --popover-foreground:var(--foreground);
+ --secondary:#ebede6;
+ --secondary-foreground:var(--foreground);
+ --muted:#eeefe9;
+ --muted-foreground:#50534b;
+ --accent:#e9ebe3;
+ --accent-foreground:var(--foreground);
+ --ink:#23251e;
+ --ink-foreground:#fff;
+ --teal:#5c6306;
+ --teal-foreground:#fff;
+ --success:#076140;
+ --risk:#a32b1b;
+ --warning:#805705;
+ --destructive:#af3424;
+ --destructive-foreground:white;
+ --border:#171a1533;
+ --input:#171a154a;
+ --ring:#646908;
+ --chart-1:#686c00;
+ --chart-2:#252622;
+ --chart-3:#666960;
+ --chart-4:var(--warning);
+ --chart-5:var(--risk);
+}
+.light .text-primary, .light .hover\:text-primary:hover {color:#625f00}
+.light .fill-primary {fill:#888400}
+.light .stroke-primary {stroke:#817900}
+.light .glass {background:rgb(255 255 255 / 79%);border-color:#12140924}
+.light .glass:hover {background:rgb(255 255 255 / 90%)}
+.light :is(video[poster="/hero-poster.jpg"],img[src="/hero-poster.jpg"]) {
+ filter:invert(1) hue-rotate(180deg) saturate(.7);opacity:.37
+}
+.light .dither{opacity:.45}
+.light .shadow-primary\/70{--tw-shadow-color:transparent}
+.light .bg-primary.text-primary-foreground {box-shadow:inset 0 0 0 1px #34300014}
+header.fixed nav.glass {background-color:color-mix(in srgb,var(--card) 84%,transparent)}
+@media(max-width:450px){
+ .display-xl {font-size:15.5vw}
+ .container-page{padding-inline:1.15rem}
+ .eyebrow{line-height:1.35}
+}
+:root {
+ --flip-loss: #f3ed59;
+ --flip-gain:#59c9b0;
+ --flip-off:#42453f;
+}
+:root.light {
+ --flip-loss:#a37001;
+ --flip-gain:#007d6c;
+ --flip-off:#d6d9d4;
+}

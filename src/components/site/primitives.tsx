@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import type { Project, SimpleTable } from "@/data/projects";
+import type { Listing, SimpleTable } from "@/data/projects";
 
 export function PageHeader({
   eyebrow,
@@ -67,7 +67,6 @@ export function Tag({ children }: { children: ReactNode }) {
     </span>
   );
 }
-
 
 export function BulletList({ items, columns = 1 }: { items: string[]; columns?: 1 | 2 }) {
   return (
@@ -136,15 +135,19 @@ export function DataTable({ table }: { table: SimpleTable }) {
 export function MetricCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5">
-      <p className="font-display text-3xl font-semibold tracking-tighter text-primary">
-        {value}
-      </p>
+      <p className="font-display text-3xl font-semibold tracking-tighter text-primary">{value}</p>
       <p className="mt-1.5 text-sm text-muted-foreground">{label}</p>
     </div>
   );
 }
 
-export function ProjectCard({ project, detailed = false }: { project: Project; detailed?: boolean }) {
+export function ProjectCard({
+  project,
+  detailed = false,
+}: {
+  project: Listing;
+  detailed?: boolean;
+}) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/30">
       <Link
@@ -199,11 +202,9 @@ export function ProjectCard({ project, detailed = false }: { project: Project; d
   );
 }
 
-
 export function Diagram({ content }: { content: string }) {
   return (
     <pre className="overflow-x-auto rounded-2xl border border-border bg-card p-6 font-mono text-[12.5px] leading-relaxed text-foreground/85">
-
       {content}
     </pre>
   );

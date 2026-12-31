@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProject, projects } from "@/data/projects";
 import { heroFor } from "@/data/heroes";
 import { BulletList, DataTable, Diagram, Section, Tag } from "@/components/site/primitives";
+import { ResearchPage } from "@/components/site/ResearchPage";
 import { ProjectVisuals } from "@/components/viz/charts";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -18,13 +19,22 @@ export const Route = createFileRoute("/projects/$slug")({
       return { meta: [{ title: "Case study not found" }, { name: "robots", content: "noindex" }] };
     }
     const { project } = loaderData;
+    const canonical = `https://www.nabil.se/projects/${project.slug}`;
     return {
+      links: [{ rel: "canonical", href: canonical }],
       meta: [
         { title: `${project.cardTitle} | Nabil Al-Harethi` },
         { name: "description", content: project.summary },
         { property: "og:title", content: project.cardTitle },
         { property: "og:description", content: project.summary },
         { property: "og:type", content: "article" },
+        { property: "og:url", content: canonical },
+        ...(project.slug === "plotwitness"
+          ? [
+              { property: "og:image", content: "https://www.nabil.se/work/plotwitness-share.png" },
+              { property: "og:image:alt", content: "PlotWitness compared two layouts. Each scored 277 out of 1,024, with 516 cases changing correctness." },
+            ]
+          : []),
       ],
     };
   },
@@ -55,6 +65,7 @@ function Block({
 
 function CaseStudy() {
   const { project, next } = Route.useLoaderData();
+  if ("method" in project) return <ResearchPage project={project} next={next} />;
 
   return (
     <>

@@ -31,7 +31,7 @@ function Insights() {
       <PageHeader
         eyebrow="Insights"
         title="Insights"
-        intro="Long-form articles on the parts of AI adoption that decide whether a project creates value. Every claim is traced to a published study, regulation or standard — not to vendor material."
+        intro="Notes on how people use AI, where products fail and how design choices affect trust."
       />
 
       <Section>

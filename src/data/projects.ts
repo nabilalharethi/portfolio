@@ -1,3 +1,4 @@
+import { research, type Research } from "./research";
 import aiReadiness from "@/assets/project-ai-readiness.jpg";
 import hitl from "@/assets/project-hitl-review.jpg";
 import roi from "@/assets/project-roi-calculator.jpg";
@@ -51,7 +52,7 @@ export type Project = {
   insight: string;
 };
 
-export const projects: Project[] = [
+const productStudies: Project[] = [
   {
     slug: "ai-readiness-audit-roadmap",
     title: "AI Readiness Audit & Transformation Roadmap for Customer Support",
@@ -1042,8 +1043,13 @@ export const projects: Project[] = [
   },
 ];
 
+export type Listing = Project | Research;
+export const projects: Listing[] = [...research, ...productStudies];
+
 export const portfolioFilters = [
   "All",
+  "Applied AI",
+  "Information visualization",
   "AI Strategy",
   "Product Management",
   "UX for AI",
