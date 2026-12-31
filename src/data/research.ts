@@ -63,7 +63,7 @@ export const research: Research[] = [
       "Follow English question B006. The model picks the last position in all four layouts. The correct answer moves from the last position to the first.",
     limits:
       "I selected this comparison after inspecting the scores. Translations of a single question are related. These results describe the recorded runs. The separate study of how people review citations is a pilot design with simulated examples.",
-    deliverables: ["Answer Atlas", "Uncertainty analysis", "Local AI studio", "Research draft"],
+    deliverables: ["Answer Atlas", "SQLite reports", "Uncertainty analysis", "Local AI studio", "Research draft"],
     demo: "/research/plotwitness/index.html",
     repository: "https://github.com/nabilalharethi/plotwitness",
     download: "https://nabilalharethi.github.io/plotwitness/PlotWitness-Local.zip",
@@ -91,16 +91,17 @@ export const research: Research[] = [
   },
   study("Clayform", "webp", {
     summary:
-      "Choose between two ceramic forms. A preference model learns from your choices and proposes a shape you can edit and export.",
-    tags: ["Preference learning", "3D design"],
-    tools: ["JavaScript", "Bayesian modelling", "WebGL"],
+      "Teach a model your taste in ceramics. Then compare two designs without knowing which method made each one.",
+    tags: ["Preference learning", "3D design", "HCI"],
+    repository: "https://github.com/nabilalharethi/Clayform",
+    tools: ["JavaScript", "Bayesian modelling", "Canvas 3D rendering"],
     question: "Can you teach a design tool your taste without sliders?",
     method:
-      "I turned the design process into a sequence of paired choices. Each vote updates a model of which shapes you prefer. You can inspect the resulting form and keep designing by hand.",
+      "Each time you choose a vessel, Clayform updates its estimate of your preferences. For the next question, it looks for a pair that will help it distinguish between the styles you might like.",
     tryIt:
-      "Choose eight pairs. Reverse an early vote and watch how the proposed form changes. Rotate the model and export the mesh.",
+      "In the studio, compare two openings while keeping the rest of the vessel fixed. Reverse an early vote to see how the model responds. After eight choices, rotate the suggested form, refine it and export the 3D mesh.",
     limits:
-      "The tool learns preferences within a small family of shapes. Eight decisions cannot describe someone’s entire taste.",
+      "Eight choices cover a small family of shapes. In a simulation with 120 artificial preference profiles, adaptive questions improved agreement on unseen pairs by 4.02 percentage points. Whether people prefer the resulting designs remains an open question.",
   }),
   study("Refrain", "webp", {
     summary:
