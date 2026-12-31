@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 import type { Listing } from "@/data/projects";
 import type { Research } from "@/data/research";
 import { languages, questions, recorded } from "@/data/recorded";
+import { TransferDecision } from "./TransferDecision";
 import { Tag } from "./primitives";
 
 const action =
@@ -218,6 +219,7 @@ function CrawlerData() {
 
 export function ResearchPage({ project: p, next }: { project: Research; next: Listing }) {
   const plot = p.slug === "plotwitness";
+  const transit = p.slug === "transitmind";
   const audit = p.slug === "crawler-audit";
   return (
     <>
@@ -233,7 +235,7 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
               Portfolio
             </Link>
             <p className="eyebrow mt-9 text-primary">
-              {plot
+              {plot || transit
                 ? "Independent research project"
                 : audit
                   ? "Computer science degree project"
@@ -248,7 +250,7 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
             <div className="mt-7 flex flex-wrap items-center gap-3">
               {p.demo && (
                 <a className={action} href={p.demo}>
-                  {plot ? "Explore Answer Atlas" : "Try the demo"}
+                  {plot ? "Explore Answer Atlas" : transit ? "Open simulator" : "Try the demo"}
                   <ArrowUpRight className="size-4" />
                 </a>
               )}
@@ -284,17 +286,26 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
           ) : (
             <img
               src={p.image}
-              alt={p.cardTitle + " project preview"}
+              alt={transit ? "Line 3 from Linnéuniversitetet connects with Line 4 at Växjö station" : p.cardTitle + " project preview"}
               className="w-full rounded-2xl border border-border bg-surface object-contain"
             />
           )}
         </div>
       </header>
       {plot && <AnswerExperiment />}
+      {transit && <TransferDecision />}
       {audit && <CrawlerData />}
       <div className="container-page">
         {[
           [p.question, p.method],
+          ...(transit
+            ? [
+                [
+                  "How accurate was the forecast?",
+                  "On 235,998 held-out forecasts, carrying the latest delay forward gave a mean absolute error of 59.8 seconds. The graph model brought that down to 35.3 seconds, a 41% reduction. This measures departure prediction error. Passenger outcomes are a separate simulation.",
+                ],
+              ]
+            : []),
           [audit ? "What I found" : "What to try", p.tryIt],
           ...(plot
             ? [
@@ -318,6 +329,16 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
             <h2 className="text-xl">{title}</h2>
             <div className="max-w-2xl leading-relaxed text-muted-foreground">
               <p>{body}</p>
+              {transit && title === "How accurate was the forecast?" && (
+                <a className="link-underline mt-4 inline-block text-foreground" href={p.demo + "#report"}>
+                  Read the model report
+                </a>
+              )}
+              {transit && title === "What to try" && (
+                <a className="link-underline mt-4 inline-block text-foreground" href={p.demo + "#live"}>
+                  Try the Slussen transfer
+                </a>
+              )}
               {plot && title === "How stable is the result?" && (
                 <a
                   href={p.demo + "#uncertainty"}

@@ -253,10 +253,53 @@
 .light .stroke-primary {stroke:#817900}
 .light .glass {background:rgb(255 255 255 / 79%);border-color:#12140924}
 .light .glass:hover {background:rgb(255 255 255 / 90%)}
-.light :is(video[poster="/hero-poster.jpg"],img[src="/hero-poster.jpg"]) {
- filter:invert(1) hue-rotate(180deg) saturate(.7);opacity:.37
+/* Light mode frames the film on paper. In dark mode it still fills the entire hero. */
+.light .hero-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  margin: clamp(1.25rem, 3.5svh, 2.75rem) 2rem clamp(1.75rem, 5svh, 4rem);
+  padding-block: 2rem;
+  background: #10191c;
 }
-.light .dither{opacity:.45}
+.light .hero-stage :is(video, img) {
+  opacity: 1;
+  object-position: 50% 35%;
+}
+.light .hero-stage .hero-shade {
+  background: radial-gradient(ellipse at center, #080e1380 0%, #080e1326 58%, transparent);
+}
+.light .hero-stage .dither {
+  background-image: radial-gradient(#fff4 0.9px, transparent 1.3px);
+  opacity: .43;
+}
+.light .hero-questions {
+  width: min(100%, 380px);
+}
+.light .hero-questions > a {
+  background: rgb(255 255 255 / 94%);
+}
+.light .hero-resume {
+  color: #fff;
+  text-shadow: 0 1px 5px #000;
+  background: rgb(11 17 20 / 66%);
+  border-radius: 100px;
+  padding: .3rem .8rem;
+}
+.light .site-hero h1 .text-primary { color: #f3cf02; }
+@media (max-width: 767px) {
+  .light .hero-stage {
+    margin-inline: .875rem;
+    border-radius: .9rem;
+    padding-inline: .875rem;
+  }
+  .light .hero-questions { height: 6rem; }
+}
+@media (max-width: 375px) {
+  .light .hero-questions > a > span:first-child { width: 2.5rem; height: 2.5rem; }
+  .light .hero-questions > a { gap: .55rem; }
+}
 .light .shadow-primary\/70{--tw-shadow-color:transparent}
 .light .bg-primary.text-primary-foreground {box-shadow:inset 0 0 0 1px #34300014}
 header.fixed nav.glass {background-color:color-mix(in srgb,var(--card) 84%,transparent)}

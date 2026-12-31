@@ -68,6 +68,27 @@ export const research: Research[] = [
     repository: "https://github.com/nabilalharethi/plotwitness",
     download: "https://nabilalharethi.github.io/plotwitness/PlotWitness-Local.zip",
   },
+  {
+    slug: "transitmind",
+    cardTitle: "TransitMind",
+    role: "Independent researcher and developer",
+    summary:
+      "How long should a bus wait for a late connection? Replay 36 trips in Växjö and see how a change of 30 seconds affects riders on both buses.",
+    image: "/work/TransitMind.jpg",
+    tags: ["Graph neural networks", "Transit simulation", "Geospatial visualization"],
+    categories: ["Applied AI", "Information visualization", "Technical Prototype", "UX for AI"],
+    tools: ["Python", "PyTorch", "FastAPI", "JavaScript", "Canvas"],
+    question: "Can a forecast help a driver decide when to leave?",
+    method:
+      "I represented nine Växjö bus lines as a graph of 145 stops. A graph neural network predicts delays several stops ahead. The simulator uses recent prediction errors to estimate how often a connection might be missed, then compares seven departure times.",
+    tryIt:
+      "Play the campus trip in the simulator. Change the walking time, then increase the number of people already on Line 4. Watch how the suggested hold changes. The Stockholm example lets you test a separate connection at Slussen using saved timetable estimates.",
+    limits:
+      "The archive records departures. Walking times, passenger counts and missed connections are simulated. The model was evaluated in Växjö. The Stockholm example uses timetable estimates without the Växjö model. This demo uses saved data and is for research only.",
+    deliverables: ["Transfer simulator", "Model evaluation", "Stockholm timetable example"],
+    demo: "/research/transitmind/index.html",
+    repository: "https://github.com/nabilalharethi/Transfer_simulator",
+  },
   study("Clayform", "webp", {
     summary:
       "Choose between two ceramic forms. A preference model learns from your choices and proposes a shape you can edit and export.",
