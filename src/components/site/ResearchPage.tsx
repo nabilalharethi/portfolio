@@ -258,9 +258,9 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
               {(clay || plot) && (
                 <a
                   className={secondary}
-                  href={clay ? p.demo + "#design" : "/research/plotwitness/studio.html#ask"}
+                  href={clay ? p.demo + "#design" : "/research/plotwitness/studio.html#research"}
                 >
-                  {clay ? "Describe a form" : "Ask with DeepSeek"}
+                  {clay ? "Describe a form" : "Research analyst"}
                 </a>
               )}
               {clay && p.demo && (
@@ -324,7 +324,7 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
             ? [
                 [
                   "Can you describe a shape in words?",
-                  "Try “Make it taller with a narrower opening and a jade glaze.” DeepSeek interprets your description as proposed changes. Rotate the two forms, adjust the strength or leave individual features untouched. Only the text you choose to send goes to OrcaRouter. The preference study runs separately.",
+                  "Apply the Tall jade example, then ask “Halve the last change to the opening and add a little twist.” The preview shows each change and explains how the tool calculated it. Hold a feature to protect it or choose an earlier version to try a different idea. Only the current description goes to DeepSeek via OrcaRouter. The study runs separately.",
                 ],
                 [
                   "Which design would you keep?",
@@ -342,6 +342,10 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 [
                   "Where did answers change?",
                   "Pick a language to see how many answers went from right to wrong and how many improved. To analyse your own CSV, use the Python tool to load it into SQLite on your computer. Open the small summary file in Answer Atlas to compare groups without loading the raw rows into your browser.",
+                ],
+                [
+                  "Does the result hold?",
+                  "French gained eight correct answers from Layout 2 to Layout 4. Start from Layout 1 and Swedish and Arabic tie for the largest gain. The research analyst lets you test both comparisons in one plan. Select any finding to inspect its chart, then save an offline note with the exact values.",
                 ],
                 [
                   "Ask a question in your language",
@@ -404,6 +408,14 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                     Download the SQLite tool and example
                   </a>
                 </div>
+              )}
+              {plot && title === "Does the result hold?" && (
+                <a
+                  href="/research/plotwitness/studio.html#research"
+                  className="link-underline mt-4 inline-block text-foreground"
+                >
+                  Try an investigation
+                </a>
               )}
               {plot && title === "Ask a question in your language" && (
                 <a

@@ -63,7 +63,7 @@ export const research: Research[] = [
       "Follow English question B006. The model picks the last position in all four layouts. The correct answer moves from the last position to the first.",
     limits:
       "I selected this comparison after inspecting the scores. Translations of a single question are related. These results describe the recorded runs. The separate study of how people review citations is a pilot design with simulated examples.",
-    deliverables: ["Answer Atlas", "SQLite reports", "Uncertainty analysis", "DeepSeek question planner", "Research draft"],
+    deliverables: ["Answer Atlas", "SQLite reports", "Uncertainty analysis", "Research analyst", "Evidence notes", "Research draft"],
     demo: "/research/plotwitness/index.html",
     repository: "https://github.com/nabilalharethi/plotwitness",
     download: "https://nabilalharethi.github.io/plotwitness/PlotWitness-Offline.zip",
@@ -91,7 +91,7 @@ export const research: Research[] = [
   },
   study("Clayform", "webp", {
     summary:
-      "Teach a model your taste in ceramics. Then compare two designs without knowing which method made each one.",
+      "Teach a model your taste in ceramics. Refine a 3D vessel in your own words, go back to an earlier version or compare two learning methods in a blind choice.",
     tags: ["Preference learning", "3D design", "HCI"],
     repository: "https://github.com/nabilalharethi/Clayform",
     tools: ["JavaScript", "Bayesian modelling", "Canvas 3D rendering", "DeepSeek"],
