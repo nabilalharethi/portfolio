@@ -55,7 +55,7 @@ export const research: Research[] = [
       "Technical Prototype",
       "UX for AI",
     ],
-    tools: ["JavaScript", "Python", "SQLite", "Ollama"],
+    tools: ["JavaScript", "Python", "SQLite", "DeepSeek"],
     question: "What does a single accuracy score hide?",
     method:
       "I ran multilingual reading questions through two models and rotated the four answer choices. I matched predictions by the original answer so that a change in position alone would never count as a mistake.",
@@ -63,10 +63,10 @@ export const research: Research[] = [
       "Follow English question B006. The model picks the last position in all four layouts. The correct answer moves from the last position to the first.",
     limits:
       "I selected this comparison after inspecting the scores. Translations of a single question are related. These results describe the recorded runs. The separate study of how people review citations is a pilot design with simulated examples.",
-    deliverables: ["Answer Atlas", "SQLite reports", "Uncertainty analysis", "Local AI studio", "Research draft"],
+    deliverables: ["Answer Atlas", "SQLite reports", "Uncertainty analysis", "DeepSeek question planner", "Research draft"],
     demo: "/research/plotwitness/index.html",
     repository: "https://github.com/nabilalharethi/plotwitness",
-    download: "https://nabilalharethi.github.io/plotwitness/PlotWitness-Local.zip",
+    download: "https://nabilalharethi.github.io/plotwitness/PlotWitness-Offline.zip",
   },
   {
     slug: "transitmind",
@@ -94,7 +94,7 @@ export const research: Research[] = [
       "Teach a model your taste in ceramics. Then compare two designs without knowing which method made each one.",
     tags: ["Preference learning", "3D design", "HCI"],
     repository: "https://github.com/nabilalharethi/Clayform",
-    tools: ["JavaScript", "Bayesian modelling", "Canvas 3D rendering"],
+    tools: ["JavaScript", "Bayesian modelling", "Canvas 3D rendering", "DeepSeek"],
     question: "Can you teach a design tool your taste without sliders?",
     method:
       "Each time you choose a vessel, Clayform updates its estimate of your preferences. For the next question, it looks for a pair that will help it distinguish between the styles you might like.",

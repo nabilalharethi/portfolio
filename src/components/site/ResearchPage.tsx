@@ -255,6 +255,14 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                   <ArrowUpRight className="size-4" />
                 </a>
               )}
+              {(clay || plot) && (
+                <a
+                  className={secondary}
+                  href={clay ? p.demo + "#design" : "/research/plotwitness/studio.html#ask"}
+                >
+                  {clay ? "Describe a form" : "Ask with DeepSeek"}
+                </a>
+              )}
               {clay && p.demo && (
                 <a className={secondary} href={p.demo + "#study"}>
                   Try the study
@@ -268,7 +276,7 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
               {p.download && (
                 <a className={secondary} download href={p.download}>
                   <Download className="size-4" />
-                  {plot ? "Local AI edition" : "Source ZIP"}
+                  {plot ? "Offline workspace" : "Source ZIP"}
                 </a>
               )}
             </div>
@@ -315,6 +323,10 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
           ...(clay
             ? [
                 [
+                  "Can you describe a shape in words?",
+                  "Try “Make it taller with a narrower opening and a jade glaze.” DeepSeek interprets your description as proposed changes. Rotate the two forms, adjust the strength or leave individual features untouched. Only the text you choose to send goes to OrcaRouter. The preference study runs separately.",
+                ],
+                [
                   "Which design would you keep?",
                   "Make eight choices in each of two rounds. One round adapts the questions to your taste. The other draws random pairs after the first question. Pick a final design before you see which method made it. A second study lets you test whether revising choices or focusing on a feature gives you more control. Responses stay in your tab unless you save a file.",
                 ],
@@ -332,8 +344,8 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                   "Pick a language to see how many answers went from right to wrong and how many improved. To analyse your own CSV, use the Python tool to load it into SQLite on your computer. Open the small summary file in Answer Atlas to compare groups without loading the raw rows into your browser.",
                 ],
                 [
-                  "Ask a local model",
-                  "In Studio, Ollama suggests a calculation using your question and table labels. You can edit the selection before PlotWitness calculates the answer and shows the values behind it. The model can misunderstand the question.",
+                  "Ask a question in your language",
+                  "Try “Vilket språk ökade mest från Layout 2 till Layout 4?” Review the question, labels and previous operation before sending them to DeepSeek via OrcaRouter. Correct the proposal if needed. PlotWitness calculates the answer on your device. In this example, French went from 11 to 19 correct answers.",
                 ],
               ]
             : []),
@@ -365,6 +377,11 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                   Explore the intervals
                 </a>
               )}
+              {clay && title === "Can you describe a shape in words?" && (
+                <a className="link-underline mt-4 inline-block text-foreground" href={p.demo + "#design"}>
+                  Preview a design with DeepSeek
+                </a>
+              )}
               {clay && title === "Which design would you keep?" && (
                 <div className="mt-5 flex flex-wrap gap-5 text-foreground">
                   <a className="link-underline" href={p.demo + "#study"}>
@@ -388,12 +405,12 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                   </a>
                 </div>
               )}
-              {plot && title === "Ask a local model" && (
+              {plot && title === "Ask a question in your language" && (
                 <a
-                  href={p.repository + "/blob/main/PlotWitness/research/LOCAL.md"}
+                  href="/research/plotwitness/studio.html#ask"
                   className="link-underline mt-4 inline-block text-foreground"
                 >
-                  Setup guide for Windows, macOS and Linux
+                  Open Ask the data
                 </a>
               )}
               {plot && title === "Limits" && (
