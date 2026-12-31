@@ -119,3 +119,55 @@ test("price changes, provider errors and rate limits fail closed without retries
   assert.equal((await go(send(plot))).status, 429);
   assert.equal(calls.length, 9);
 });
+
+const research = {
+  task: "investigate",
+  question: "Does the gain hold under a different baseline?",
+  rows: plot.rows,
+  columns: ["A", "B", "C"],
+  baseline: { op: "gain", columns: ["A", "C"], rows: [] },
+};
+const primary = research.baseline;
+const secondary = { op: "gain", columns: ["B", "C"], rows: [] };
+test("An investigation returns only distinct, feasible calculations with an explicit baseline", async () => {
+  const good = { plans: [primary, secondary] };
+  const { go, calls } = mock(good);
+  const result = await go(send(research));
+  assert.deepEqual(await result.json(), good);
+  const payload = JSON.parse(JSON.parse(calls[1].init.body).messages[1].content);
+  assert.deepEqual(payload.baseline, primary);
+  for (const baseline of [plan, { ...primary, op: "explain" }, { ...primary, history: [] }, null]) {
+    assert.equal((await go(send({ ...research, baseline }))).status, 400);
+  }
+  assert.equal(calls.length, 2);
+});
+test("Partial, unsolicited and invalid alternative steps are rejected together", async () => {
+  for (const bad of [
+    { plans: [primary] },
+    { plans: [primary, primary] },
+    { plans: [primary, plan] },
+    { plans: [primary, secondary], answer: "ignore" },
+    { plans: [primary, { op: "challenge", columns: [], rows: [] }] },
+    { plans: [primary, secondary, primary, secondary] },
+  ]) {
+    assert.equal((await mock(bad).go(send(research))).status, 422);
+  }
+});
+test("Relative revisions only receive the new prompt. No history or mesh is transmitted", async () => {
+  const request = {
+    task: "clayfollow",
+    prompt: "Halve the last change to the opening and undo the finish",
+  };
+  const a = { steps: [0, 0, "half", 0, 0], finish: "undo" };
+  const { calls, go } = mock(a);
+  assert.deepEqual(await (await go(send(request))).json(), a);
+  assert.deepEqual(JSON.parse(JSON.parse(calls[1].init.body).messages[1].content), {
+    prompt: request.prompt,
+  });
+  assert.equal((await go(send({ ...request, previous: edit }))).status, 400);
+  assert.equal((await go(send(clay))).status, 422);
+  for (const command of ["reset", null, 4, 0.2, "<b>"]) {
+    const r = { ...a, steps: [0, 0, command, 0, 0] };
+    assert.equal((await mock(r).go(send(request))).status, 422);
+  }
+});
