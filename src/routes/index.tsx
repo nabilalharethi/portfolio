@@ -34,9 +34,14 @@ const questions = [
     text: "Can a score stay the same while 516 answers flip?",
     slug: "plotwitness",
   },
-  { label: "Question 02", text: "Can eight choices teach a model your taste?", slug: "clayform" },
-  { label: "Question 03", text: "How early can a cursor reveal your intent?", slug: "glide" },
-  { label: "Question 04", text: "Which paper actually supports the answer?", slug: "papertrail" },
+  {
+    label: "Question 02",
+    text: "Should Line 4 wait for a late bus in Växjö?",
+    slug: "transitmind",
+  },
+  { label: "Question 03", text: "Can eight choices teach a model your taste?", slug: "clayform" },
+  { label: "Question 04", text: "How early can a cursor reveal your intent?", slug: "glide" },
+  { label: "Question 05", text: "Which paper actually supports the answer?", slug: "papertrail" },
 ] as const;
 
 function QuestionStack() {
@@ -50,7 +55,7 @@ function QuestionStack() {
   const q = questions[i]!;
   return (
     <div
-      className="relative mx-auto h-[88px] w-[min(92vw,380px)]"
+      className="hero-questions relative mx-auto h-[88px] w-[min(92vw,380px)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={(e) => setPaused(e.currentTarget.contains(document.activeElement))}
       onFocus={() => setPaused(true)}
@@ -91,27 +96,7 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
-        <video
-          className="absolute inset-0 -z-20 size-full object-cover opacity-50 motion-reduce:hidden"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/hero-poster.jpg"
-        >
-          <source src="/hero.webm" type="video/webm" />
-          <source src="/hero.mp4" type="video/mp4" />
-        </video>
-        <img
-          src="/hero-poster.jpg"
-          alt=""
-          className="absolute inset-0 -z-20 hidden size-full object-cover opacity-50 motion-reduce:block"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-transparent to-background" />
-        <div className="dither absolute inset-0 -z-10" />
-
+      <section className="site-hero relative isolate flex min-h-[100svh] flex-col overflow-hidden">
         <p className="mt-24 max-w-xs px-5 text-[13px] leading-snug md:mt-28 md:px-8">
           I’m Nabil, an AI product engineer in Sweden.
           <br />
@@ -120,7 +105,27 @@ function Home() {
           </span>
         </p>
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-10 px-5 pb-6 pt-10">
+        <div className="hero-stage flex flex-1 flex-col items-center justify-center gap-10 px-5 pb-6 pt-10">
+          <video
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 size-full object-cover opacity-50 motion-reduce:hidden"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/hero-poster.jpg"
+          >
+            <source src="/hero.webm" type="video/webm" />
+            <source src="/hero.mp4" type="video/mp4" />
+          </video>
+          <img
+            src="/hero-poster.jpg"
+            alt=""
+            className="absolute inset-0 -z-20 hidden size-full object-cover opacity-50 motion-reduce:block"
+          />
+          <div className="hero-shade absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-transparent to-background" />
+          <div className="dither absolute inset-0 -z-10" />
           <div className="flex flex-col items-center gap-4">
             <Link
               to="/portfolio"
@@ -131,7 +136,7 @@ function Home() {
             </Link>
             <Link
               to="/resume"
-              className="font-mono text-[11px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              className="hero-resume font-mono text-[11px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
             >
               or read the resume
             </Link>

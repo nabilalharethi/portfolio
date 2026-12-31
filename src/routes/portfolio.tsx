@@ -17,7 +17,7 @@ export const Route = createFileRoute("/portfolio")({
       { property: "og:title", content: "Applied AI Portfolio | Nabil Al-Harethi" },
       {
         property: "og:description",
-        content: "Try PlotWitness, Clayform and other interactive AI systems.",
+        content: "Try PlotWitness, TransitMind, Clayform and other interactive AI systems.",
       },
     ],
   }),
