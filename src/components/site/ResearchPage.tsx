@@ -220,6 +220,7 @@ function CrawlerData() {
 export function ResearchPage({ project: p, next }: { project: Research; next: Listing }) {
   const plot = p.slug === "plotwitness";
   const transit = p.slug === "transitmind";
+  const clay = p.slug === "clayform";
   const audit = p.slug === "crawler-audit";
   return (
     <>
@@ -235,7 +236,7 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
               Portfolio
             </Link>
             <p className="eyebrow mt-9 text-primary">
-              {plot || transit
+              {plot || transit || clay
                 ? "Independent research project"
                 : audit
                   ? "Computer science degree project"
@@ -252,6 +253,11 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 <a className={action} href={p.demo}>
                   {plot ? "Explore Answer Atlas" : transit ? "Open simulator" : "Try the demo"}
                   <ArrowUpRight className="size-4" />
+                </a>
+              )}
+              {clay && p.demo && (
+                <a className={secondary} href={p.demo + "#study"}>
+                  Try the study
                 </a>
               )}
               {p.repository && (
@@ -306,12 +312,24 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 ],
               ]
             : []),
+          ...(clay
+            ? [
+                [
+                  "Which design would you keep?",
+                  "Make eight choices in each of two rounds. One round adapts the questions to your taste. The other draws random pairs after the first question. Pick a final design before you see which method made it. A second study lets you test whether revising choices or focusing on a feature gives you more control. Responses stay in your tab unless you save a file.",
+                ],
+              ]
+            : []),
           [audit ? "What I found" : "What to try", p.tryIt],
           ...(plot
             ? [
                 [
                   "How stable is the result?",
                   "I resampled the 64 source questions 5,000 times, keeping each question’s translations together. In layouts 1 and 4, 50.39% of cases switched correctness. The exploratory 95% interval runs from 45.02% to 55.76%. The accuracy change was zero percentage points, with an interval from −11.13 to +11.04.",
+                ],
+                [
+                  "Where did answers change?",
+                  "Pick a language to see how many answers went from right to wrong and how many improved. To analyse your own CSV, use the Python tool to load it into SQLite on your computer. Open the small summary file in Answer Atlas to compare groups without loading the raw rows into your browser.",
                 ],
                 [
                   "Ask a local model",
@@ -346,6 +364,29 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 >
                   Explore the intervals
                 </a>
+              )}
+              {clay && title === "Which design would you keep?" && (
+                <div className="mt-5 flex flex-wrap gap-5 text-foreground">
+                  <a className="link-underline" href={p.demo + "#study"}>
+                    Compare adaptive and random questions
+                  </a>
+                  <a className="link-underline" href={p.demo + "#guided"}>
+                    Test manual controls
+                  </a>
+                </div>
+              )}
+              {plot && title === "Where did answers change?" && (
+                <div className="mt-5 flex flex-wrap gap-5 text-foreground">
+                  <a className="link-underline" href={p.demo + "#database"}>
+                    Compare languages
+                  </a>
+                  <a
+                    className="link-underline"
+                    href="https://nabilalharethi.github.io/plotwitness/PlotWitness-Data.zip"
+                  >
+                    Download the SQLite tool and example
+                  </a>
+                </div>
               )}
               {plot && title === "Ask a local model" && (
                 <a
