@@ -103,6 +103,21 @@ export const research: Research[] = [
     limits:
       "Eight choices cover a small family of shapes. In a simulation with 120 artificial preference profiles, adaptive questions improved agreement on unseen pairs by 4.02 percentage points. Whether people prefer the resulting designs remains an open question.",
   }),
+  study("Walkspan", "svg", {
+    summary:
+      "Two library plans differ by 25 residents in total coverage. Switch sites and 4,797 people gain or lose access. Find out which neighborhoods are affected.",
+    tags: ["Spatial optimization", "Human–AI interaction", "Information visualization"],
+    categories: ["Applied AI", "Information visualization", "Responsible AI", "Technical Prototype", "UX for AI"],
+    repository: "https://github.com/nabilalharethi/portfolio/tree/main/public/research/walkspan",
+    tools: ["DeepSeek", "JavaScript", "TypeScript", "Node.js", "SVG"],
+    question: "Can a map reveal what a citywide score hides?",
+    method:
+      "I built a fictional city with 23,316 residents and 12 possible library sites. DeepSeek translates a request into six editable settings. The browser checks every eligible combination using shortest walking routes and shows how each district fares.",
+    tryIt:
+      "Start with two libraries. Ask DeepSeek to prioritize the least served district. Switch from F + H to E + H and select Changes. In this example, 2,386 residents move inside the walking limit and 2,411 move outside it. The lowest district coverage improves from 19.2% to 30.3%.",
+    limits:
+      "Linden is a constructed example for exploring trade-offs. Walking speeds are uniform within each plan. The model omits library capacity, costs and terrain. Whether the change map helps people make better decisions remains an open research question.",
+  }),
   study("Refrain", "webp", {
     summary:
       "Listen to two parts of a track and compare a visual map of their sound. Find a recurring melody, even after a key change.",

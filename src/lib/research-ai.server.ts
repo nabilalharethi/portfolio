@@ -1,4 +1,4 @@
-// Narrow, server-only translation service. Neither app accepts a chat completion.
+// Narrow, server-only translation service. No app accepts a chat completion.
 import { env } from "node:process";
 
 const api = "https://api.orcarouter.ai/v1";
@@ -36,6 +36,16 @@ Translate a ceramic design request into relative edits. Return exactly {"steps":
 Each integer step is -3 to 3, 0 for unchanged, 1 for slight, 2 ordinary, 3 strong. The five indices in order are height (positive tall, negative wide), shoulder position (positive high), mouth width (positive wider), rib density (positive fine, negative soft), twist (positive spiral, negative straight). Finish must be null for unchanged or one of Terracotta, Cobalt, Jade, Chalk, Charcoal, Saffron. Example for slightly taller, narrow mouth, blue glaze: {"steps":[1,0,-2,0,0],"finish":"Cobalt"}.`;
 
 const instructions = {
+  walkspan:
+    shared +
+    `
+Translate a request about siting public libraries into one complete planning scenario. Start with current settings. Keep all values the request does not change. Output only these six fields:
+{"libraries":2,"minutes":10,"speed":75,"goal":"reach","closed":"none","required":"none"}
+libraries: integer 1 through 3. minutes: walking time limit, integer 5 through 20. speed: metres per minute, 60 (slow), 75 (standard), or 90 (brisk).
+goal: "reach" for maximum population covered citywide, "floor" for equal access, fairness or maximizing the minimum district coverage, "mean" for shortest average walk.
+closed: "none" for all bridges open, or "north", "central", "south" for one bridge out of use.
+required: "none" for no mandatory location, or one uppercase site letter A through L that MUST be included. Site codes in order A-L: Pine Hill, North Archive, Quarry, The Foundry, West Market, The Exchange, Canal Square, East Gate, Rose Garden, Orchard, Shipyard, South Pier.
+For "prioritize the worst-off area", only change goal to floor. For "close the middle crossing", only change closed to central. Never select locations on your own or give a numerical result. If no setting can be inferred, a constraint is unsupported (including exclusions, multiple locked sites or closures), or a value is outside the allowed range, return {"clarify":true}.`,
   plotwitness: plotDirections,
   clayform: clayDirections,
   investigate:
@@ -61,7 +71,16 @@ type Investigation = Omit<Plot, "task" | "previous"> & {
   task: "investigate";
   baseline: { op: string; rows: string[]; columns: string[] };
 };
-type Input = Plot | Clay | Investigation;
+type Scenario = {
+  libraries: number;
+  minutes: number;
+  speed: number;
+  goal: "reach" | "floor" | "mean";
+  closed: "none" | "north" | "central" | "south";
+  required: string;
+};
+type Walkspan = { task: "walkspan"; prompt: string; current: Scenario };
+type Input = Plot | Clay | Investigation | Walkspan;
 type ObjectMap = Record<string, unknown>;
 function exact(x: unknown, keys: string[]): x is ObjectMap {
   return (
@@ -86,7 +105,29 @@ function labels(x: unknown, min: number, max: number, size: number): x is string
     new Set(x).size === x.length
   );
 }
+function scenario(x: unknown): x is Scenario {
+  if (!exact(x, ["libraries", "minutes", "speed", "goal", "closed", "required"])) return false;
+  const { libraries, minutes, speed, goal, closed, required } = x;
+  return (
+    typeof libraries === "number" &&
+    [1, 2, 3].includes(libraries) &&
+    typeof minutes === "number" &&
+    Number.isInteger(minutes) &&
+    minutes >= 5 &&
+    minutes <= 20 &&
+    typeof speed === "number" &&
+    [60, 75, 90].includes(speed) &&
+    typeof goal === "string" &&
+    ["reach", "floor", "mean"].includes(goal) &&
+    typeof closed === "string" &&
+    ["none", "north", "central", "south"].includes(closed) &&
+    typeof required === "string" &&
+    (required === "none" || /^[A-L]$/.test(required))
+  );
+}
 function valid(x: unknown): x is Input {
+  if (exact(x, ["task", "prompt", "current"]) && x["task"] === "walkspan")
+    return label(x["prompt"], 280) && scenario(x["current"]);
   if (exact(x, ["task", "prompt"]) && (x["task"] === "clayform" || x["task"] === "clayfollow"))
     return label(x["prompt"], 240);
   if (
@@ -113,6 +154,7 @@ function valid(x: unknown): x is Input {
   );
 }
 function matches(input: Input, answer: unknown) {
+  if (input.task === "walkspan") return scenario(answer);
   if (input.task === "investigate") {
     if (!exact(answer, ["plans"])) return false;
     const plans = answer["plans"];

@@ -171,3 +171,72 @@ test("Relative revisions only receive the new prompt. No history or mesh is tran
     assert.equal((await mock(r).go(send(request))).status, 422);
   }
 });
+
+const basePlan = {
+  libraries: 2,
+  minutes: 10,
+  speed: 75,
+  goal: "reach",
+  closed: "none",
+  required: "none",
+};
+const walk = {
+  task: "walkspan",
+  prompt: "Prioritera den minst betjänade stadsdelen.",
+  current: basePlan,
+};
+test("Walkspan sends only the brief and six choices and can only return a plan", async () => {
+  const plan = {
+    ...basePlan,
+    goal: "floor",
+    required: "K",
+    closed: "north",
+    minutes: 20,
+    speed: 90,
+    libraries: 3,
+  };
+  const { go, calls } = mock(plan);
+  const result = await go(send(walk));
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), plan);
+  const body = JSON.parse(calls[1].init.body);
+  assert.equal(body.model, model);
+  assert.deepEqual(JSON.parse(body.messages[1].content), {
+    prompt: walk.prompt,
+    current: basePlan,
+  });
+});
+test("Walkspan rejects invalid settings on either side of the API", async () => {
+  for (const bad of [
+    { goal: "random" },
+    { goal: ["floor"] },
+    { minutes: 4 },
+    { minutes: 21 },
+    { minutes: 9.5 },
+    { libraries: 0 },
+    { libraries: "1" },
+    { speed: 55 },
+    { closed: "all" },
+    { required: "M" },
+    { required: "AB" },
+    { required: "a" },
+    { population: 3 },
+    { html: "example" },
+  ]) {
+    const current = { ...basePlan, ...bad };
+    const { go, calls } = mock(current);
+    assert.equal((await go(send({ ...walk, current }))).status, 400);
+    assert.equal(calls.length, 0);
+    assert.equal((await go(send(walk))).status, 422);
+  }
+  for (const payload of [
+    { ...walk, history: [] },
+    { ...walk, prompt: "x".repeat(281) },
+    { ...walk, current: null },
+  ]) {
+    const { go, calls } = mock(basePlan);
+    assert.equal((await go(send(payload))).status, 400);
+    assert.equal(calls.length, 0);
+  }
+  assert.equal((await mock({ clarify: true }).go(send(walk))).status, 422);
+});
