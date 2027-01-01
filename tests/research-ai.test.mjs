@@ -240,3 +240,30 @@ test("Walkspan rejects invalid settings on either side of the API", async () => 
   }
   assert.equal((await mock({ clarify: true }).go(send(walk))).status, 422);
 });
+
+test("Växjö and Linden accept only their own goals, time limits and closures", async () => {
+  const current = { ...basePlan, goal: "tail", closed: "city", minutes: 25 };
+  const query = { ...walk, task: "vaxjo", current, prompt: "Close Teleborg and add two branches" };
+  const answer = { ...current, closed: "teleborg", libraries: 2 };
+  const { go, calls } = mock(answer);
+  assert.deepEqual(await (await go(send(query))).json(), answer);
+  assert.deepEqual(JSON.parse(JSON.parse(calls[1].init.body).messages[1].content), {
+    current,
+    prompt: query.prompt,
+  });
+  assert.equal((await go(send({ ...query, task: "walkspan" }))).status, 400);
+  assert.equal((await go(send({ ...query, coordinates: [14.8, 56.9] }))).status, 400);
+  for (const patch of [
+    { goal: "floor" },
+    { closed: "central" },
+    { minutes: 31 },
+    { model: "center" },
+    { required: "M" },
+  ]) {
+    const bad = { ...current, ...patch };
+    const f = mock(bad);
+    assert.equal((await f.go(send({ ...query, current: bad }))).status, 400);
+    assert.equal(f.calls.length, 0);
+    assert.equal((await f.go(send(query))).status, 422);
+  }
+});

@@ -1,0 +1,7 @@
+{
+  "roadsa": "[out:json][timeout:70][bbox:56.822,14.725,56.934,14.899];(way[highway][highway!~\"motorway|trunk|construction|proposed|raceway|motorway_link|busway|trunk_link|services|rest_area|abandoned|platform\"];);out body geom;",
+  "features": "[out:json][timeout:60][bbox:56.822,14.725,56.934,14.899];(nwr[amenity=library];nwr[amenity=school];nwr[place~\"^(suburb|neighbourhood|quarter)$\"];way[building~\"^(apartments|house|detached|semidetached_house|terrace|residential|dormitory)$\"];);out center; (way[natural=water];rel[natural=water];way[railway=rail];way[landuse=residential];way[leisure=park];);out geom;",
+  "buildings": "[out:json][timeout:120][bbox:56.822,14.725,56.934,14.899];(way[building];rel[building];way[\"building:part\"];);out geom;",
+  "green": "[out:json][timeout:40][bbox:56.842,14.76,56.921,14.87];(way[landuse~\"^(grass|meadow|village_green|cemetery|recreation_ground)$\"];way[leisure~\"^(garden|pitch)$\"];way[natural=tree_row];);out geom;node[natural=tree];out body;",
+  "forest": "[out:json][timeout:60][bbox:56.822,14.725,56.934,14.899];(rel[landuse=residential];way[landuse=forest];way[natural=wood];rel[natural=wood];);out geom;"
+}

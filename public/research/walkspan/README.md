@@ -1,59 +1,57 @@
 # Walkspan
 
-**Two plans differ by 25 people. Why do 4,797 people change from covered to uncovered or vice versa?**
+**Where would another public library help most in Växjö?**
 
-[Open the lab](https://www.nabil.se/research/walkspan/index.html) · [Project notes](https://www.nabil.se/projects/walkspan) · [Standalone source ZIP](https://www.nabil.se/Walkspan.zip)
+[3D map](https://www.nabil.se/research/walkspan/index.html) · [Cathedral view](https://www.nabil.se/research/walkspan/index.html#v2/1/15/75/reach/none/none/0/C/cathedral) · [Project notes](https://www.nabil.se/projects/walkspan) · [Source ZIP](https://www.nabil.se/Walkspan.zip)
 
-Walkspan is Nabil Al-Harethi’s independent experiment in human–AI interaction. You choose where a fictional city should build libraries. DeepSeek translates a brief into editable settings. The map shows who would gain or lose walking access.
+Walkspan is an independent research project by Nabil Al-Harethi. It compares walking access to three public libraries in Växjö with hypothetical additions near twelve schools. No public authority or school has endorsed the proposals.
 
-## Try it in one minute
+## See the effect of an assumption
 
-1. Choose **Changes**. Green areas gain access and orange areas lose it compared with the reference plan.
-2. Select **Ask DeepSeek** with the suggested request about the least served district. Review the goal. Apply it, or use the planning goal menu directly.
-3. Choose **View both plans**. Check how South Park and Highwood move in different directions.
-4. Reset and close the central bridge. Check whether the best pair stays the same.
-5. Open **Export** to copy a comparison link, save an offline HTML report or download all eligible plans as CSV. Shared links restore both plans without the written brief.
+1. Open the map. The initial plan adds one site, with a fifteen-minute limit and a pace of 75 metres per minute.
+2. Select **Compare sites** to check the results for all twelve candidates.
+3. Switch **Population** from **Distributed** to **Grid centre**. The highest-ranked location changes from Araby to Hov. Both calculations use the same published population counts.
+4. Type “Add two sites and reduce the longest walks” and choose **Review changes**. Check or correct the DeepSeek proposal before applying it.
+5. Click a street to trace a walk, select a letter to require a location, or choose **Export** for a link, offline report or CSV.
 
-## The worked example
+| Population assumption | Leading site | Within 15 min today | With one new site |
+| --- | --- | ---: | ---: |
+| Distributed | Araby | 23,733 | 32,189 |
+| One origin per grid square | Hov | 26,555 | 37,823 |
 
-The example uses a deterministic simulated population of 23,316 people. The twelve candidate sites and population distribution were designed to illustrate a trade-off. With two libraries, 75 metres per minute, a ten-minute walk and all bridges open, the solver checks all 66 pairs.
+These are modeled estimates for a study area containing 74,347 residents. The comparison illustrates sensitivity to how a coarse grid is interpreted. It cannot establish which site should actually open.
 
-| Objective | Sites | People covered | Lowest district share | Mean walk |
-| --- | --- | ---: | ---: | ---: |
-| Highest total | F + H | 15,680 | 19.2% | 8.71 min |
-| Highest minimum district share | E + H | 15,655 | 30.3% | 8.27 min |
+## Navigate
 
-Moving from F + H to E + H brings 2,386 residents inside the limit and puts 2,411 outside it. The net change is −25. This is a calculation on a fictional network. No municipal or participant records were used.
+Choose a preset for the whole area, city centre, a proposed site, the cathedral or Teleborg Castle. Use **City model** to hide access overlays. Drag to pan, scroll or pinch to zoom, and Shift-drag to rotate and tilt. With the map focused, use the arrows to pan, Q and E to rotate, plus and minus to zoom, and Enter to inspect a route. A flat map is available without WebGL 2.
 
-## Run the standalone ZIP
+## How the experiment works
 
-Extract the ZIP, open a terminal in the Walkspan directory and use Node.js 24. No package installation is needed.
+- The solver computes shortest paths on 37,083 links between 31,287 points. It checks up to 220 combinations, always comparing against the original three branches. Street lengths determine walking times. Elevation changes the view only.
+- Reach maximizes coverage. Mean minimizes the population-weighted average journey. Longest walks minimizes the average for the worst-served tenth of residents. Ties use reach, mean, longest walks and then site codes.
+- The 2025 population grid is filtered to squares with at least 100 residents in the study window. The distributed assumption uses 2,416 sample points with evidence of housing or local streets. Each square’s reported count is split equally across its samples. The centre model uses a single nearby street node. Origins and entrances are estimates. Routes ignore grade, capacity, opening hours, signals and temporary barriers.
+- The 3D view uses 17,919 building footprints. Only 339 had a height or floor count. Other heights, materials, vegetation and architectural details are illustrative. Relief is a filtered surface model.
+- Only a submitted brief and the six planning settings go to DeepSeek via OrcaRouter. The server validates the proposal. Coordinates, clicked routes, population data, reports and map views stay on the device. Use non-sensitive requests.
+
+The [Linden example](https://www.nabil.se/research/walkspan/linden.html) remains available for the controlled experiment with a fictional city. Old comparison links still work.
+
+## Run locally
+
+Extract the ZIP and use Node.js 24 inside the Walkspan directory. No package installation is needed.
 
 ```sh
+node --test tests/*.test.mjs
 node server.mjs
 ```
 
-Open [the local lab](http://127.0.0.1:4173). The map, solver, settings and exports work offline. To enable the optional interpreter, configure ORCAROUTER_API_KEY in the server environment before starting the process. Keep credentials outside the public directory and Git. The hosted and local service use the same free DeepSeek model and check the provider catalog. If the check or request fails, use the manual controls. Provider limits and availability can change.
+Open [the local app](http://127.0.0.1:4173). The map, calculations and exports work offline. To use the optional planner, set ORCAROUTER_API_KEY in the server environment before starting the process. Never put credentials into browser code or public files. The hosted and local service use the same restricted DeepSeek model and verify its free listing. If the check or request fails, use the settings directly.
 
-Run the included tests with `node --test tests/*.test.mjs`. For a checkout of the full portfolio, follow the repository README. The study lives in public/research/walkspan, the shared server is in src/lib/research-ai.server.ts and the tests are in tests.
+## Data and methods
 
-## How to inspect the result
+[Build instructions, formats and sources](https://github.com/nabilalharethi/portfolio/tree/main/scripts/vaxjo) are included under scripts/vaxjo in the ZIP.
 
-- city.mjs generates 330 population origins, local streets and three bridges. Edge lengths are in rounded metres. A closed crossing is removed from the routing graph.
-- Dijkstra’s algorithm computes site distances. The solver enumerates each feasible set of one to three sites and assigns each origin to the closest library. A walking time exactly on the threshold counts as covered.
-- Maximum reach counts people. The district objective maximizes the smallest district coverage fraction. Mean walking time is weighted by population, including uncovered residents. Ties use reach, minimum share, mean distance and then site code.
-- cartography.mjs draws the blocks around those origins. The buildings are illustrative. Selecting a street traces the walk from the nearest intersection.
-- The plot highlights plans that cannot improve either coverage measure without reducing the other. The table includes overlapping points and every tied plan.
-- Only a submitted brief and the six settings are sent for interpretation through OrcaRouter. No conversation history, saved comparison or local report is included. Interpretations can be wrong. Check the proposal before applying it.
+- Network and buildings © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), 1 January 2027. The derived databases [vaxjo.bin](https://www.nabil.se/research/walkspan/vaxjo.bin) and [buildings.bin](https://www.nabil.se/research/walkspan/buildings.bin) are offered under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- Source: [Statistics Sweden](https://www.scb.se/vara-tjanster/oppna-data/oppna-geodata/statistik-pa-rutor/), population grid at 31 December 2025. Public library context from [Växjö kommun](https://vaxjo.se/sidor/se-och-gora/kultur-och-noje/litteratur-och-bibliotek.html).
+- Relief data produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The licensors and bodies responsible for the Copernicus programme have no liability for use of these data.
 
-## Research question
-
-Does a map of who gains and loses access help people recognize the impact of a decision when the overall score barely moves?
-
-A future study could randomly assign users to a totals-only display or the same totals with a change map. Ask which district loses the most residents and how many people change access status. Compare accuracy, time and confidence, counterbalancing the direction of the switch. No human study has been run. The city omits capacity, terrain, construction costs and differences in walking pace within a scenario.
-
-## Reading
-
-- Church and ReVelle (1974), [The maximal covering location problem](https://doi.org/10.1111/j.1435-5597.1974.tb00902.x).
-- Hakimi (1964), [Optimum locations of switching centers and the absolute centers and medians of a graph](https://doi.org/10.1287/opre.12.3.450).
-- Amershi and colleagues (2019), [Guidelines for human–AI interaction](https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/).
+The research question is whether seeing alternative origin assumptions helps people identify when a recommendation is sensitive to data resolution. No user study has yet been run. Background reading includes [Church and ReVelle on maximal coverage](https://doi.org/10.1111/j.1435-5597.1974.tb00902.x), [Hakimi on graph medians](https://doi.org/10.1287/opre.12.3.450) and [Amershi and colleagues on human–AI interaction](https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/).
