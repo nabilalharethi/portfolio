@@ -408,6 +408,15 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                   </a>
                   <a
                     className="link-underline"
+                    href={
+                      p.demo +
+                      "#v5/96/mixed/typical/none/100/coordinated/campus/routes/228/UB/0/warm/0"
+                    }
+                  >
+                    Walk through Lugnet
+                  </a>
+                  <a
+                    className="link-underline"
                     href={p.demo + "#v3/96/mixed/typical/none/100/coordinated/eye/routes/40/warm/1"}
                   >
                     Watch arrivals at eye level
@@ -419,7 +428,7 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                       "#v2/96/mixed/typical/none/100/coordinated/campus/routes/85/inside/UB/all"
                     }
                   >
-                    Step inside the library
+                    See the library floor plans
                   </a>
                 </div>
               )}

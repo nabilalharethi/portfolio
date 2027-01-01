@@ -79,6 +79,7 @@
         <div id="tour" hidden>
           <button id="leaveSquare" hidden>Campus</button>
           <button id="height" hidden>Eye level</button>
+          <button id="visit">Walk inside</button>
           <button id="watch">Watch library arrivals</button>
           <button id="enterLibrary" hidden>Go inside</button>
         </div>
@@ -110,6 +111,7 @@
             <div id="arrivalSeats" hidden>
               <div><span id="priorCount"></span><strong id="freeCount"></strong></div>
               <div id="vacancies" aria-hidden="true"></div>
+              <button class="link" id="enterDesk">Walk inside</button>
               <button class="link" id="allRooms">Explore all levels</button>
             </div>
             <a
@@ -137,10 +139,46 @@
               <option value="G">Building G</option>
             </select>
             <select id="level" aria-label="Study level"></select>
+            <button id="visitArea">Walk inside</button>
             <button id="layoutInfo" class="link">About the model</button>
           </div>
           <div class="overview"><strong id="remaining"></strong><span id="estimate"></span></div>
           <div class="drawing"><canvas id="cutaway" role="img"></canvas></div>
+        </section>
+        <section id="room" class="extra" aria-label="Walkable study spaces" hidden>
+          <div class="bar">
+            <select id="zone" aria-label="Study area"></select>
+            <select id="roomLight" aria-label="Room lighting">
+              <option value="day">Daylight</option>
+              <option value="warm">Low sun</option>
+              <option value="evening">Evening</option>
+            </select>
+            <button id="planView">Floor plan</button>
+          </div>
+          <div id="roomStage">
+            <canvas
+              id="roomWorld"
+              role="application"
+              aria-label="Walk through an illustrative study room"
+              aria-describedby="roomHelp"
+              tabindex="0"
+            ></canvas>
+            <div id="roomStatus"><b id="roomName"></b><span id="roomFree"></span></div>
+            <canvas id="locator" aria-hidden="true" width="300" height="260"></canvas>
+            <div id="pad" role="group" aria-label="Walk and turn">
+              <button data-move="ArrowUp" aria-label="Walk forward">↑</button>
+              <button data-move="ArrowLeft" aria-label="Turn left">↶</button>
+              <button data-move="ArrowDown" aria-label="Walk backward">↓</button>
+              <button data-move="ArrowRight" aria-label="Turn right">↷</button>
+            </div>
+            <div id="roomActions">
+              <button id="entrance">Entrance</button><button id="findSeat">Find free desk</button>
+            </div>
+          </div>
+          <div id="roomFooter">
+            <span id="roomHelp">Drag to look around · Walk with WASD or arrow keys</span>
+            <button id="roomInfo" class="link">About this room</button>
+          </div>
         </section>
         <section id="forecast" class="extra" aria-label="Noon occupancy forecast" hidden>
           <div class="bar">
