@@ -30,6 +30,12 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:description", content: project.summary },
         { property: "og:type", content: "article" },
         { property: "og:url", content: canonical },
+        ...(project.slug === "afterclass"
+          ? [
+              { property: "og:image", content: "https://www.nabil.se/work/AfterClass.webp" },
+              { property: "og:image:alt", content: "Simulated students walking to study spaces on a 3D map of the Växjö campus." },
+            ]
+          : []),
         ...(project.slug === "transitmind"
           ? [
               { property: "og:image", content: "https://www.nabil.se/work/TransitMind.jpg" },

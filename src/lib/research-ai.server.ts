@@ -36,6 +36,13 @@ Translate a ceramic design request into relative edits. Return exactly {"steps":
 Each integer step is -3 to 3, 0 for unchanged, 1 for slight, 2 ordinary, 3 strong. The five indices in order are height (positive tall, negative wide), shoulder position (positive high), mouth width (positive wider), rib density (positive fine, negative soft), twist (positive spiral, negative straight). Finish must be null for unchanged or one of Terracotta, Cobalt, Jade, Chalk, Charcoal, Saffron. Example for slightly taller, narrow mouth, blue glaze: {"steps":[1,0,-2,0,0],"finish":"Cobalt"}.`;
 
 const instructions = {
+  afterclass:
+    shared +
+    `
+Translate one change to an AfterClass study space simulation into exactly these six JSON settings. Start from current. Preserve every setting not explicitly changed. Example:
+{"students":96,"origin":"mixed","load":"typical","closed":"none","follow":100,"policy":"coordinated"}
+students: integer 1 through 200 leaving class. origin: departure building K, M, H, N, D or "mixed" for all five. load: "typical" for 84 starting vacancies, "quiet" for 120, or "exam" for exam week with 48. closed: "none", "UB" (library), "B" or "G" as the one closed destination. follow: percentage of students following advice, 0,25,50,75 or 100. policy: "shared" for sending everyone to the most free seats, "nearest" for the closest building, "coordinated" to distribute by capacity and walking distance. Sending 120 students from K and closing building G sets students=120, origin="K", closed="G". Do not change policy unless a strategy was requested. Unsupported values, multiple closures or ambiguity require {"clarify":true}.`,
+
   vaxjo:
     shared +
     `
@@ -90,7 +97,8 @@ type Scenario = {
   required: string;
 };
 type Walkspan = { task: "walkspan" | "vaxjo"; prompt: string; current: Scenario };
-type Input = Plot | Clay | Investigation | Walkspan;
+type Campus = { task: "afterclass"; prompt: string; current: Record<string, unknown> };
+type Input = Campus | Plot | Clay | Investigation | Walkspan;
 type ObjectMap = Record<string, unknown>;
 function exact(x: unknown, keys: string[]): x is ObjectMap {
   return (
@@ -138,7 +146,29 @@ function scenario(x: unknown, city = false): x is Scenario {
     (required === "none" || /^[A-L]$/.test(required))
   );
 }
+function campus(x: unknown) {
+  if (!exact(x, ["students", "origin", "load", "closed", "follow", "policy"])) return false;
+  const { students, origin, load, closed, follow, policy } = x;
+  return (
+    typeof students === "number" &&
+    Number.isInteger(students) &&
+    students >= 1 &&
+    students <= 200 &&
+    typeof origin === "string" &&
+    ["mixed", "K", "D", "H", "M", "N"].includes(origin) &&
+    typeof load === "string" &&
+    ["typical", "quiet", "exam"].includes(load) &&
+    typeof closed === "string" &&
+    ["none", "UB", "B", "G"].includes(closed) &&
+    typeof follow === "number" &&
+    [0, 25, 50, 75, 100].includes(follow) &&
+    typeof policy === "string" &&
+    ["shared", "nearest", "coordinated"].includes(policy)
+  );
+}
 function valid(x: unknown): x is Input {
+  if (exact(x, ["task", "prompt", "current"]) && x["task"] === "afterclass")
+    return label(x["prompt"], 280) && campus(x["current"]);
   if (
     exact(x, ["task", "prompt", "current"]) &&
     (x["task"] === "walkspan" || x["task"] === "vaxjo")
@@ -170,6 +200,7 @@ function valid(x: unknown): x is Input {
   );
 }
 function matches(input: Input, answer: unknown) {
+  if (input.task === "afterclass") return campus(answer);
   if (input.task === "walkspan" || input.task === "vaxjo")
     return scenario(answer, input.task === "vaxjo");
   if (input.task === "investigate") {

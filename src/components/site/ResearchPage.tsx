@@ -236,7 +236,7 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
               Portfolio
             </Link>
             <p className="eyebrow mt-9 text-primary">
-              {plot || transit || clay
+              {plot || transit || clay || p.slug === "afterclass"
                 ? "Independent research project"
                 : audit
                   ? "Computer science degree project"
@@ -251,7 +251,7 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
             <div className="mt-7 flex flex-wrap items-center gap-3">
               {p.demo && (
                 <a className={action} href={p.demo}>
-                  {plot ? "Explore Answer Atlas" : transit ? "Open simulator" : "Try the demo"}
+                  {plot ? "Explore Answer Atlas" : transit || p.slug === "afterclass" ? "Open simulator" : "Try the demo"}
                   <ArrowUpRight className="size-4" />
                 </a>
               )}
