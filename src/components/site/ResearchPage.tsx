@@ -399,6 +399,15 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 <div className="mt-4 flex flex-wrap gap-5 text-foreground">
                   <a
                     className="link-underline"
+                    href={
+                      p.demo +
+                      "#v4/96/mixed/typical/none/100/coordinated/campus/routes/39/31/walk/5/day"
+                    }
+                  >
+                    Follow Student #31
+                  </a>
+                  <a
+                    className="link-underline"
                     href={p.demo + "#v3/96/mixed/typical/none/100/coordinated/eye/routes/40/warm/1"}
                   >
                     Watch arrivals at eye level

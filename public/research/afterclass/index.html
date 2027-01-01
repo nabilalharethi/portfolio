@@ -17,6 +17,7 @@
       <span class="campus">Växjö · Simulation</span>
       <div id="modes" role="group" aria-label="View">
         <button data-mode="campus" aria-pressed="true" disabled>Campus</button>
+        <button data-mode="journey" aria-pressed="false" disabled>Follow a student</button>
         <button data-mode="inside" aria-pressed="false" disabled>Interiors</button>
         <button data-mode="forecast" aria-pressed="false" disabled>Forecast</button>
       </div>
@@ -91,6 +92,43 @@
           >
         </div>
 
+        <section id="journey" class="extra" aria-label="Follow a simulated student" hidden>
+          <div class="bar">
+            <select id="pupil" aria-label="Simulated student"></select>
+            <select id="perspective" aria-label="Tracking camera">
+              <option value="walk">First person</option>
+              <option value="above">Overhead</option>
+            </select>
+            <div class="jumps">
+              <button id="depart">Departure</button><button id="arrive">Arrival</button>
+            </div>
+          </div>
+          <div id="journeyScene">
+            <canvas id="walk" role="img"></canvas>
+            <canvas id="desk" role="img" hidden></canvas>
+            <div id="routeReadout"></div>
+            <div id="arrivalSeats" hidden>
+              <div><span id="priorCount"></span><strong id="freeCount"></strong></div>
+              <div id="vacancies" aria-hidden="true"></div>
+              <button class="link" id="allRooms">Explore all levels</button>
+            </div>
+            <a
+              id="attribution"
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener"
+              >© OpenStreetMap contributors</a
+            >
+          </div>
+          <div id="outcomes">
+            <div class="compareTitle">
+              <h2>Same student, three plans</h2>
+              <button class="link" id="why">Why this outcome?</button>
+            </div>
+            <div id="choices" role="group" aria-label="Compare this student's plans"></div>
+            <p id="reason"></p>
+          </div>
+        </section>
         <section id="inside" class="extra" aria-label="Illustrative study spaces" hidden>
           <div class="bar">
             <select id="building" aria-label="Study building">
