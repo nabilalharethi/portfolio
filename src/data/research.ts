@@ -63,7 +63,14 @@ export const research: Research[] = [
       "Follow English question B006. The model picks the last position in all four layouts. The correct answer moves from the last position to the first.",
     limits:
       "I selected this comparison after inspecting the scores. Translations of a single question are related. These results describe the recorded runs. The separate study of how people review citations is a pilot design with simulated examples.",
-    deliverables: ["Answer Atlas", "SQLite reports", "Uncertainty analysis", "Research analyst", "Evidence notes", "Research draft"],
+    deliverables: [
+      "Answer Atlas",
+      "SQLite reports",
+      "Uncertainty analysis",
+      "Research analyst",
+      "Evidence notes",
+      "Research draft",
+    ],
     demo: "/research/plotwitness/index.html",
     repository: "https://github.com/nabilalharethi/plotwitness",
     download: "https://nabilalharethi.github.io/plotwitness/PlotWitness-Offline.zip",
@@ -111,16 +118,27 @@ export const research: Research[] = [
       "A lecture ends in Växjö. Ninety-six students need a seat. Follow them across Linnaeus University’s 3D campus, step inside the library and see how quickly the seats fill.",
     image: "/work/AfterClass.webp",
     tags: ["Human–AI interaction", "3D visualization", "Forecasting"],
-    categories: ["Applied AI", "Information visualization", "Responsible AI", "Technical Prototype", "UX for AI"],
+    categories: [
+      "Applied AI",
+      "Information visualization",
+      "Responsible AI",
+      "Technical Prototype",
+      "UX for AI",
+    ],
     tools: ["WebGL 2", "Canvas", "JavaScript", "Node.js", "Python", "DeepSeek"],
     question: "Can a good recommendation create its own crowd?",
     method:
       "I compared three ways to suggest a study space. Send everybody to the place with the most seats, recommend the nearest building, or coordinate suggestions across campus. In the default simulation those choices seat 35, 66 and 84 of the same 96 students. DeepSeek turns a written request into settings you can review. A separate model forecasts arrivals.",
     tryIt:
-      "At 12:01:25, the library still has 18 of its 35 starting vacancies. Select a level to see the desks. Switch to Forecast and drag along the chart to see when each building fills. Then choose Most free seats and replay the same minute. Watch what happens to the other two buildings.",
+      "Start at eye level in the library square. Press Play to watch the first group arrive from Building H. At 12:01:25, choose Go inside. The library still has 18 of its 35 starting vacancies. Now choose Most free seats and replay the same minute. How does the crowd change?",
     limits:
-      "This independent prototype uses simulated students and vacancies. The library zone names come from the university. The interiors, desk counts and walking speeds are illustrative. Training and evaluation share the same assumptions. There are no live bookings or student records. Map data © OpenStreetMap contributors. Terrain from Copernicus GLO-30.",
-    deliverables: ["3D campus and interiors", "Seat forecasts", "Reproducible experiment", "Local API"],
+      "This independent prototype uses simulated students and vacancies. The library zone names come from the university. The architecture, lighting, desk counts and walking speeds are illustrative. Training and evaluation share the same assumptions. There are no live bookings or student records. Map data © OpenStreetMap contributors. Terrain from Copernicus GLO-30.",
+    deliverables: [
+      "3D campus and interiors",
+      "Seat forecasts",
+      "Reproducible experiment",
+      "Local API",
+    ],
     demo: "/research/afterclass/index.html",
     repository: "https://github.com/nabilalharethi/afterclass",
     download: "https://github.com/nabilalharethi/afterclass/archive/refs/heads/main.zip",
@@ -129,7 +147,13 @@ export const research: Research[] = [
     summary:
       "Where would another library help most in Växjö? Explore a 3D street map and see how a single assumption about where people live changes the leading location.",
     tags: ["Spatial analysis", "Human–AI interaction", "3D visualization"],
-    categories: ["Applied AI", "Information visualization", "Responsible AI", "Technical Prototype", "UX for AI"],
+    categories: [
+      "Applied AI",
+      "Information visualization",
+      "Responsible AI",
+      "Technical Prototype",
+      "UX for AI",
+    ],
     repository: "https://github.com/nabilalharethi/portfolio/tree/main/public/research/walkspan",
     tools: ["DeepSeek", "WebGL 2", "TypeScript", "Python", "NetworkX", "Node.js"],
     question: "How sensitive is a library plan to the way we map the population?",

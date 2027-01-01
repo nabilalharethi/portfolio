@@ -40,6 +40,8 @@
           <select id="view" aria-label="Go to a place">
             <option value="campus">Campus centre</option>
             <option value="all">Wider campus</option>
+            <option value="square">Library square</option>
+            <option value="eye">Eye level · Library</option>
             <option value="UB">University Library</option>
             <option value="B">Building B</option>
             <option value="G">Building G</option>
@@ -55,6 +57,15 @@
             <option value="load">Final demand</option>
             <option value="plain">Campus model</option>
           </select>
+          <select
+            id="light"
+            aria-label="Model lighting"
+            title="Illustrative lighting, independent of replay time"
+          >
+            <option value="day">Daylight</option>
+            <option value="warm">Low sun</option>
+            <option value="cloud">Overcast</option>
+          </select>
         </div>
         <div id="tools">
           <button id="zoomIn" aria-label="Zoom in">+</button
@@ -63,6 +74,12 @@
           <button id="left" aria-label="Rotate left">↶</button
           ><button id="right" aria-label="Rotate right">↷</button>
           <button id="north" title="North up" aria-label="Reset north"><span>↑</span>N</button>
+        </div>
+        <div id="tour" hidden>
+          <button id="leaveSquare" hidden>Campus</button>
+          <button id="height" hidden>Eye level</button>
+          <button id="watch">Watch library arrivals</button>
+          <button id="enterLibrary" hidden>Go inside</button>
         </div>
         <div class="bottom">
           <span id="scale"></span
@@ -112,6 +129,7 @@
               aria-label="Seconds after noon"
             />
             <select id="speed" aria-label="Playback speed">
+              <option value="1">1×</option>
               <option value="5">5×</option>
               <option value="15" selected>15×</option>
               <option value="30">30×</option>

@@ -17,7 +17,7 @@ function AnswerExperiment() {
   const [language, setLanguage] = useState(0);
   const [question, setQuestion] = useState(0);
   const [highlight, setHighlight] = useState(-1);
-  const counts: [number,number,number,number] = [0, 0, 0, 0];
+  const counts: [number, number, number, number] = [0, 0, 0, 0];
   const colors = ["var(--foreground)", "var(--flip-loss)", "var(--flip-gain)", "var(--flip-off)"];
   const outcomes = ["Right twice", "Lost", "Gained", "Wrong twice"];
   const paths = ["", "", "", ""];
@@ -251,7 +251,11 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
             <div className="mt-7 flex flex-wrap items-center gap-3">
               {p.demo && (
                 <a className={action} href={p.demo}>
-                  {plot ? "Explore Answer Atlas" : transit || p.slug === "afterclass" ? "Open simulator" : "Try the demo"}
+                  {plot
+                    ? "Explore Answer Atlas"
+                    : transit || p.slug === "afterclass"
+                      ? "Open simulator"
+                      : "Try the demo"}
                   <ArrowUpRight className="size-4" />
                 </a>
               )}
@@ -300,7 +304,11 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
           ) : (
             <img
               src={p.image}
-              alt={transit ? "Line 3 from Linnéuniversitetet connects with Line 4 at Växjö station" : p.cardTitle + " project preview"}
+              alt={
+                transit
+                  ? "Line 3 from Linnéuniversitetet connects with Line 4 at Växjö station"
+                  : p.cardTitle + " project preview"
+              }
               className="w-full rounded-2xl border border-border bg-surface object-contain"
             />
           )}
@@ -375,7 +383,10 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 <div className="mt-4 flex flex-wrap gap-5 text-foreground">
                   <a
                     className="link-underline"
-                    href={p.demo + "#v2/96/mixed/typical/none/100/coordinated/campus/routes/135/forecast/UB/all"}
+                    href={
+                      p.demo +
+                      "#v2/96/mixed/typical/none/100/coordinated/campus/routes/135/forecast/UB/all"
+                    }
                   >
                     Compare forecast and replay
                   </a>
@@ -385,20 +396,37 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 </div>
               )}
               {p.slug === "afterclass" && title === "What to try" && (
-                <a
-                  className="link-underline mt-4 inline-block text-foreground"
-                  href={p.demo + "#v2/96/mixed/typical/none/100/coordinated/campus/routes/85/inside/UB/all"}
-                >
-                  Step inside the library
-                </a>
+                <div className="mt-4 flex flex-wrap gap-5 text-foreground">
+                  <a
+                    className="link-underline"
+                    href={p.demo + "#v3/96/mixed/typical/none/100/coordinated/eye/routes/40/warm/1"}
+                  >
+                    Watch arrivals at eye level
+                  </a>
+                  <a
+                    className="link-underline"
+                    href={
+                      p.demo +
+                      "#v2/96/mixed/typical/none/100/coordinated/campus/routes/85/inside/UB/all"
+                    }
+                  >
+                    Step inside the library
+                  </a>
+                </div>
               )}
               {transit && title === "How accurate was the forecast?" && (
-                <a className="link-underline mt-4 inline-block text-foreground" href={p.demo + "#report"}>
+                <a
+                  className="link-underline mt-4 inline-block text-foreground"
+                  href={p.demo + "#report"}
+                >
                   Read the model report
                 </a>
               )}
               {transit && title === "What to try" && (
-                <a className="link-underline mt-4 inline-block text-foreground" href={p.demo + "#live"}>
+                <a
+                  className="link-underline mt-4 inline-block text-foreground"
+                  href={p.demo + "#live"}
+                >
                   Try the Slussen transfer
                 </a>
               )}
@@ -411,7 +439,10 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 </a>
               )}
               {clay && title === "Can you describe a shape in words?" && (
-                <a className="link-underline mt-4 inline-block text-foreground" href={p.demo + "#design"}>
+                <a
+                  className="link-underline mt-4 inline-block text-foreground"
+                  href={p.demo + "#design"}
+                >
                   Preview a design with DeepSeek
                 </a>
               )}
