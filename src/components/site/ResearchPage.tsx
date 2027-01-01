@@ -417,6 +417,15 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                   </a>
                   <a
                     className="link-underline"
+                    href={
+                      p.demo +
+                      "#v6/96/mixed/typical/none/100/coordinated/campus/routes/228/UB/0/warm/31/across"
+                    }
+                  >
+                    See Student #31 at the desk
+                  </a>
+                  <a
+                    className="link-underline"
                     href={p.demo + "#v3/96/mixed/typical/none/100/coordinated/eye/routes/40/warm/1"}
                   >
                     Watch arrivals at eye level
