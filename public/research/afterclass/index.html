@@ -15,13 +15,18 @@
     <header>
       <h1>Study spaces</h1>
       <span class="campus">Växjö · Simulation</span>
+      <div id="modes" role="group" aria-label="View">
+        <button data-mode="campus" aria-pressed="true" disabled>Campus</button>
+        <button data-mode="inside" aria-pressed="false" disabled>Interiors</button>
+        <button data-mode="forecast" aria-pressed="false" disabled>Forecast</button>
+      </div>
       <nav>
         <button id="reset">Reset</button><button id="source">Sources</button
         ><button id="save">Export</button>
       </nav>
     </header>
     <main>
-      <section id="viewer" aria-label="Växjö street model">
+      <section id="viewer" aria-label="Växjö campus simulation" data-mode="campus">
         <div id="stage">
           <canvas id="canvas" aria-hidden="true"></canvas>
           <canvas
@@ -69,6 +74,30 @@
           >
         </div>
 
+        <section id="inside" class="extra" aria-label="Illustrative study spaces" hidden>
+          <div class="bar">
+            <select id="building" aria-label="Study building">
+              <option value="UB">University Library</option>
+              <option value="B">Building B</option>
+              <option value="G">Building G</option>
+            </select>
+            <select id="level" aria-label="Study level"></select>
+            <button id="layoutInfo" class="link">About the model</button>
+          </div>
+          <div class="overview"><strong id="remaining"></strong><span id="estimate"></span></div>
+          <div class="drawing"><canvas id="cutaway" role="img"></canvas></div>
+        </section>
+        <section id="forecast" class="extra" aria-label="Noon occupancy forecast" hidden>
+          <div class="bar">
+            <h2>Seats taken after noon</h2>
+            <button id="modelInfo" class="link">How it works</button>
+          </div>
+          <p class="chartNote">
+            Forecast made at noon from simulated walks. Move along the chart to compare with the
+            replay.
+          </p>
+          <div class="drawing"><canvas id="chart" role="img"></canvas></div>
+        </section>
         <div class="info">
           <div id="transport">
             <button id="play">Play</button>

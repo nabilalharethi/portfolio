@@ -320,6 +320,14 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                 ],
               ]
             : []),
+          ...(p.slug === "afterclass"
+            ? [
+                [
+                  "When will the seats fill?",
+                  "I used 4,096 simulated walks to estimate travel times, then sampled 256 possible outcomes for each plan. In 701 snapshots taken while seats were filling and everyone followed the advice, the forecast was off by 1.14 seats on average. A fixed walking speed gave an error of 4.19 seats. These results describe the simulation. Testing on campus is still ahead.",
+                ],
+              ]
+            : []),
           ...(clay
             ? [
                 [
@@ -363,6 +371,22 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
             <h2 className="text-xl">{title}</h2>
             <div className="max-w-2xl leading-relaxed text-muted-foreground">
               <p>{body}</p>
+              {p.slug === "afterclass" && title === "When will the seats fill?" && (
+                <a
+                  className="link-underline mt-4 inline-block text-foreground"
+                  href={p.demo + "#v2/96/mixed/typical/none/100/coordinated/campus/routes/135/forecast/UB/all"}
+                >
+                  Compare forecast and replay
+                </a>
+              )}
+              {p.slug === "afterclass" && title === "What to try" && (
+                <a
+                  className="link-underline mt-4 inline-block text-foreground"
+                  href={p.demo + "#v2/96/mixed/typical/none/100/coordinated/campus/routes/85/inside/UB/all"}
+                >
+                  Step inside the library
+                </a>
+              )}
               {transit && title === "How accurate was the forecast?" && (
                 <a className="link-underline mt-4 inline-block text-foreground" href={p.demo + "#report"}>
                   Read the model report

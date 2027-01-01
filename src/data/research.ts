@@ -108,19 +108,19 @@ export const research: Research[] = [
     cardTitle: "AfterClass",
     role: "Independent researcher and developer",
     summary:
-      "What happens when everyone follows the same advice? Replay a lecture changeover on a 3D map of Linnaeus University in Växjö and see who gets a study seat.",
+      "A lecture ends in Växjö. Ninety-six students need a seat. Follow them across Linnaeus University’s 3D campus, step inside the library and see how quickly the seats fill.",
     image: "/work/AfterClass.webp",
-    tags: ["Human–AI interaction", "3D visualization", "Simulation"],
+    tags: ["Human–AI interaction", "3D visualization", "Forecasting"],
     categories: ["Applied AI", "Information visualization", "Responsible AI", "Technical Prototype", "UX for AI"],
-    tools: ["WebGL 2", "JavaScript", "Node.js", "Python", "DeepSeek"],
+    tools: ["WebGL 2", "Canvas", "JavaScript", "Node.js", "Python", "DeepSeek"],
     question: "Can a good recommendation create its own crowd?",
     method:
-      "I simulated 96 students leaving five buildings for three study areas. Each student walks along mapped paths. I compared a shared suggestion, the closest building and a coordinated plan that matches people to available spaces. DeepSeek translates a written request into settings you can review. The simulation computes the result.",
+      "I compared three ways to suggest a study space. Send everybody to the place with the most seats, recommend the nearest building, or coordinate suggestions across campus. In the default simulation those choices seat 35, 66 and 84 of the same 96 students. DeepSeek turns a written request into settings you can review. A separate model forecasts arrivals.",
     tryIt:
-      "Open Compare plans. With the default settings, 74 students find a seat when 25% follow the same suggestion. When everyone follows it, only 35 do. Select a percentage to replay the same group, then try coordinated advice and compare the extra walking.",
+      "At 12:01:25, the library still has 18 of its 35 starting vacancies. Select a level to see the desks. Switch to Forecast and drag along the chart to see when each building fills. Then choose Most free seats and replay the same minute. Watch what happens to the other two buildings.",
     limits:
-      "This independent prototype uses simulated students, vacancies and walking speeds. It has no connection to live bookings or student records. The study locations and routes are approximate. Map data © OpenStreetMap contributors. Terrain from Copernicus GLO-30.",
-    deliverables: ["3D campus simulator", "Reproducible experiment", "Local API"],
+      "This independent prototype uses simulated students and vacancies. The library zone names come from the university. The interiors, desk counts and walking speeds are illustrative. Training and evaluation share the same assumptions. There are no live bookings or student records. Map data © OpenStreetMap contributors. Terrain from Copernicus GLO-30.",
+    deliverables: ["3D campus and interiors", "Seat forecasts", "Reproducible experiment", "Local API"],
     demo: "/research/afterclass/index.html",
     repository: "https://github.com/nabilalharethi/afterclass",
     download: "https://github.com/nabilalharethi/afterclass/archive/refs/heads/main.zip",
