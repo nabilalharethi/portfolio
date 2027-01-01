@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Walkspan · Library access lab</title>
+    <meta
+      name="description"
+      content="Choose library sites in a fictional city. Compare thousands of individual changes to one citywide score."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="frame bar">
+        <a href="index.html">Växjö</a>
+        <div class="subtitle">Linden example</div>
+        <nav>
+          <button id="method" class="plain">Method</button>
+          <button id="reset" class="plain">Reset</button>
+          <button id="export" class="outline">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5" /></svg
+            >Export
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="intro">
+        <div>
+          <h1>Where should the libraries go?</h1>
+          <p>Choose sites in fictional Linden and see who can reach a library on foot.</p>
+        </div>
+        <div class="place">
+          <strong>Simulated city</strong> <span id="cityPop"></span> residents &nbsp;·&nbsp; 12
+          possible sites
+        </div>
+      </section>
+      <div class="jump">
+        <button id="toPlan">Plan settings</button><button id="toAsk">Ask DeepSeek</button
+        ><button id="toResults">District results</button>
+      </div>
+      <div class="layout">
+        <aside class="card inputs">
+          <div class="section settings">
+            <h2>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M2 5h4m4 0h8M2 15h8m4 0h4" />
+                <circle cx="8" cy="5" r="2" />
+                <circle cx="12" cy="15" r="2" /></svg
+              >Plan settings
+            </h2>
+            <div class="form" id="settings"></div>
+          </div>
+          <div class="section ask">
+            <h2>Plan with DeepSeek</h2>
+            <form id="request">
+              <label for="brief" class="visually-hidden">Describe a planning change</label>
+              <textarea required id="brief" rows="3" maxlength="280" dir="auto">
+Prioritize the district with the lowest coverage.</textarea>
+              <div class="askbar">
+                <button id="example" type="button" class="link">Next example</button>
+                <button type="submit" class="solid" id="send">
+                  Ask DeepSeek <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+            <p class="fine">
+              Sends this text and the six settings to DeepSeek via OrcaRouter. Review before
+              applying. Use public information only.
+            </p>
+            <p id="status" role="status"></p>
+          </div>
+        </aside>
+
+        <div class="middle">
+          <section class="card mapcard">
+            <div class="maphead">
+              <h2 id="mapTitle">Walking access</h2>
+              <div class="seg" role="group" aria-label="Map layer">
+                <button id="access" aria-pressed="true">Access</button
+                ><button id="changes" aria-pressed="false">Changes</button>
+              </div>
+            </div>
+            <div id="compact" aria-live="polite"></div>
+            <div class="canvas">
+              <svg
+                id="map"
+                role="img"
+                aria-labelledby="mapTitle"
+                viewBox="0 0 900 570"
+                xmlns="http://www.w3.org/2000/svg"
+              ></svg>
+              <div class="zoom">
+                <button id="plus" aria-label="Zoom in">+</button
+                ><button id="minus" aria-label="Zoom out">−</button>
+              </div>
+            </div>
+            <div class="legend" id="legend"></div>
+            <div id="route" class="route"></div>
+          </section>
+          <section class="card compare">
+            <div class="comparehead">
+              <h2>Who gains and loses?</h2>
+              <button class="link" id="swap">Swap plans ⇄</button>
+            </div>
+            <div id="comparison" aria-live="polite"></div>
+            <div class="comparefoot">
+              <label><input id="pin" type="checkbox" /> Keep comparison fixed</label>
+              <button class="link" id="details">View both plans</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="card results">
+          <div class="section" id="stats" aria-live="polite"></div>
+          <div class="section bydistrict">
+            <h2>District coverage</h2>
+            <div class="barlegend"><span>Current</span><span>Comparison</span></div>
+            <div id="bars"></div>
+            <p class="fine">Select a district to trace its longest walk.</p>
+          </div>
+          <div class="section" id="finding"></div>
+        </aside>
+      </div>
+
+      <section class="card explore">
+        <div class="explorehead">
+          <div>
+            <h2 id="planTitle">Explore the alternatives</h2>
+            <p id="rankText"></p>
+          </div>
+          <button id="optimal" class="outline">Show best plan</button>
+        </div>
+        <div class="split">
+          <div>
+            <div class="key">
+              <span>Each dot is one plan</span><span>Best trade-offs</span><span>Current</span>
+            </div>
+            <svg
+              id="scatter"
+              viewBox="0 0 556 255"
+              role="img"
+              aria-label="Plan coverage in the whole city versus the least served district. All plans are also listed in the table."
+            ></svg>
+            <p id="hover" class="fine">Select a point or a table row to inspect that plan.</p>
+          </div>
+          <div class="tablewrap" tabindex="0" aria-label="All plans in rank order">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Sites</th>
+                  <th>Reached</th>
+                  <th>Lowest</th>
+                  <th>Avg. walk</th>
+                </tr>
+              </thead>
+              <tbody id="ranked"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span>Walkspan &nbsp; / &nbsp; Independent research by Nabil Al-Harethi</span
+        ><span>Fictional data for exploring trade-offs</span>
+      </footer>
+      <noscript>Enable JavaScript to calculate the library plans.</noscript>
+    </main>
+
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="dialoghead">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" class="plain" aria-label="Close dialog">×</button>
+      </div>
+      <div id="dialogBody"></div>
+      <div id="actions"></div>
+    </dialog>
+    <script type="module" src="studio.mjs"></script>
+  </body>
+</html>

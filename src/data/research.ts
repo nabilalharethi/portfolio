@@ -103,20 +103,20 @@ export const research: Research[] = [
     limits:
       "Eight choices cover a small family of shapes. In a simulation with 120 artificial preference profiles, adaptive questions improved agreement on unseen pairs by 4.02 percentage points. Whether people prefer the resulting designs remains an open question.",
   }),
-  study("Walkspan", "svg", {
+  study("Walkspan", "webp", {
     summary:
-      "Two library plans differ by 25 residents in total coverage. Switch sites and 4,797 people gain or lose access. Find out which neighborhoods are affected.",
-    tags: ["Spatial optimization", "Human–AI interaction", "Information visualization"],
+      "Where would another library help most in Växjö? Explore a 3D street map and see how a single assumption about where people live changes the leading location.",
+    tags: ["Spatial analysis", "Human–AI interaction", "3D visualization"],
     categories: ["Applied AI", "Information visualization", "Responsible AI", "Technical Prototype", "UX for AI"],
     repository: "https://github.com/nabilalharethi/portfolio/tree/main/public/research/walkspan",
-    tools: ["DeepSeek", "JavaScript", "TypeScript", "Node.js", "SVG"],
-    question: "Can a map reveal what a citywide score hides?",
+    tools: ["DeepSeek", "WebGL 2", "TypeScript", "Python", "NetworkX", "Node.js"],
+    question: "How sensitive is a library plan to the way we map the population?",
     method:
-      "I built a fictional city with 23,316 residents and 12 possible library sites. DeepSeek translates a request into six editable settings. The browser checks every eligible combination using shortest walking routes and shows how each district fares.",
+      "I combined Statistics Sweden’s 2025 population grid with OpenStreetMap walking paths, three existing libraries and twelve hypothetical sites near schools. The model tests each eligible combination. DeepSeek interprets a request and presents the settings for review. The browser calculates routes and coverage.",
     tryIt:
-      "Start with two libraries. Ask DeepSeek to prioritize the least served district. Switch from F + H to E + H and select Changes. In this example, 2,386 residents move inside the walking limit and 2,411 move outside it. The lowest district coverage improves from 19.2% to 30.3%.",
+      "Start with one new site and a 15-minute limit. Araby reaches the most people under the distributed model. Change Population to Grid centre and Hov takes the lead. Zoom in on the cathedral or select a street to trace its shortest modeled walk.",
     limits:
-      "Linden is a constructed example for exploring trade-offs. Walking speeds are uniform within each plan. The model omits library capacity, costs and terrain. Whether the change map helps people make better decisions remains an open research question.",
+      "This is an independent simulation, not a municipal proposal. It covers 55 selected squares. Counts depend on assumed origins, walking speed and mapped connections. Most building heights and landmark details are estimates. Map data © OpenStreetMap contributors, population from Statistics Sweden, relief from Copernicus GLO-30.",
   }),
   study("Refrain", "webp", {
     summary:

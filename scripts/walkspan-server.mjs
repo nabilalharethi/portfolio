@@ -10,7 +10,16 @@ const types = {
   "studio.mjs": "text/javascript",
   "city.mjs": "text/javascript",
   "cartography.mjs": "text/javascript",
-  "mark.svg": "image/svg+xml",
+  "linden.html": "text/html",
+  "map.css": "text/css",
+  "vaxjo.mjs": "text/javascript",
+  "access.mjs": "text/javascript",
+  "map.mjs": "text/javascript",
+  "streets.mjs": "text/javascript",
+  "model.mjs": "text/javascript",
+  "vaxjo.bin": "application/octet-stream",
+  "relief.bin": "application/octet-stream",
+  "buildings.bin": "application/octet-stream",
 };
 createServer(async (req, res) => {
   try {
@@ -30,7 +39,8 @@ createServer(async (req, res) => {
         chunks.push(data);
       }
       const body = Buffer.concat(chunks);
-      if (JSON.parse(body.toString()).task !== "walkspan") return res.writeHead(400).end();
+      if (!["walkspan", "vaxjo"].includes(JSON.parse(body.toString()).task))
+        return res.writeHead(400).end();
       const reply = await researchAI(
         new Request(origin + path, { method: "POST", headers: req.headers, body }),
       );

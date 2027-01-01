@@ -36,6 +36,16 @@ Translate a ceramic design request into relative edits. Return exactly {"steps":
 Each integer step is -3 to 3, 0 for unchanged, 1 for slight, 2 ordinary, 3 strong. The five indices in order are height (positive tall, negative wide), shoulder position (positive high), mouth width (positive wider), rib density (positive fine, negative soft), twist (positive spiral, negative straight). Finish must be null for unchanged or one of Terracotta, Cobalt, Jade, Chalk, Charcoal, Saffron. Example for slightly taller, narrow mouth, blue glaze: {"steps":[1,0,-2,0,0],"finish":"Cobalt"}.`;
 
 const instructions = {
+  vaxjo:
+    shared +
+    `
+Translate one library planning brief in Växjö (Sweden) to a full JSON object. Start with the six values in current. Preserve every value that is not explicitly changed. Example output:
+{"libraries":1,"minutes":15,"speed":75,"goal":"reach","closed":"none","required":"none"}
+libraries: number of proposed sites in addition to the three existing branches, integer 1 through 3. "Add two" means set libraries to 2. minutes: maximum walk, integer 5 through 30. speed: metres per minute, 60 (slow), 75 (standard), or 90 (brisk).
+goal: "reach" maximizes residents within the time limit, "mean" minimizes average walking time, "tail" reduces the longest walks for the worst served tenth of residents. For "add two sites and reduce the longest walks" set libraries=2 and goal=tail.
+closed: "none" for no closure, or one existing library code "city" (Stadsbiblioteket), "hovshaga", "teleborg".
+required: "none" or one compulsory candidate code A Öjaby, B Bredvik, C Araby, D Väster, E Söder, F Hov, G Norr, H Öster, I Högstorp, J Sandsbro, K Östra Lugnet, L Vikaholm.
+Do not answer the question, invent a site or choose one yourself. For ambiguous, unrelated or unsupported requests including multiple required sites, closing schools, unsupported speeds or out-of-range values return {"clarify":true}.`,
   walkspan:
     shared +
     `
@@ -75,11 +85,11 @@ type Scenario = {
   libraries: number;
   minutes: number;
   speed: number;
-  goal: "reach" | "floor" | "mean";
-  closed: "none" | "north" | "central" | "south";
+  goal: "reach" | "floor" | "mean" | "tail";
+  closed: "none" | "north" | "central" | "south" | "city" | "hovshaga" | "teleborg";
   required: string;
 };
-type Walkspan = { task: "walkspan"; prompt: string; current: Scenario };
+type Walkspan = { task: "walkspan" | "vaxjo"; prompt: string; current: Scenario };
 type Input = Plot | Clay | Investigation | Walkspan;
 type ObjectMap = Record<string, unknown>;
 function exact(x: unknown, keys: string[]): x is ObjectMap {
@@ -105,7 +115,7 @@ function labels(x: unknown, min: number, max: number, size: number): x is string
     new Set(x).size === x.length
   );
 }
-function scenario(x: unknown): x is Scenario {
+function scenario(x: unknown, city = false): x is Scenario {
   if (!exact(x, ["libraries", "minutes", "speed", "goal", "closed", "required"])) return false;
   const { libraries, minutes, speed, goal, closed, required } = x;
   return (
@@ -114,20 +124,26 @@ function scenario(x: unknown): x is Scenario {
     typeof minutes === "number" &&
     Number.isInteger(minutes) &&
     minutes >= 5 &&
-    minutes <= 20 &&
+    minutes <= (city ? 30 : 20) &&
     typeof speed === "number" &&
     [60, 75, 90].includes(speed) &&
     typeof goal === "string" &&
-    ["reach", "floor", "mean"].includes(goal) &&
+    ["reach", city ? "tail" : "floor", "mean"].includes(goal) &&
     typeof closed === "string" &&
-    ["none", "north", "central", "south"].includes(closed) &&
+    (city
+      ? ["none", "city", "hovshaga", "teleborg"]
+      : ["none", "north", "central", "south"]
+    ).includes(closed) &&
     typeof required === "string" &&
     (required === "none" || /^[A-L]$/.test(required))
   );
 }
 function valid(x: unknown): x is Input {
-  if (exact(x, ["task", "prompt", "current"]) && x["task"] === "walkspan")
-    return label(x["prompt"], 280) && scenario(x["current"]);
+  if (
+    exact(x, ["task", "prompt", "current"]) &&
+    (x["task"] === "walkspan" || x["task"] === "vaxjo")
+  )
+    return label(x["prompt"], 280) && scenario(x["current"], x["task"] === "vaxjo");
   if (exact(x, ["task", "prompt"]) && (x["task"] === "clayform" || x["task"] === "clayfollow"))
     return label(x["prompt"], 240);
   if (
@@ -154,7 +170,8 @@ function valid(x: unknown): x is Input {
   );
 }
 function matches(input: Input, answer: unknown) {
-  if (input.task === "walkspan") return scenario(answer);
+  if (input.task === "walkspan" || input.task === "vaxjo")
+    return scenario(answer, input.task === "vaxjo");
   if (input.task === "investigate") {
     if (!exact(answer, ["plans"])) return false;
     const plans = answer["plans"];
