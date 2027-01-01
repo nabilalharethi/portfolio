@@ -130,12 +130,12 @@ export const research: Research[] = [
     method:
       "I compared three ways to suggest a study space. Send everybody to the place with the most seats, recommend the nearest building, or coordinate suggestions across campus. In the default simulation those choices seat 35, 66 and 84 of the same 96 students. DeepSeek turns a written request into settings you can review. A separate model forecasts arrivals.",
     tryIt:
-      "Follow Student #31 from Building K to the library. Press Play to walk the route or choose Arrival to skip ahead. Switch from Coordinated to Most free seats. The same 276-metre walk ends at the same time. Why does only one plan lead to a desk?",
+      "Follow Student #31 from Building K. Choose Arrival, then switch between Most free seats and Coordinated. Both walks end at the library at the same time. Why does only one lead to a desk? Under Coordinated, choose Walk inside to find the gold chair in Lugnet. Drag to look around and use the arrows to walk.",
     limits:
       "This independent prototype uses simulated students and vacancies. The library zone names come from the university. The architecture, lighting, desk counts and walking speeds are illustrative. Training and evaluation share the same assumptions. There are no live bookings or student records. Map data © OpenStreetMap contributors. Terrain from Copernicus GLO-30.",
     deliverables: [
       "First-person student replay",
-      "3D campus and interiors",
+      "3D campus and 15 walkable study rooms",
       "Seat forecasts",
       "Reproducible experiment",
       "Local API",
