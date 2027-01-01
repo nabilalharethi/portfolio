@@ -976,3 +976,43 @@ tr.active {
     font-size: 13px;
   }
 }
+@media (max-width: 780px), (min-width: 781px) and (max-width: 820px) {
+  .mapbar {
+    flex-wrap: wrap;
+    max-width: calc(100% - 58px);
+    row-gap: 4px;
+  }
+  .mapbar #light {
+    margin-left: 0;
+  }
+}
+#tour {
+  position: absolute;
+  bottom: calc(var(--transport) + 27px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  white-space: nowrap;
+}
+#tour button {
+  background: #fffffff5;
+  margin-left: -1px;
+  font-size: 13px;
+  padding: 6px 11px;
+}
+#tour button:hover {
+  background: #edf1f3;
+}
+@media (max-width: 460px) {
+  #tour button {
+    padding: 5px 6px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  #tour button {
+    font-size: 11px;
+    padding: 4px;
+  }
+}
