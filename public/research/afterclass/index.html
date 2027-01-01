@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AfterClass · Study spaces at Linnaeus University</title>
+    <meta
+      name="description"
+      content="Compare three ways to recommend study spaces after lectures in a 3D simulation of the Växjö campus. Independent research with simulated arrivals."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="map.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Study spaces</h1>
+      <span class="campus">Växjö · Simulation</span>
+      <nav>
+        <button id="reset">Reset</button><button id="source">Sources</button
+        ><button id="save">Export</button>
+      </nav>
+    </header>
+    <main>
+      <section id="viewer" aria-label="Växjö street model">
+        <div id="stage">
+          <canvas id="canvas" aria-hidden="true"></canvas>
+          <canvas
+            id="labels"
+            tabindex="0"
+            aria-label="Linnaeus University campus in Växjö. Arrow keys move the map, plus and minus zoom, Q and E rotate. Select a building label to inspect arrivals."
+          ></canvas>
+          <p id="loading" role="status">Loading campus…</p>
+        </div>
+        <div class="mapbar">
+          <select id="view" aria-label="Go to a place">
+            <option value="campus">Campus centre</option>
+            <option value="all">Wider campus</option>
+            <option value="UB">University Library</option>
+            <option value="B">Building B</option>
+            <option value="G">Building G</option>
+            <option value="K">Building K</option>
+            <option value="H">Building H</option>
+            <option value="M">Building M</option>
+            <option value="N">Building N</option>
+            <option value="D">Building D</option>
+            <option value="Teleborgs slott">Teleborg Castle</option>
+          </select>
+          <select id="layer" aria-label="Map content">
+            <option value="routes">Student routes</option>
+            <option value="load">Final demand</option>
+            <option value="plain">Campus model</option>
+          </select>
+        </div>
+        <div id="tools">
+          <button id="zoomIn" aria-label="Zoom in">+</button
+          ><button id="zoomOut" aria-label="Zoom out">−</button>
+          <button id="flat" title="Switch between a street map and the 3D model">2D</button>
+          <button id="left" aria-label="Rotate left">↶</button
+          ><button id="right" aria-label="Rotate right">↷</button>
+          <button id="north" title="North up" aria-label="Reset north"><span>↑</span>N</button>
+        </div>
+        <div class="bottom">
+          <span id="scale"></span
+          ><span id="credit"
+            ><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+              >© OpenStreetMap contributors</a
+            >
+            · <button id="dem">Copernicus</button></span
+          >
+        </div>
+
+        <div class="info">
+          <div id="transport">
+            <button id="play">Play</button>
+            <output id="clock" for="time"></output>
+            <input
+              id="time"
+              type="range"
+              min="0"
+              max="360"
+              step="1"
+              value="90"
+              aria-label="Seconds after noon"
+            />
+            <select id="speed" aria-label="Playback speed">
+              <option value="5">5×</option>
+              <option value="15" selected>15×</option>
+              <option value="30">30×</option>
+            </select>
+          </div>
+          <div class="stats"><span id="legend"></span><span id="tip"></span></div>
+        </div>
+      </section>
+      <aside>
+        <div id="summary" aria-live="polite"></div>
+        <form id="settings"></form>
+        <div id="toolsRow">
+          <button id="rank">Compare plans</button><button id="show">Study areas</button>
+        </div>
+        <div id="ai">
+          <form id="ask">
+            <label for="prompt">Change the plan with DeepSeek</label>
+            <textarea id="prompt" dir="auto" required maxlength="280" rows="2">
+Send 120 students from K and close building G.</textarea>
+            <div>
+              <button id="send">Review changes</button
+              ><button id="example" type="button" class="link">Another example</button>
+            </div>
+            <p class="small">
+              Sends your text and settings via OrcaRouter. Leave out personal information.
+            </p>
+            <p role="status" id="status"></p>
+          </form>
+        </div>
+
+        <div id="notes">
+          Independent simulation at Linnaeus University. Student activity and seat counts are
+          hypothetical. <button class="link" id="about">How this works</button>
+        </div>
+      </aside>
+    </main>
+    <dialog id="dialog" aria-labelledby="title">
+      <div class="dh">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="body"></div>
+      <div id="actions"></div>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

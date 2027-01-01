@@ -267,3 +267,36 @@ test("Växjö and Linden accept only their own goals, time limits and closures",
     assert.equal((await f.go(send(query))).status, 422);
   }
 });
+test("AfterClass edits just six settings and rejects unknown destinations or controls", async () => {
+  const current = {
+    students: 96,
+    origin: "mixed",
+    closed: "none",
+    load: "typical",
+    policy: "coordinated",
+    follow: 100,
+  };
+  const query = { task: "afterclass", current, prompt: "Close G" };
+  const answer = { ...current, closed: "G" };
+  const { go, calls } = mock(answer);
+  assert.deepEqual(await (await go(send(query))).json(), answer);
+  assert.deepEqual(JSON.parse(JSON.parse(calls[1].init.body).messages[1].content), {
+    current,
+    prompt: query.prompt,
+  });
+  for (const change of [
+    { closed: "C" },
+    { students: 0 },
+    { students: 201 },
+    { origin: "UB" },
+    { follow: -5 },
+    { policy: "unknown" },
+    { load: "busy" },
+    { lat: 10 },
+  ]) {
+    const bad = { ...current, ...change };
+    assert.equal((await go(send({ ...query, current: bad }))).status, 400);
+    assert.equal((await mock(bad).go(send(query))).status, 422);
+  }
+  assert.equal(calls.length, 2);
+});

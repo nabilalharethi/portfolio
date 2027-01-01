@@ -103,6 +103,28 @@ export const research: Research[] = [
     limits:
       "Eight choices cover a small family of shapes. In a simulation with 120 artificial preference profiles, adaptive questions improved agreement on unseen pairs by 4.02 percentage points. Whether people prefer the resulting designs remains an open question.",
   }),
+  {
+    slug: "afterclass",
+    cardTitle: "AfterClass",
+    role: "Independent researcher and developer",
+    summary:
+      "What happens when everyone follows the same advice? Replay a lecture changeover on a 3D map of Linnaeus University in Växjö and see who gets a study seat.",
+    image: "/work/AfterClass.webp",
+    tags: ["Human–AI interaction", "3D visualization", "Simulation"],
+    categories: ["Applied AI", "Information visualization", "Responsible AI", "Technical Prototype", "UX for AI"],
+    tools: ["WebGL 2", "JavaScript", "Node.js", "Python", "DeepSeek"],
+    question: "Can a good recommendation create its own crowd?",
+    method:
+      "I simulated 96 students leaving five buildings for three study areas. Each student walks along mapped paths. I compared a shared suggestion, the closest building and a coordinated plan that matches people to available spaces. DeepSeek translates a written request into settings you can review. The simulation computes the result.",
+    tryIt:
+      "Open Compare plans. With the default settings, 74 students find a seat when 25% follow the same suggestion. When everyone follows it, only 35 do. Select a percentage to replay the same group, then try coordinated advice and compare the extra walking.",
+    limits:
+      "This independent prototype uses simulated students, vacancies and walking speeds. It has no connection to live bookings or student records. The study locations and routes are approximate. Map data © OpenStreetMap contributors. Terrain from Copernicus GLO-30.",
+    deliverables: ["3D campus simulator", "Reproducible experiment", "Local API"],
+    demo: "/research/afterclass/index.html",
+    repository: "https://github.com/nabilalharethi/afterclass",
+    download: "https://github.com/nabilalharethi/afterclass/archive/refs/heads/main.zip",
+  },
   study("Walkspan", "webp", {
     summary:
       "Where would another library help most in Växjö? Explore a 3D street map and see how a single assumption about where people live changes the leading location.",
