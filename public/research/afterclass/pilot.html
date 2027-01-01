@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>AfterClass · Arrival worksheet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:18px 22px 40px;max-width:980px;background:#f6f7f7;color:#1c292f;font:14px/1.5 system-ui,sans-serif}
+header,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding-bottom:10px;border-bottom:1px solid #bec9ce}
+h1,h2,p{margin:0 0 10px}
+h1{font-size:20px;margin:0}h2{font-size:16px}
+main{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-top:18px}
+section,aside{min-width:0}
+aside>div,section{background:white;border:1px solid #d5dadd;padding:16px}
+aside>div{margin-bottom:14px}
+button,input{font:inherit;color:inherit;background:white;border:1px solid #98a6ac;border-radius:3px;padding:5px 9px}
+button{cursor:pointer}
+button:hover{background:#e8eff2}
+button.primary{color:white;background:#203d52}
+button:disabled{opacity:.55;cursor:default}
+input{display:block;width:100%;min-width:26px;padding:3px;text-align:center}
+input:read-only{background:#eff3f5;border-color:#eff3f5}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed;margin:8px 0}
+th,td{text-align:center;padding:4px 5px;border-bottom:1px solid #e0e5e6}
+th{font-weight:600}
+th:first-child{text-align:left}
+.actions{justify-content:flex-start;margin-top:11px}
+small,.note{color:#495961;font-size:13px}
+#source,#scoreline{font-weight:600;color:#116254}
+#error{color:#922b15;margin-top:8px}
+#results:focus{outline:2px solid #33586d}
+#details{font-size:12px}
+#details th:first-child{width:22%}
+#details td:nth-child(3){font-weight:600}
+#details tr.miss{background:#f8eadd}
+@media(max-width:725px){main{grid-template-columns:1fr;gap:14px}body{padding:10px}aside>div,section{padding:12px}h1{font-size:17px}}
+@media print{body{padding:0;background:white}nav,.actions,button{display:none}main{display:block}input{height:25px}section,aside>div{break-inside:avoid}#results{break-before:page}}
+</style>
+</head>
+<body>
+<header><h1>AfterClass · Arrival worksheet</h1><nav><button id="sample">Try practice data</button><button id="clear">Clear</button><button id="print">Print</button></nav></header>
+<main>
+<section>
+<h2 id="source">Manual counts · Unverified</h2>
+<p>Enter the total number who have arrived at each checkpoint since the start. Six people are expected per site. Use 0 for none. Leave missed checks blank.</p>
+<table id="counts"><thead><tr><th>Elapsed</th><th>Library</th><th>B</th><th>G</th></tr></thead><tbody></tbody></table>
+<div class="actions"><button id="analyse" class="primary">Compare counts</button><button id="save" disabled>Save CSV</button></div>
+<div role="alert" id="error"></div>
+</section>
+<aside>
+<div id="results" tabindex="-1" hidden>
+<h2 id="resultTitle"></h2>
+<p id="scoreline"></p><p id="stats"></p>
+<p class="note">Errors are mean absolute differences in people. Smaller is better. The range spans the 10th to 90th percentiles. Shaded rows fall outside that range. Missing checks are excluded.</p>
+<table id="details"><thead><tr><th>Sec / site</th><th>Count</th><th>Median</th><th>Range</th><th>Fixed</th></tr></thead><tbody></tbody></table>
+</div>
+<div>
+<h2>Proposed walking trial · Växjö</h2>
+<p>This exercise checks arrival times for 18 volunteers. It cannot establish how many seats are available or whether recommendations improve outcomes. No field results are included.</p>
+<table><thead><tr><th>Start</th><th>Library</th><th>B</th><th>G</th></tr></thead><tbody>
+<tr><th>H</th><td>3</td><td>0</td><td>3</td></tr>
+<tr><th>D</th><td>3</td><td>3</td><td>0</td></tr>
+<tr><th>M</th><td>0</td><td>3</td><td>3</td></tr>
+</tbody></table>
+<p>Before any trial, agree on permission, consent, safe routes and precise checkpoints with the host. Use the same start signal. Each group splits into two groups of three. Walkers leave within the first 45 seconds and walk at their own pace.</p>
+<p>Count participating arrivals once per person, every 30 seconds. UB means the library. Use the same route assignments throughout. Record deviations separately before drawing conclusions.</p>
+</div>
+<div><h2>How to read this test</h2>
+<p>The model uses 4,096 synthetic walks and 256 possible outcomes. The comparison assumes a 22.5-second delay and a speed of 75 metres per minute. Predictions are fixed before counts are entered.</p>
+<p>Use only aggregate counts. No names or identifiers. Calculations run on this device. The sheet sends no data and keeps no saved copy. Save a CSV before leaving. Practice data are simulated and read-only.</p></div>
+</aside>
+</main>
+<script>
+"use strict";
+const rows=[{"area":"UB","second":30,"low":0,"median":0,"high":0,"baseline":0,"example":0},{"area":"B","second":30,"low":0,"median":0,"high":0,"baseline":0,"example":0},{"area":"G","second":30,"low":0,"median":0,"high":0,"baseline":0,"example":0},{"area":"UB","second":60,"low":0,"median":1,"high":2,"baseline":0,"example":1},{"area":"B","second":60,"low":0,"median":1,"high":2,"baseline":0,"example":1},{"area":"G","second":60,"low":0,"median":0,"high":0,"baseline":0,"example":0},{"area":"UB","second":90,"low":3,"median":3,"high":3,"baseline":3,"example":3},{"area":"B","second":90,"low":3,"median":3,"high":3,"baseline":3,"example":3},{"area":"G","second":90,"low":0,"median":0,"high":0,"baseline":0,"example":0},{"area":"UB","second":120,"low":3,"median":4,"high":5,"baseline":3,"example":5},{"area":"B","second":120,"low":3,"median":3,"high":3,"baseline":3,"example":3},{"area":"G","second":120,"low":0,"median":0,"high":1,"baseline":0,"example":1},{"area":"UB","second":150,"low":5,"median":6,"high":6,"baseline":6,"example":5},{"area":"B","second":150,"low":3,"median":3,"high":3,"baseline":3,"example":3},{"area":"G","second":150,"low":1,"median":2,"high":4,"baseline":3,"example":2},{"area":"UB","second":180,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"B","second":180,"low":3,"median":3,"high":3,"baseline":3,"example":3},{"area":"G","second":180,"low":4,"median":5,"high":6,"baseline":6,"example":5},{"area":"UB","second":210,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"B","second":210,"low":3,"median":3,"high":4,"baseline":3,"example":3},{"area":"G","second":210,"low":5,"median":6,"high":6,"baseline":6,"example":6},{"area":"UB","second":240,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"B","second":240,"low":3,"median":4,"high":6,"baseline":3,"example":4},{"area":"G","second":240,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"UB","second":270,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"B","second":270,"low":4,"median":5,"high":6,"baseline":6,"example":5},{"area":"G","second":270,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"UB","second":300,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"B","second":300,"low":5,"median":6,"high":6,"baseline":6,"example":6},{"area":"G","second":300,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"UB","second":330,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"B","second":330,"low":6,"median":6,"high":6,"baseline":6,"example":6},{"area":"G","second":330,"low":6,"median":6,"high":6,"baseline":6,"example":6}];
+// Pure functions shared by the standalone worksheet and Node tests.
+function score(rows, observations) {
+  if (observations.length !== rows.length) throw Error("Unexpected number of observations.");
+  const last = {};
+  const scored = rows.map((row, i) => {
+    const raw = observations[i].trim();
+    if (raw === "") return { ...row, count: null };
+    if (!/^[0-6]$/.test(raw))
+      throw Error(row.area + " at " + row.second + " s needs a count from 0 to 6.");
+    const count = Number(raw);
+    if (count < (last[row.area] ?? 0))
+      throw Error(
+        row.area + " at " + row.second + " s is below its previous count. Use cumulative arrivals.",
+      );
+    last[row.area] = count;
+    return {
+      ...row,
+      count,
+      error: Math.abs(row.median - count),
+      baselineError: Math.abs(row.baseline - count),
+      covered: Number(count >= row.low && count <= row.high),
+    };
+  });
+  const valid = scored.filter((r) => r.count !== null);
+  if (!valid.length) throw Error("Enter at least one count or try the practice example.");
+  const mean = (key) => valid.reduce((n, r) => n + r[key], 0) / valid.length;
+  return {
+    scored,
+    n: valid.length,
+    mae: mean("error"),
+    fixed: mean("baselineError"),
+    coverage: mean("covered"),
+  };
+}
+function csv(result, practice) {
+  const header =
+    "source,seconds,area,arrivals,p10,median,p90,fixed_speed,absolute_error,fixed_error,in_range";
+  return (
+    [
+      header,
+      ...result.scored.map((r) =>
+        [
+          practice ? "synthetic_practice" : "manual_unverified",
+          r.second,
+          r.area,
+          r.count,
+          r.low,
+          r.median,
+          r.high,
+          r.baseline,
+          r.error,
+          r.baselineError,
+          r.covered,
+        ].join(","),
+      ),
+    ].join("\r\n") + "\r\n"
+  );
+}
+
+const el = (id) => document.getElementById(id);
+let practice = false,
+  result = null;
+const counts = [];
+let tr;
+for (const r of rows) {
+  if (r.area === "UB") {
+    tr = el("counts").tBodies[0].insertRow();
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = Math.floor(r.second / 60) + ":" + String(r.second % 60).padStart(2, "0");
+    tr.append(th);
+  }
+  const input = document.createElement("input");
+  input.setAttribute("aria-label", r.area + " at " + r.second + " seconds");
+  input.inputMode = "numeric";
+  input.autocomplete = "off";
+  input.oninput = invalidate;
+  counts.push(input);
+  tr.insertCell().append(input);
+}
+function invalidate() {
+  result = null;
+  el("error").textContent = "";
+  el("results").hidden = true;
+  el("save").disabled = true;
+}
+function setMode(sample) {
+  if (
+    !practice &&
+    counts.some((c) => c.value.trim()) &&
+    !confirm("Discard the manual counts on this sheet?")
+  )
+    return;
+  practice = sample;
+  invalidate();
+  el("source").textContent = practice
+    ? "Practice · Simulated counts"
+    : "Manual counts · Unverified";
+  el("sample").disabled = sample;
+  counts.forEach((c, i) => {
+    c.value = practice ? rows[i].example : "";
+    c.readOnly = practice;
+  });
+  if (sample) analyse();
+}
+function analyse() {
+  invalidate();
+  try {
+    result = score(
+      rows,
+      counts.map((c) => c.value),
+    );
+  } catch (e) {
+    el("error").textContent = e.message;
+    return;
+  }
+  el("resultTitle").textContent = practice
+    ? "Practice results · Synthetic"
+    : "Manual results · Unverified";
+  el("scoreline").textContent =
+    "Forecast error " + result.mae.toFixed(2) + " · Fixed-speed error " + result.fixed.toFixed(2);
+  el("stats").textContent =
+    result.n +
+    " of " +
+    rows.length +
+    " checks recorded. " +
+    (100 * result.coverage).toFixed(1) +
+    "% of counts fell within the forecast range.";
+  const body = el("details").tBodies[0];
+  body.replaceChildren();
+  for (const r of result.scored) {
+    const line = body.insertRow();
+    if (r.covered === 0) line.className = "miss";
+    for (const val of [
+      r.second + " / " + r.area,
+      r.count ?? "—",
+      r.median,
+      r.low + "–" + r.high,
+      r.baseline,
+    ])
+      line.insertCell().textContent = val;
+  }
+  el("results").hidden = false;
+  el("save").disabled = false;
+  el("results").focus();
+}
+el("sample").onclick = () => setMode(true);
+el("clear").onclick = () => setMode(false);
+el("analyse").onclick = analyse;
+el("print").onclick = () => window.print();
+el("save").onclick = () => {
+  if (!result) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([csv(result, practice)], { type: "text/csv;charset=utf-8" }),
+  );
+  a.download = practice ? "AfterClass-practice.csv" : "AfterClass-manual.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+
+</script>
+</body>
+</html>

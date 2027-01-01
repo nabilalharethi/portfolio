@@ -372,12 +372,17 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
             <div className="max-w-2xl leading-relaxed text-muted-foreground">
               <p>{body}</p>
               {p.slug === "afterclass" && title === "When will the seats fill?" && (
-                <a
-                  className="link-underline mt-4 inline-block text-foreground"
-                  href={p.demo + "#v2/96/mixed/typical/none/100/coordinated/campus/routes/135/forecast/UB/all"}
-                >
-                  Compare forecast and replay
-                </a>
+                <div className="mt-4 flex flex-wrap gap-5 text-foreground">
+                  <a
+                    className="link-underline"
+                    href={p.demo + "#v2/96/mixed/typical/none/100/coordinated/campus/routes/135/forecast/UB/all"}
+                  >
+                    Compare forecast and replay
+                  </a>
+                  <a className="link-underline" href="/research/afterclass/pilot.html">
+                    Try the pilot worksheet
+                  </a>
+                </div>
               )}
               {p.slug === "afterclass" && title === "What to try" && (
                 <a
