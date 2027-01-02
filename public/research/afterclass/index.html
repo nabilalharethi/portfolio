@@ -13,10 +13,11 @@
   </head>
   <body>
     <header>
-      <h1>Study spaces</h1>
+      <h1>AfterClass</h1>
       <span class="campus">Växjö · Simulation</span>
       <div id="modes" role="group" aria-label="View">
         <button data-mode="campus" aria-pressed="true" disabled>Campus</button>
+        <button data-mode="planner" aria-pressed="false" disabled>Plan a break</button>
         <button data-mode="journey" aria-pressed="false" disabled>Follow a student</button>
         <button data-mode="inside" aria-pressed="false" disabled>Interiors</button>
         <button data-mode="forecast" aria-pressed="false" disabled>Forecast</button>
@@ -92,6 +93,40 @@
             · <button id="dem">Copernicus</button></span
           >
         </div>
+
+        <section id="planner" class="extra" aria-label="Plan a study break" hidden>
+          <div class="breakWrap">
+            <div class="breakHeading">
+              <h2>Between classes</h2>
+              <button id="breakMethod" class="link">How it works</button>
+            </div>
+            <p class="breakLead">Leave at noon. Find time to study and get to your next class.</p>
+            <div id="breakFields">
+              <label>Leaving from<select id="breakFrom"></select></label>
+              <label>Next class<select id="breakNext"></select></label>
+              <label>Break length<select id="breakLength"></select></label>
+              <label>Study space<select id="breakNeed"></select></label>
+              <label>Walk speed<select id="breakPace"></select></label>
+              <label>Arrive early by<select id="breakBuffer"></select></label>
+            </div>
+            <div id="breakMain">
+              <section id="itinerary" aria-live="polite" aria-atomic="true"></section>
+              <div id="breakRoute">
+                <div id="breakDrawing">
+                  <canvas id="breakMap" role="img"></canvas>
+                  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+                </div>
+                <div id="breakKey"></div>
+              </div>
+            </div>
+            <div class="breakHeading">
+              <h3>Compare stops</h3>
+              <span id="breakScenario"></span>
+            </div>
+            <div id="breakList" role="group" aria-label="Compare stops"></div>
+            <p id="breakNote"></p>
+          </div>
+        </section>
 
         <section id="journey" class="extra" aria-label="Follow a simulated student" hidden>
           <div class="bar">
@@ -175,6 +210,7 @@
               <button id="entrance">Entrance</button><button id="across" hidden>Across desk</button
               ><button id="detail" hidden>Close-up</button
               ><button id="typing" hidden>Keyboard</button
+              ><button id="backBreak" hidden>Back to plan</button
               ><button id="findSeat">Find free desk</button>
             </div>
           </div>
