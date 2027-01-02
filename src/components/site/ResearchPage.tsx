@@ -428,6 +428,15 @@ export function ResearchPage({ project: p, next }: { project: Research; next: Li
                     className="link-underline"
                     href={
                       p.demo +
+                      "#v8/96/mixed/typical/none/100/coordinated/campus/routes/228/UB/0/warm/31/close"
+                    }
+                  >
+                    See Student #31 up close
+                  </a>
+                  <a
+                    className="link-underline"
+                    href={
+                      p.demo +
                       "#v7/96/mixed/typical/none/100/coordinated/campus/routes/228/UB/0/warm/31/typing"
                     }
                   >
