@@ -115,7 +115,7 @@ export const research: Research[] = [
     cardTitle: "AfterClass",
     role: "Independent researcher and developer",
     summary:
-      "A lecture ends in Växjö. Ninety-six students need a seat. Follow them across Linnaeus University’s 3D campus, step inside the library and see how quickly the seats fill.",
+      "You have 30 minutes between classes in Växjö. Where can you study, and when should you leave? Plan both walks and see how the recommendations given to 96 other students affect your options.",
     image: "/work/AfterClass.webp",
     tags: ["Human–AI interaction", "3D visualization", "Forecasting"],
     categories: [
@@ -128,12 +128,13 @@ export const research: Research[] = [
     tools: ["WebGL 2", "Canvas", "JavaScript", "Node.js", "Python", "DeepSeek"],
     question: "Can a good recommendation create its own crowd?",
     method:
-      "I compared three ways to suggest a study space. Send everybody to the place with the most seats, recommend the nearest building, or coordinate suggestions across campus. In the default simulation those choices seat 35, 66 and 84 of the same 96 students. DeepSeek turns a written request into settings you can review. A separate model forecasts arrivals.",
+      "I compared three ways to suggest a study space. Send everybody to the place with the most seats, recommend the nearest building, or coordinate suggestions across campus. In the default simulation those choices seat 35, 66 and 84 of the same 96 students. DeepSeek turns a written request into settings you can review. A separate model forecasts arrivals. The break planner weighs the time you could study against the chance of finding a suitable space.",
     tryIt:
-      "Follow Student #31 from Building K. Choose Arrival, then switch between Most free seats and Coordinated. Both walks end at the library at the same time. Why does only one lead to a desk? Under Coordinated, choose Walk inside to find the gold chair in Lugnet. Rewind one second to see when the chair fills. Select Across desk, then Close-up. Press Play at 1× to catch a blink around 12:03:52, or choose Keyboard to watch the student type.",
+      "Plan a 30-minute break from K to D. Compare the library with Building B, then switch to a discussion for two. Check the replay at 12:04 to see which desks are free. To explore the crowd behind the forecast, follow Student #31 and compare Most free seats with Coordinated at arrival.",
     limits:
       "This independent prototype uses simulated students and vacancies. The library zone names come from the university. The architecture, lighting, desk counts and walking speeds are illustrative. The 3D figures use four fictional faces and simulated movements. Training and evaluation share the same assumptions. There are no live bookings or student records. Map data © OpenStreetMap contributors. Terrain from Copernicus GLO-30.",
     deliverables: [
+      "Break planner for individuals and groups",
       "First-person student replay",
       "3D campus and 15 walkable study rooms",
       "Student close-ups, animated hands and moving shadows",
