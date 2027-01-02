@@ -130,13 +130,13 @@ export const research: Research[] = [
     method:
       "I compared three ways to suggest a study space. Send everybody to the place with the most seats, recommend the nearest building, or coordinate suggestions across campus. In the default simulation those choices seat 35, 66 and 84 of the same 96 students. DeepSeek turns a written request into settings you can review. A separate model forecasts arrivals.",
     tryIt:
-      "Follow Student #31 from Building K. Choose Arrival, then switch between Most free seats and Coordinated. Both walks end at the library at the same time. Why does only one lead to a desk? Under Coordinated, choose Walk inside to find the gold chair in Lugnet. Rewind one second to see when the chair fills. Press Play at 1× and switch between Across desk and Keyboard to watch the student study.",
+      "Follow Student #31 from Building K. Choose Arrival, then switch between Most free seats and Coordinated. Both walks end at the library at the same time. Why does only one lead to a desk? Under Coordinated, choose Walk inside to find the gold chair in Lugnet. Rewind one second to see when the chair fills. Select Across desk, then Close-up. Press Play at 1× to catch a blink around 12:03:52, or choose Keyboard to watch the student type.",
     limits:
       "This independent prototype uses simulated students and vacancies. The library zone names come from the university. The architecture, lighting, desk counts and walking speeds are illustrative. The 3D figures use four fictional faces and simulated movements. Training and evaluation share the same assumptions. There are no live bookings or student records. Map data © OpenStreetMap contributors. Terrain from Copernicus GLO-30.",
     deliverables: [
       "First-person student replay",
       "3D campus and 15 walkable study rooms",
-      "Animated students and three lighting presets",
+      "Student close-ups, animated hands and moving shadows",
       "Seat forecasts",
       "Reproducible experiment",
       "Local API",
